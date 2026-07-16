@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录注册 - 球知社</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00; /* 篮球橙色 */
+            --secondary: #1D428A; /* 深蓝色 */
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            margin-left: 10px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-3px);
+        }
+        
+        /* 登录注册区域 */
+        .auth-page {
+            padding: 80px 0;
+        }
+        
+        .auth-container {
+            max-width: 450px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            text-align: center;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input {
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #222;
+            color: white;
+            margin-top: 80px;
+            padding: 50px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+        
+        .footer-column p {
+            color: #aaa;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            margin-top: 50px;
+            padding: 20px 0;
+            text-align: center;
+            color: #aaa;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .auth-container {
+                padding: 30px 20px;
+            }
+            
+            .nav-container {
+                margin-left: 0;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .main-nav {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 登录注册区域 -->
+    <section class="auth-page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-form="login">登录</div>
+                    <div class="auth-tab" data-form="register">注册</div>
+                </div>
+                
+                <!-- 登录表单 -->
+                <div class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <label for="login-username">用户名</label>
+                        <input type="text" id="login-username" placeholder="请输入用户名" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">密码</label>
+                        <input type="password" id="login-password" placeholder="请输入密码" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">登录</button>
+                    
+                    <div class="form-footer">
+                        <div>
+                            <input type="checkbox"> 记住密码
+                        </div>
+                        <a href="#">忘记密码？</a>
+                    </div>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div class="auth-form" id="register-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="register-username">用户名</label>
+                        <input type="text" id="register-username" placeholder="请输入用户名" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">密码</label>
+                        <input type="password" id="register-password" placeholder="请输入密码" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm-password">确认密码</label>
+                        <input type="password" id="register-confirm-password" placeholder="请再次输入密码" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">注册</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>球知社</h3>
+                    <p>专注于为篮球爱好者提供最全面的篮球资讯、技巧和社区服务。</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-qq"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">首页</a></li>
+                        <li><a href="#">关于篮球</a></li>
+                        <li><a href="#">装备</a></li>
+                        <li><a href="#">健康</a></li>
+                        <li><a href="#">赛事</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>服务支持</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                        <li><a href="#">用户协议</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 球知社 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 登录注册切换功能
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 移除所有active类
+                document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                
+                // 添加当前点击项的active类
+                tab.classList.add('active');
+                
+                // 获取表单类型
+                const formType = tab.dataset.form;
+                
+                // 显示对应表单
+                document.getElementById('login-form').style.display = formType === 'login' ? 'flex' : 'none';
+                document.getElementById('register-form').style.display = formType === 'register' ? 'flex' : 'none';
+            });
+        });
+        
+        // 登录表单提交
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            
+            // 简单的表单验证
+            if (!username || !password) {
+                alert('请输入用户名和密码');
+                return;
+            }
+            
+            // 这里可以添加实际的登录逻辑
+            alert('登录功能待实现');
+        });
+        
+        // 注册表单提交
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('register-username').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            // 简单的表单验证
+            if (!username || !password) {
+                alert('请输入用户名和密码');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('两次输入的密码不一致');
+                return;
+            }
+            
+            // 这里可以添加实际的注册逻辑
+            alert('注册功能待实现');
+        });
+    </script>
+</body>
+</html>

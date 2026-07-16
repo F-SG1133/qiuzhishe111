@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIBA 2024年新规则中关于走步违例的判罚变化 | 篮球论坛 | 球知社</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+            --hover-gray: #f8f8f8;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 - 与原页面保持一致 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .breadcrumb ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 40px 0 80px;
+        }
+        
+        /* 左侧分类导航 - 与原页面保持一致 */
+        .sidebar {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-title {
+            padding: 0 25px 20px;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-title h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-nav {
+            list-style: none;
+        }
+        
+        .category-item {
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .category-item:last-child {
+            border-bottom: none;
+        }
+        
+        .category-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-link:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+            color: var(--primary);
+            padding-left: 30px;
+        }
+        
+        .category-link.active {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .category-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .subcategory-list {
+            list-style: none;
+            background-color: rgba(0, 0, 0, 0.02);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .category-item.expanded .subcategory-list {
+            max-height: 500px;
+        }
+        
+        .subcategory-list a {
+            display: block;
+            padding: 12px 25px 12px 55px;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .subcategory-list a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+            padding-left: 60px;
+        }
+        
+        .subcategory-list a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* 评论详情区域样式 */
+        .content-area {
+            background-color: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .thread-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .thread-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .thread-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .thread-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .thread-meta i {
+            color: var(--primary);
+        }
+        
+        .thread-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .author-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--light-gray);
+        }
+        
+        .author-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-level {
+            display: inline-block;
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .thread-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+        
+        .thread-content p {
+            margin-bottom: 15px;
+        }
+        
+        .thread-actions {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .thread-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .thread-action:hover {
+            color: var(--primary);
+        }
+        
+        .thread-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .thread-tag {
+            background-color: rgba(29, 66, 138, 0.1);
+            color: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .thread-tag.hot {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+        }
+        
+        /* 回复区域样式 */
+        .replies-section {
+            margin-top: 50px;
+        }
+        
+        .replies-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .replies-header h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .replies-header h2 i {
+            color: var(--primary);
+        }
+        
+        .reply-count {
+            background-color: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        
+        /* 回复项样式 */
+        .replies-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .reply-item {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .reply-item:hover {
+            background-color: var(--hover-gray);
+        }
+        
+        .reply-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .reply-content {
+            flex: 1;
+        }
+        
+        .reply-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .reply-author {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .reply-time {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .reply-text {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .reply-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .reply-action {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .reply-action:hover {
+            color: var(--primary);
+        }
+        
+        /* 评论输入区域 */
+        .reply-form-section {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: var(--hover-gray);
+            border-radius: 12px;
+        }
+        
+        .reply-form-section h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .reply-form-section h3 i {
+            color: var(--primary);
+        }
+        
+        .reply-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .form-content {
+            flex: 1;
+        }
+        
+        .form-content textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-content textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .pagination a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .pagination a:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .pagination a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .pagination a.arrow {
+            font-size: 1.2rem;
+        }
+        
+        /* 页脚 - 与原页面保持一致 */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 25px 0;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .reply-item {
+                grid-template-columns: 1fr;
+            }
+            
+            .reply-avatar {
+                margin-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                display: none;
+            }
+            
+            .content-area {
+                padding: 25px;
+            }
+            
+            .thread-title {
+                font-size: 1.5rem;
+            }
+            
+            .form-group {
+                flex-direction: column;
+            }
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+        
+        .error-message i {
+            font-size: 4rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .error-message h2 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        const posts = [
+            {
+                id: 1,
+                title: "FIBA 2024年新规则中关于走步违例的判罚变化",
+                author: "篮球裁判老张",
+                authorAvatar: "https://randomuser.me/api/portraits/men/32.jpg",
+                authorLevel: "资深裁判",
+                time: "2024-05-18 09:32",
+                timeAgo: "2小时前",
+                category: "规则探讨",
+                subcategory: "FIBA规则解读",
+                views: "1,258",
+                replies: 42,
+                tags: ["规则讨论", "FIBA", "热门"],
+                content: `<p>各位篮球爱好者和裁判同仁，今天想和大家详细讨论一下FIBA 2024年新规则中关于走步违例的判罚变化。这次修改主要涉及以下几个方面：</p>
+                        
+                        <p>1. 持球移动时中枢脚的认定标准有所放宽，特别是针对「零步」（gather step）的判罚更加明确，允许球员在收球瞬间有一个额外的步数调整。</p>
+                        
+                        <p>2. 对跳步（jump stop）的判罚标准进行了调整，现在允许球员在结束运球后，双脚同时落地作为中枢脚，随后可以抬起任意一脚进行投篮或传球。</p>
+                        
+                        <p>3. 针对快攻中的走步判罚，新规则更加强调「连续性」原则，如果球员的动作保持连贯流畅，一些以往可能被判罚的轻微走步现在可能不被吹罚。</p>
+                        
+                        <p>这些变化对比赛节奏和球员技术动作都会产生影响，特别是对于习惯了旧规则的裁判来说，需要重新适应这些判罚尺度。大家对这些变化有什么看法？在实际执裁中遇到了哪些问题？欢迎一起讨论。</p>`,
+                likes: 32,
+                repliesList: [
+                    {
+                        author: "篮球教练老李",
+                        avatar: "https://randomuser.me/api/portraits/men/67.jpg",
+                        time: "2小时前",
+                        content: "<p>张裁判您好，感谢分享这些新规则变化。我在训练年轻球员时发现，新规则对「零步」的认定确实让球员的突破更加流畅，但也有一些球员借此滥用规则，刻意增加步数。请问在实际判罚中，如何把握这个尺度？</p>",
+                        likes: 15
+                    },
+                    {
+                        author: "篮球裁判老张",
+                        avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+                        time: "1小时前",
+                        content: "<p>@篮球教练老李 您好！关于「零步」的判罚尺度，FIBA的新规则说明中强调了「自然且连贯的动作」这一原则。如果球员的脚步是为了保持平衡或自然衔接下一个动作，通常不会被判罚；但如果明显是刻意增加步数以获得优势，就应该吹罚走步。建议多观看FIBA官方发布的判例视频，会有更直观的理解。</p>",
+                        likes: 28,
+                        isAuthor: true
+                    },
+                    {
+                        author: "篮球爱好者小王",
+                        avatar: "https://randomuser.me/api/portraits/women/34.jpg",
+                        time: "昨天 16:45",
+                        content: "<p>跳步规则的变化对内线球员影响很大，现在很多中锋都开始使用跳步接转身的动作，确实让比赛更具观赏性。不过作为业余爱好者，有时候还是很难判断哪些跳步是合法的，哪些是走步。</p>",
+                        likes: 9
+                    },
+                    {
+                        author: "二级篮球裁判",
+                        avatar: "https://randomuser.me/api/portraits/men/22.jpg",
+                        time: "3天前",
+                        content: "<p>我参加了FIBA的新规则培训，讲师特别提到，这次修改的目的是让比赛更加流畅，减少不必要的中断。对于快攻中的轻微走步，确实鼓励裁判「让比赛继续」，除非是明显的获利性走步。</p><p>另外，新规则对「三步上篮」的判罚也有微调，允许球员在收球后有更自然的步伐调整。</p>",
+                        likes: 21
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "记录台工作中常见的错误及解决方案",
+                author: "赛事记录员小李",
+                authorAvatar: "https://randomuser.me/api/portraits/women/44.jpg",
+                authorLevel: "记录台专员",
+                time: "2024-05-17 14:35",
+                timeAgo: "昨天 14:35",
+                category: "规则探讨",
+                subcategory: "记录台工作",
+                views: "876",
+                replies: 28,
+                tags: ["记录台"],
+                content: `<p>在多年的篮球赛事记录工作中，我总结了一些记录台工作人员常见的错误以及相应的解决方案，分享给大家希望能有所帮助。</p>
+                        
+                        <p><strong>常见错误一：暂停次数登记错误</strong></p>
+                        <p>这是最常见的错误之一。特别是在比赛关键时刻，教练请求暂停时，记录员可能因为紧张而忘记登记或者重复登记。</p>
+                        <p><strong>解决方案：</strong>建议使用标准的表格模板，每支球队的暂停次数用正字法记录，每记录一次就划一笔，这样一目了然，不容易出错。</p>
+                        
+                        <p><strong>常见错误二：进球得分登记混淆</strong></p>
+                        <p>在记录2分和3分球时容易出错，特别是球员在三分线附近投篮时。</p>
+                        <p><strong>解决方案：</strong>严格执行「看脚原则」，即投篮瞬间球员的脚是否踩在三分线上。三分线内为2分，踩线或线外为3分。</p>
+                        
+                        <p><strong>常见错误三：犯规次数统计不准确</strong></p>
+                        <p>球员犯规次数达到5次或6次时需要提醒裁判和教练，但有时会因为走神而漏报。</p>
+                        <p><strong>解决方案：</strong>使用不同颜色的笔或者符号来标记不同球员的犯规，当某球员达到4次犯规时就应该特别关注。</p>
+                        
+                        <p><strong>常见错误四：替换请求处理不及时</strong></p>
+                        <p>球队请求替换时，记录台需要及时鸣笛示意裁判，有时会因为反应慢而延误比赛。</p>
+                        <p><strong>解决方案：</strong>记录员需要全程保持专注，眼睛余光要随时关注教练席的替换请求手势。</p>
+                        
+                        <p>记录台工作看似简单，但需要极高的专注度和责任心。希望各位同行引以为戒，不断提高业务水平。</p>`,
+                likes: 18,
+                repliesList: [
+                    {
+                        author: "裁判长王",
+                        avatar: "https://randomuser.me/api/portraits/men/55.jpg",
+                        time: "昨天 15:20",
+                        content: "<p>小李总结得很到位！特别赞同用正字法记录暂停次数，这个方法我在执裁时也在推广。建议大家把这些常见错误做成检查清单，每次工作前过一遍。</p>",
+                        likes: 12
+                    },
+                    {
+                        author: "业余爱好者",
+                        avatar: "https://randomuser.me/api/portraits/men/88.jpg",
+                        time: "20小时前",
+                        content: "<p>看完才知道记录台工作这么复杂，以后看比赛要更加理解和支持他们的工作了！</p>",
+                        likes: 7
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "NBA与FIBA规则差异对球员表现的影响分析",
+                author: "篮球分析师王哥",
+                authorAvatar: "https://randomuser.me/api/portraits/men/75.jpg",
+                authorLevel: "篮球分析师",
+                time: "2024-05-15 10:20",
+                timeAgo: "3天前",
+                category: "规则对比",
+                subcategory: "国际规则",
+                views: "5,321",
+                replies: 156,
+                tags: ["规则对比", "热门"],
+                content: `<p>作为一名长期关注国际篮球的分析师，我想深入探讨一下NBA与FIBA规则差异对球员表现的影响。</p>
+                        
+                        <p><strong>一、三分线距离差异</strong></p>
+                        <p>NBA的三分线距离为7.24米（角落为6.7米），而FIBA的三分线统一为6.75米。这0.5米的差异看似不大，但对球员的投篮选择和空间利用有显著影响。</p>
+                        <p>在NBA效力多年的国际球员普遍反映，回到国际赛场后三分球变得更加轻松，因为熟悉的投篮距离更近了。</p>
+                        
+                        <p><strong>二、干扰球规则</strong></p>
+                        <p>FIBA对干扰球的判定比NBA更加严格。在FIBA比赛中，球只要接触到篮筐就可以被拍掉，而在NBA必须等球升到最高点并开始下落才算干扰球。</p>
+                        <p>这导致国际球员在进入NBA初期经常因为不敢及时封盖而错失良机。</p>
+                        
+                        <p><strong>三、比赛用球尺寸</strong></p>
+                        <p>NBA使用7号球，而FIBA使用7号球但皮革材质和手感有所不同。FIBA用球相对更加光滑，对球员的运球和投篮手感都有影响。</p>
+                        
+                        <p><strong>四、暂停规定</strong></p>
+                        <p>NBA每支球队每场有6次短暂停和2次长暂停，而FIBA比赛中教练只有在死球状态才能叫暂停，且上下半场各2次，加时赛1次。</p>
+                        <p>这意味着国际球员需要重新适应比赛节奏和暂停策略。</p>
+                        
+                        <p><strong>五、对球员发展的影响</strong></p>
+                        <p>这些规则差异要求球员在职业生涯早期就要培养适应不同规则体系的能力。对于青少年球员来说，理解这些差异并针对性地训练非常重要。</p>
+                        
+                        <p>总的来说，两套规则体系各有特点，没有绝对的优劣。球员想要在国际舞台上取得成功，必须具备快速适应不同规则的能力。</p>`,
+                likes: 89,
+                repliesList: [
+                    {
+                        author: "前职业球员",
+                        avatar: "https://randomuser.me/api/portraits/men/33.jpg",
+                        time: "2天前",
+                        content: "<p>作为一个在两个联盟都打过球的球员，我可以负责任地说，三分线差异的影响比想象中大得多。在NBA练就的投篮节奏到FIBA赛场需要重新调整。</p>",
+                        likes: 45
+                    },
+                    {
+                        author: "篮球教练",
+                        avatar: "https://randomuser.me/api/portraits/women/66.jpg",
+                        time: "2天前",
+                        content: "<p>王哥分析得很到位！我在带青训时就会让学生同时适应两种规则体系，这对他们的成长很有帮助。</p>",
+                        likes: 32
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "如何准确判断比赛中的带球撞人与阻挡犯规？",
+                author: "初级裁判学习中",
+                authorAvatar: "https://randomuser.me/api/portraits/men/12.jpg",
+                authorLevel: "初级裁判",
+                time: "2024-05-14 08:15",
+                timeAgo: "4天前",
+                category: "裁判学习",
+                subcategory: "犯规判罚",
+                views: "2,109",
+                replies: 78,
+                tags: ["裁判学习"],
+                content: `<p>作为一名刚入门的篮球裁判，在判罚带球撞人与阻挡犯规时经常感到困惑。希望有经验的前辈能够指点一二。</p>
+                        
+                        <p><strong>我目前掌握的一些判断原则：</strong></p>
+                        <p>1. 垂直原则：防守球员必须建立合法的防守位置，即躯干保持垂直，双臂收拢。</p>
+                        <p>2. 移动原则：防守球员可以在保持合法位置的前提下横向或向后移动，但不能向前移动。</p>
+                        <p>3. 时间原则：如果进攻球员已经起步并在空中，防守球员再去建立位置则为阻挡。</p>
+                        
+                        <p><strong>我遇到的一些困惑：</strong></p>
+                        <p>1. 当进攻球员有明显的手臂推人动作时，如何界定是进攻犯规还是防守犯规？</p>
+                        <p>2. 在快攻1对1的情况下，如何准确判断？</p>
+                        <p>3. 当双方都有身体接触并且都在移动时，应该如何判定责任？</p>
+                        
+                        <p>恳请有经验的前辈分享一些实用的判断技巧和训练方法。非常感谢！</p>`,
+                likes: 45,
+                repliesList: [
+                    {
+                        author: "国际级裁判",
+                        avatar: "https://randomuser.me/api/portraits/men/77.jpg",
+                        time: "3天前",
+                        content: "<p>年轻裁判这些问题问得很好！我的建议是：1）先看防守位置是否合法；2）再看进攻球员是否有额外的推人动作；3）最后判断接触是否使防守球员获得了不正当优势。记住这三点顺序，一般能做出正确判断。</p>",
+                        likes: 56
+                    },
+                    {
+                        author: "裁判培训师",
+                        avatar: "https://randomuser.me/api/portraits/women/55.jpg",
+                        time: "3天前",
+                        content: "<p>推荐你观看FIBA的官方判例视频，每种情况都有详细解说。另外，多参与实战执法并及时复盘是提高的关键。加油！</p>",
+                        likes: 38
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "国际比赛中记录台人员配置标准是什么？",
+                author: "篮球赛事组织者",
+                authorAvatar: "https://randomuser.me/api/portraits/women/22.jpg",
+                authorLevel: "赛事组织者",
+                time: "2024-05-11 16:40",
+                timeAgo: "1周前",
+                category: "赛事组织",
+                subcategory: "记录台",
+                views: "987",
+                replies: 36,
+                tags: ["记录台", "赛事组织"],
+                content: `<p>我们俱乐部准备举办一场国际邀请赛，想了解一下国际比赛中记录台的人员配置标准是怎样的。</p>
+                        
+                        <p><strong>目前我们计划配置：</strong></p>
+                        <p>1. 记录员1人</p>
+                        <p>2. 计时员1人</p>
+                        <p>3. 30秒计时员1人</p>
+                        <p>4. 助理记录员1人</p>
+                        
+                        <p><strong>想请教几个问题：</strong></p>
+                        <p>1. 这个人员配置是否满足国际比赛要求？</p>
+                        <p>2. 各岗位职责的具体划分是怎样的？</p>
+                        <p>3. 是否需要设置专门的犯规记录员？</p>
+                        <p>4. 对于重要比赛，记录台是否需要设置备用人员？</p>
+                        <p>5. 记录台人员之间如何进行有效的沟通和协调？</p>
+                        
+                        <p>希望有经验的朋友能够分享一些组织国际比赛的经验，非常感谢！</p>`,
+                likes: 22,
+                repliesList: [
+                    {
+                        author: "FIBA技术代表",
+                        avatar: "https://randomuser.me/api/portraits/men/99.jpg",
+                        time: "5天前",
+                        content: "<p>根据FIBA规定，标准记录台配置包括：记录员、计时员、30秒计时员各1人，必要时增设助理记录员。对于高级别比赛，建议配置5-6人，并设置备用人员以应对突发情况。</p>",
+                        likes: 28
+                    },
+                    {
+                        author: "赛事运营总监",
+                        avatar: "https://randomuser.me/api/portraits/women/88.jpg",
+                        time: "4天前",
+                        content: "<p>除了基本配置，建议配备一名记录台主管负责统筹协调。另外，正式比赛前一定要进行至少2次全流程演练，确保每位工作人员都熟悉自己的职责。</p>",
+                        likes: 19
+                    }
+                ]
+            }
+        ];
+
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function loadPost() {
+            const postId = getUrlParameter('id');
+            
+            if (!postId) {
+                showError();
+                return;
+            }
+
+            const post = posts.find(p => p.id === parseInt(postId));
+            
+            if (!post) {
+                showError();
+                return;
+            }
+
+            document.title = post.title + " | 篮球论坛 | 球知社";
+
+            document.querySelector('.breadcrumb ul li:last-child').textContent = post.title;
+
+            document.querySelector('.thread-title').textContent = post.title;
+
+            const metaHtml = `<span><i class="fas fa-folder"></i> ${post.category} > ${post.subcategory}</span>
+                              <span><i class="fas fa-eye"></i> ${post.views} 次浏览</span>
+                              <span><i class="fas fa-comment"></i> ${post.replies} 条回复</span>
+                              <span><i class="fas fa-clock"></i> 发布于 ${post.time}</span>`;
+            document.querySelector('.thread-header .thread-meta').innerHTML = metaHtml;
+
+            document.querySelector('.author-avatar').src = post.authorAvatar;
+            document.querySelector('.author-info h3').textContent = post.author;
+            document.querySelector('.author-level').textContent = post.authorLevel;
+
+            document.querySelector('.thread-content').innerHTML = post.content;
+
+            const tagsHtml = post.tags.map(tag => 
+                tag === '热门' ? '<span class="thread-tag hot">' + tag + '</span>' : '<span class="thread-tag">' + tag + '</span>'
+            ).join('');
+            document.querySelector('.thread-tags').innerHTML = tagsHtml;
+
+            document.querySelector('.thread-actions .thread-action:first-child').innerHTML = 
+                '<i class="fas fa-thumbs-up"></i> 赞同 (' + post.likes + ')';
+
+            document.querySelector('.reply-count').textContent = post.replies;
+
+            const repliesListHtml = post.repliesList.map(reply => {
+                const authorLabel = reply.isAuthor ? ' <span class="author-level">作者</span>' : '';
+                return `<div class="reply-item">
+                            <img src="${reply.avatar}" alt="用户头像" class="reply-avatar">
+                            <div class="reply-content">
+                                <div class="reply-header">
+                                    <span class="reply-author">${reply.author}${authorLabel}</span>
+                                    <span class="reply-time">${reply.time}</span>
+                                </div>
+                                <div class="reply-text">
+                                    ${reply.content}
+                                </div>
+                                <div class="reply-actions">
+                                    <a href="#" class="reply-action"><i class="fas fa-thumbs-up"></i> ${reply.likes}</a>
+                                    <a href="#" class="reply-action"><i class="fas fa-reply"></i> 回复</a>
+                                </div>
+                            </div>
+                        </div>`;
+            }).join('');
+            document.querySelector('.replies-list').innerHTML = repliesListHtml;
+
+            document.querySelector('.content-area').style.display = 'block';
+        }
+
+        function showError() {
+            document.querySelector('.breadcrumb ul li:last-child').textContent = '帖子不存在';
+            const contentArea = document.querySelector('.content-area');
+            contentArea.innerHTML = `
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h2>帖子不存在</h2>
+                    <p>您访问的帖子不存在或已被删除。</p>
+                    <a href="论坛.html" class="btn-new-thread" style="display: inline-flex; margin-top: 20px;">
+                        <i class="fas fa-arrow-left"></i>
+                        返回论坛
+                    </a>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadPost);
+    </script>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="../技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html" class="active"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><a href="论坛.html">篮球论坛</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><span>FIBA 2024年新规则中关于走步违例的判罚变化</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 主内容区域 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 左侧导航栏 -->
+            <aside class="sidebar">
+                <div class="sidebar-title">
+                    <h2><i class="fas fa-th-list"></i> 论坛版块</h2>
+                </div>
+                <ul class="category-nav">
+                    <li class="category-item expanded">
+                        <a href="#" class="category-link active">
+                            <div class="category-icon">
+                                <i class="fas fa-fire-alt"></i>
+                                <span>热门讨论</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-link">
+                            <div class="category-icon">
+                                <i class="fas fa-gavel"></i>
+                                <span>规则探讨</span>
+                            </div>
+                        </a>
+                        <ul class="subcategory-list">
+                            <li><a href="#" class="active">FIBA规则解读</a></li>
+                            <li><a href="#">NBA规则讨论</a></li>
+                            <li><a href="#">裁判判罚争议</a></li>
+                            <li><a href="#">规则变更分析</a></li>
+                        </ul>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-link">
+                            <div class="category-icon">
+                                <i class="fas fa-trophy"></i>
+                                <span>赛事讨论</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-link">
+                            <div class="category-icon">
+                                <i class="fas fa-users"></i>
+                                <span>球队与球员</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-link">
+                            <div class="category-icon">
+                                <i class="fas fa-running"></i>
+                                <span>技术与训练</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-link">
+                            <div class="category-icon">
+                                <i class="fas fa-tshirt"></i>
+                                <span>装备交流</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-link">
+                            <div class="category-icon">
+                                <i class="fas fa-bullhorn"></i>
+                                <span>公告与活动</span>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            
+            <!-- 右侧评论详情区域 -->
+            <section class="content-area">
+                <!-- 主题内容 -->
+                <div class="thread-header">
+                    <h1 class="thread-title">FIBA 2024年新规则中关于走步违例的判罚变化</h1>
+                    
+                    <div class="thread-meta">
+                        <span><i class="fas fa-folder"></i> 规则探讨 > FIBA规则解读</span>
+                        <span><i class="fas fa-eye"></i> 1,258 次浏览</span>
+                        <span><i class="fas fa-comment"></i> 42 条回复</span>
+                        <span><i class="fas fa-clock"></i> 发布于 2024-05-18 09:32</span>
+                    </div>
+                    
+                    <div class="thread-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="用户头像" class="author-avatar">
+                        <div class="author-info">
+                            <h3>篮球裁判老张</h3>
+                            <span class="author-level">资深裁判</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-content">
+                        <p>各位篮球爱好者和裁判同仁，今天想和大家详细讨论一下FIBA 2024年新规则中关于走步违例的判罚变化。这次修改主要涉及以下几个方面：</p>
+                        
+                        <p>1. 持球移动时中枢脚的认定标准有所放宽，特别是针对"零步"（gather step）的判罚更加明确，允许球员在收球瞬间有一个额外的步数调整。</p>
+                        
+                        <p>2. 对跳步（jump stop）的判罚标准进行了调整，现在允许球员在结束运球后，双脚同时落地作为中枢脚，随后可以抬起任意一脚进行投篮或传球。</p>
+                        
+                        <p>3. 针对快攻中的走步判罚，新规则更加强调"连续性"原则，如果球员的动作保持连贯流畅，一些以往可能被判罚的轻微走步现在可能不被吹罚。</p>
+                        
+                        <p>这些变化对比赛节奏和球员技术动作都会产生影响，特别是对于习惯了旧规则的裁判来说，需要重新适应这些判罚尺度。大家对这些变化有什么看法？在实际执裁中遇到了哪些问题？欢迎一起讨论。</p>
+                    </div>
+                    
+                    <div class="thread-tags">
+                        <span class="thread-tag">规则讨论</span>
+                        <span class="thread-tag">FIBA</span>
+                        <span class="thread-tag hot">热门</span>
+                    </div>
+                    
+                    <div class="thread-actions">
+                        <a href="#" class="thread-action"><i class="fas fa-thumbs-up"></i> 赞同 (32)</a>
+                        <a href="#" class="thread-action favorite-btn"><i class="fas fa-bookmark"></i> <span>收藏</span></a>
+                        <a href="#" class="thread-action"><i class="fas fa-share-alt"></i> 分享</a>
+                        <a href="#" class="thread-action"><i class="fas fa-flag"></i> 举报</a>
+                    </div>
+                </div>
+                
+                <!-- 回复列表 -->
+                <div class="replies-section">
+                    <div class="replies-header">
+                        <h2><i class="fas fa-reply"></i> 全部回复 <span class="reply-count">42</span></h2>
+                    </div>
+                    
+                    <div class="replies-list">
+                        <!-- 回复1 -->
+                        <div class="reply-item">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="用户头像" class="reply-avatar">
+                            <div class="reply-content">
+                                <div class="reply-header">
+                                    <span class="reply-author">篮球教练老李</span>
+                                    <span class="reply-time">2小时前</span>
+                                </div>
+                                <div class="reply-text">
+                                    <p>张裁判您好，感谢分享这些新规则变化。我在训练年轻球员时发现，新规则对"零步"的认定确实让球员的突破更加流畅，但也有一些球员借此滥用规则，刻意增加步数。请问在实际判罚中，如何把握这个尺度？</p>
+                                </div>
+                                <div class="reply-actions">
+                                    <a href="#" class="reply-action"><i class="fas fa-thumbs-up"></i> 15</a>
+                                    <a href="#" class="reply-action"><i class="fas fa-reply"></i> 回复</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 回复2（作者回复） -->
+                        <div class="reply-item">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="用户头像" class="reply-avatar">
+                            <div class="reply-content">
+                                <div class="reply-header">
+                                    <span class="reply-author">篮球裁判老张 <span class="author-level">作者</span></span>
+                                    <span class="reply-time">1小时前</span>
+                                </div>
+                                <div class="reply-text">
+                                    <p>@篮球教练老李 您好！关于"零步"的判罚尺度，FIBA的新规则说明中强调了"自然且连贯的动作"这一原则。如果球员的脚步是为了保持平衡或自然衔接下一个动作，通常不会被判罚；但如果明显是刻意增加步数以获得优势，就应该吹罚走步。建议多观看FIBA官方发布的判例视频，会有更直观的理解。</p>
+                                </div>
+                                <div class="reply-actions">
+                                    <a href="#" class="reply-action"><i class="fas fa-thumbs-up"></i> 28</a>
+                                    <a href="#" class="reply-action"><i class="fas fa-reply"></i> 回复</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 回复3 -->
+                        <div class="reply-item">
+                            <img src="https://randomuser.me/api/portraits/women/34.jpg" alt="用户头像" class="reply-avatar">
+                            <div class="reply-content">
+                                <div class="reply-header">
+                                    <span class="reply-author">篮球爱好者小王</span>
+                                    <span class="reply-time">昨天 16:45</span>
+                                </div>
+                                <div class="reply-text">
+                                    <p>跳步规则的变化对内线球员影响很大，现在很多中锋都开始使用跳步接转身的动作，确实让比赛更具观赏性。不过作为业余爱好者，有时候还是很难判断哪些跳步是合法的，哪些是走步。</p>
+                                </div>
+                                <div class="reply-actions">
+                                    <a href="#" class="reply-action"><i class="fas fa-thumbs-up"></i> 9</a>
+                                    <a href="#" class="reply-action"><i class="fas fa-reply"></i> 回复</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 回复4 -->
+                        <div class="reply-item">
+                            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="用户头像" class="reply-avatar">
+                            <div class="reply-content">
+                                <div class="reply-header">
+                                    <span class="reply-author">二级篮球裁判</span>
+                                    <span class="reply-time">3天前</span>
+                                </div>
+                                <div class="reply-text">
+                                    <p>我参加了FIBA的新规则培训，讲师特别提到，这次修改的目的是让比赛更加流畅，减少不必要的中断。对于快攻中的轻微走步，确实鼓励裁判"让比赛继续"，除非是明显的获利性走步。</p>
+                                    <p>另外，新规则对"三步上篮"的判罚也有微调，允许球员在收球后有更自然的步伐调整。</p>
+                                </div>
+                                <div class="reply-actions">
+                                    <a href="#" class="reply-action"><i class="fas fa-thumbs-up"></i> 21</a>
+                                    <a href="#" class="reply-action"><i class="fas fa-reply"></i> 回复</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 分页 -->
+                    <div class="pagination">
+                        <a href="#" class="arrow"><i class="fas fa-chevron-left"></i></a>
+                        <a href="#" class="active">1</a>
+                        <a href="#">2</a>
+                        <a href="#">3</a>
+                        <a href="#">4</a>
+                        <a href="#">5</a>
+                        <a href="#" class="arrow"><i class="fas fa-chevron-right"></i></a>
+                    </div>
+                    
+                    <!-- 回复表单 -->
+                    <div class="reply-form-section">
+                        <h3><i class="fas fa-pen"></i> 发表回复</h3>
+                        <form class="reply-form">
+                            <div class="form-group">
+                                <img src="https://randomuser.me/api/portraits/lego/1.jpg" alt="你的头像" class="form-avatar">
+                                <div class="form-content">
+                                    <textarea placeholder="分享你的观点..."></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-submit">
+                                    <i class="fas fa-paper-plane"></i>
+                                    发布回复
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>球知社</h3>
+                    <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球规则，提升篮球技能。</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-wechat"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 关于我们</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球规则</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 赛事信息</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 技术教程</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 装备评测</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> contact@qiuzhishe.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 北京市朝阳区体育中心路88号</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 球知社 版权所有 | 篮球百科知识平台</p>
+            </div>
+        </div>
+    </footer>
+    <script>window.pagePath = '论坛子网页.html';</script>
+    <script src="favorites.js"></script>
+</body>
+</html>

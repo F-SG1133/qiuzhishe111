@@ -1,0 +1,1147 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>篮球历史 | 球知社</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+    .container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+        
+    header {
+        background-color: white;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-decoration: none;
+        transition: transform 0.3s;
+    }
+    
+    .logo:hover {
+        transform: scale(1.05);
+    }
+    
+    .logo i {
+        color: var(--secondary);
+        font-size: 2.2rem;
+    }
+    
+    .logo span {
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .nav-container {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        justify-content: space-between;
+        margin-left: 40px;
+    }
+    
+    .main-nav {
+        display: flex;
+        list-style: none;
+        gap: 28px;
+    }
+    
+    .main-nav a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 600;
+        font-size: 1.05rem;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 0;
+    }
+    
+    .main-nav a:hover,
+    .main-nav a.active {
+        color: var(--primary);
+    }
+    
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    
+    .nav-right a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 600;
+        font-size: 1.05rem;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        border-radius: 8px;
+    }
+    
+    .nav-right a:hover {
+        color: var(--primary);
+        background-color: rgba(255, 107, 0, 0.05);
+    }
+    
+    .user-actions {
+        display: flex;
+        gap: 15px;
+        margin-left: 10px;
+    }
+    .btn {
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        font-size: 1rem;
+    }
+    
+    .btn-login {
+        background-color: transparent;
+        color: var(--secondary);
+        border: 2px solid var(--secondary);
+    }
+    
+    .btn-login:hover {
+        background-color: var(--secondary);
+        color: white;
+    }
+    
+    .btn-register {
+        background-color: var(--primary);
+        color: white;
+        box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+    }
+    
+    .btn-register:hover {
+        background-color: #e55c00;
+        transform: translateY(-3px);
+    }
+        
+    /* 本页不再使用顶部大横幅，保留样式空位避免影响其他页面引入 */
+        
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 72px;
+            z-index: 900;
+        }
+        
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+        }
+        
+        .breadcrumb-list a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb-list a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb-list .active {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+    .content-wrapper {
+        display: flex;
+        gap: 24px;
+        padding: 24px 0 32px;
+    }
+        
+    .side-nav {
+        width: 240px;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            overflow-y: auto;
+            max-height: calc(100vh - 120px);
+        }
+        
+        .side-nav-list {
+            list-style: none;
+        }
+        
+        .side-nav-item {
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .side-nav-item:last-child {
+            border-bottom: none;
+        }
+        
+        .side-nav-link {
+            display: block;
+            padding: 18px 40px 18px 25px; /* 右侧预留箭头空间 */
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+        
+        .side-nav-link:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            padding-left: 35px;
+        }
+        
+        .side-nav-link.active {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+        /* 统一的子菜单样式（与球星页面保持一致） */
+        .side-sub-nav {
+            list-style: none;
+            padding: 0 0 12px 35px;
+            background-color: #fff;
+            display: none;
+        }
+        .side-sub-nav li {
+            margin-bottom: 4px;
+        }
+        .side-sub-link {
+            display: block;
+            padding: 4px 25px 4px 8px;
+            font-size: 0.8rem;
+            color: var(--gray);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+        .side-sub-link:hover {
+            color: var(--primary);
+            border-left-color: var(--primary);
+            padding-left: 12px;
+        }
+        .side-nav-item.open .side-sub-nav {
+            display: block;
+        }
+        /* 仅对带子菜单的项显示折叠箭头 */
+        .side-nav-item.has-sub > .side-nav-link::after {
+            content: '';
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid var(--primary); /* 小三角朝下 */
+            transition: transform 0.2s ease;
+        }
+        .side-nav-item.has-sub:not(.open) > .side-nav-link::after {
+            transform: translateY(-50%) rotate(-90deg);
+        }
+        
+    .main-content {
+        flex: 1;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        padding: 28px 32px 32px;
+    }
+        
+    .history-section {
+        margin-bottom: 40px;
+        scroll-margin-top: 150px;
+    }
+        
+    .section-header {
+        margin-bottom: 24px;
+    }
+        
+    .section-header h2 {
+        font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+    .section-header p {
+        color: var(--dark);        /* 与正文文字颜色一致 */
+        font-size: 0.95rem;        /* 不再放大 */
+        line-height: 1.8;
+        }
+        
+    .history-section p {
+        color: var(--dark);
+        font-size: 0.95rem;
+        line-height: 1.8;
+        margin-bottom: 12px;
+        }
+        
+        /* 时间轴样式 */
+        .timeline {
+            margin: 24px 0 32px;
+            padding: 20px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .timeline-track {
+            display: flex;
+            gap: 30px;
+            min-width: max-content;
+            position: relative;
+            padding: 0 20px;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 1;
+        }
+        
+        .timeline-item {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 100px;
+        }
+        
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            margin-bottom: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .timeline-dot:hover {
+            transform: scale(1.3);
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        
+        .timeline-event {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-align: center;
+            line-height: 1.4;
+            max-width: 90px;
+        }
+        
+        .sub-section {
+            margin-bottom: 25px;
+            scroll-margin-top: 150px;
+        }
+        
+        .sub-section h3 {
+        font-size: 1.25rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        /* 历史图片通用样式：略小、可点击放大 */
+        .history-image-thumb {
+            max-width: 45%;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .history-image-thumb:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+        }
+        
+        .image-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .image-modal.open {
+            display: flex;
+        }
+        
+        .image-modal-content {
+            position: relative;
+            max-width: 80%;
+            max-height: 85%;
+        }
+        
+        .image-modal-content img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        
+        .image-modal-close {
+            position: absolute;
+            top: -32px;
+            right: -32px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        footer {
+            background-color: #222;
+            color: white;
+            margin-top: 80px;
+            padding: 50px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+        
+        .footer-column p {
+            color: #aaa;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid #333;
+            margin-top: 50px;
+            padding: 25px 0;
+            text-align: center;
+            color: #aaa;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        /* 收藏按钮样式 */
+        .favorite-btn {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .favorite-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            background-color: #e55c00;
+            box-shadow: 0 6px 25px rgba(255, 107, 0, 0.4);
+        }
+
+        .favorite-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .favorite-btn.active {
+            color: #ffd700;
+        }
+
+        /* 响应式设计中收藏按钮的适配 */
+        @media (max-width: 768px) {
+            .favorite-btn {
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+  </style>
+</head>
+<body>
+  <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"  class="active"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li><a href="guanyulanqiu.html">关于篮球</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li class="active">篮球历史</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="content-wrapper">
+      <aside class="side-nav">
+        <ul class="side-nav-list">
+          <li class="side-nav-item">
+            <a href="#zongshu" class="side-nav-link active">
+                            总述
+            </a>
+          </li>
+
+          <li class="side-nav-item open has-sub">
+            <a href="#zaoqi" class="side-nav-link">
+                            早期历史
+            </a>
+            <ul class="side-sub-nav">
+              <li><a href="#youxi-de-faming" class="side-sub-link">游戏的发明</a></li>
+              <li><a href="#yuanshi-guize" class="side-sub-link">奈史密斯的原始规则</a></li>
+              <li><a href="#diyichang-bisai" class="side-sub-link">第一场篮球比赛</a></li>
+              <li><a href="#nvzi-lanqiu" class="side-sub-link">女子篮球</a></li>
+            </ul>
+          </li>
+
+          <li class="side-nav-item">
+            <a href="#ymca" class="side-nav-link">YMCA、美国陆军推广发展</a>
+          </li>
+
+          <li class="side-nav-item">
+            <a href="#zaoqi-lianmeng" class="side-nav-link">早期的职业联赛、球队和组织</a>
+          </li>
+
+          <li class="side-nav-item">
+            <a href="#spalding-1922" class="side-nav-link">1922年的斯伯丁篮球</a>
+          </li>
+
+          <li class="side-nav-item">
+            <a href="#meiguo-daxue" class="side-nav-link">美国大学篮球</a>
+          </li>
+
+          <li class="side-nav-item">
+            <a href="#shoujie-yundonghui" class="side-nav-link">首届国际运动会</a>
+          </li>
+
+          <li class="side-nav-item">
+            <a href="#fiba" class="side-nav-link">国际篮联的成立</a>
+          </li>
+
+          <li class="side-nav-item has-sub">
+                        <a href="#nba-lishi" class="side-nav-link">NBA历史</a>
+            <ul class="side-sub-nav">
+              <li><a href="#xiandai-nba" class="side-sub-link">现代NBA</a></li>
+              <li><a href="#aba" class="side-sub-link">美国篮球协会</a></li>
+              <li><a href="#feiyi" class="side-sub-link">非裔美国人篮球</a></li>
+              <li><a href="#aoyun-lanqiu" class="side-sub-link">奥运篮球</a></li>
+            </ul>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="main-content">
+        <!-- 收藏按钮 -->
+        <button class="favorite-btn" id="favoriteBtn" title="收藏本页面">
+            <i class="far fa-star"></i>
+        </button>
+        <section id="zongshu" class="history-section">
+          <div class="section-header">
+            <h2>总述</h2>
+            <div class="timeline">
+              <div class="timeline-line"></div>
+              <div class="timeline-track">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-year">1891</div>
+                  <div class="timeline-event">篮球发明</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-year">1932</div>
+                  <div class="timeline-event">FIBA成立</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-year">1936</div>
+                  <div class="timeline-event">奥运会首赛</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-year">1946</div>
+                  <div class="timeline-event">NBA成立</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-year">1992</div>
+                  <div class="timeline-event">梦之队</div>
+                </div>
+              </div>
+            </div>
+            <p>
+              篮球起源于 1891 年，由加拿大体育教师詹姆斯·奈史密斯（James Naismith）在美国马萨诸塞州斯普林菲尔德的国际基督教青年会（YMCA）训练学校发明。
+              奈史密斯设计这项运动的初衷，是在冬季为学生提供一项能保持体能、又尽量降低受伤风险的室内运动——相比当时流行的橄榄球，篮球的身体对抗更可控。
+            </p>
+            <p>
+              这项最初只在一间体育馆中进行的小游戏，随着 20 世纪的推进迅速发展并风靡全球：先是在美国的 YMCA 与大学校园中普及，随后诞生了职业联赛与各类锦标赛；
+              1946 年美国国家篮球协会（NBA）成立，此后逐渐成长为一个价值数十亿美元的体育产业。如今，篮球不仅是一项竞技运动，更是深深融入美国乃至世界各地的流行文化之中。
+            </p>
+          </div>
+          <figure style="margin: 16px 0 0; text-align: center;">
+            <img src="关于篮球+健康专区 图片/关于篮球-篮球历史-图片1.jpg" alt="詹姆斯·奈史密斯在斯普林菲尔德发明篮球" class="history-image-thumb">
+            <figcaption style="margin-top: 8px; color: var(--gray); font-size: 0.9rem;">
+              图 1：詹姆斯·奈史密斯于 1891 年在马萨诸塞州斯普林菲尔德的国际基督教青年会训练学校发明了篮球。
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="zaoqi" class="history-section">
+          <div class="section-header">
+            <h2>早期历史</h2>
+          </div>
+
+          <article id="youxi-de-faming" class="sub-section">
+            <h3>游戏的发明</h3>
+            <p>
+              早在奈史密斯之前，人们就已经在探索各种以“把球投向高处目标”为核心的技巧性游戏。
+              其中一项游戏要求玩家将球投向一个用树枝编织的目标，该目标高高架设在大型运动场中央的杆子上；成功击中即可获得少量奖励。
+              这些早期游戏为后来篮球的诞生提供了灵感。
+            </p>
+            <p>
+              1891 年 12 月，詹姆斯·奈史密斯在斯普林菲尔德 YMCA 国际训练学校正式设计出一套全新的室内运动：<strong>使用足球和两个桃篮</strong>，
+              将球投进高处的篮筐得分。他为此拟定了 13 条基本规则，并将班上的 18 名学生分成两队（每队 9 人），开始尝试这项新游戏。
+            </p>
+            <p>
+              当时的篮筐是封底的水果篮，每次投中后都需要搬来梯子把球取出；不久之后，人们在篮底开孔，用棍子把球捅出来，游戏节奏才有所加快。
+              随着规则逐渐被周围学校和 YMCA 分会采纳，这项新运动开始在北美迅速传播。1892 年 3 月 11 日，马萨诸塞州斯普林菲尔德举行了第一场公开篮球比赛。
+            </p>
+            <figure style="margin-top: 12px; text-align: center;">
+              <img src="关于篮球+健康专区 图片/关于篮球-篮球历史-图片2.jpg" alt="篮球运动起源的体育馆" class="history-image-thumb">
+              <figcaption style="margin-top: 8px; color: var(--gray); font-size: 0.9rem;">
+                图 2：篮球运动起源于基督教工人学校（现斯普林菲尔德学院）的体育馆，约建于 1887 年。
+              </figcaption>
+            </figure>
+          </article>
+
+          <article id="yuanshi-guize" class="sub-section">
+            <h3>奈史密斯的原始规则</h3>
+            <p>
+              1892 年，奈史密斯在《三角》（The Triangle）杂志上发表文章，系统列出了最初的
+              <strong>13 条篮球规则</strong>，为这项运动奠定了基础。这些规则强调传球配合、限制身体对抗，并通过犯规与罚下机制保护球员安全。
+            </p>
+            <ol style="margin: 16px 0 0 1.2em; line-height: 1.8;">
+              <li>可以用一只手或双手将球向任意方向抛出。</li>
+              <li>可以用一只手或双手向任何方向击球。</li>
+              <li>球员不能带球跑动，必须从接球的位置将球扔出去，但对于高速奔跑时接球的球员，可以酌情考虑。</li>
+              <li>球必须握在手中或双手之间，不能用手臂或身体来夹持或抱球。</li>
+              <li>任何球员不得以任何方式用肩膀顶撞、拉拽、推搡、绊倒或击打对方球员。第一次违反此规则将被判犯规，第二次违反将被罚下场，直至下一个进球为止；如果明显带有伤害对方球员的意图，则将被罚下场直至比赛结束，且不得替换球员上场。</li>
+              <li>犯规行为包括用拳头击球、违反规则 3 和 4，以及规则 5 中描述的行为。</li>
+              <li>如果任何一方连续三次犯规，则对方得一球。</li>
+              <li>球从地面投掷或击入篮筐并留在篮筐内，即算得分。如果球停在篮筐边缘，而对方移动了篮筐，也算得分。</li>
+              <li>球出界后，应由最先触球者掷入场内继续比赛。如有争议，裁判应直接将球掷入场内。掷球者有五秒钟的持球时间，若超过五秒，球权将判给对方。若任何一方持续拖延比赛，裁判应判其犯规。</li>
+              <li>裁判员应负责评判球员的犯规情况，并记录犯规次数，当连续三次犯规发生时，应通知主裁判。</li>
+              <li>主裁判负责判定球的运行状态，决定球是否在比赛进行中、是否在界内以及球属于哪一方，并负责计时、判定进球是否有效及记录比分。</li>
+              <li>比赛时间分为上下半场，每半场十五分钟，中间休息五分钟。</li>
+              <li>在规定时间内进球最多的一方将赢得比赛。如果出现平局，经双方队长同意，比赛可以继续进行，直到再进一球为止。</li>
+            </ol>
+            <figure style="margin-top: 12px; text-align: center;">
+              <img src="关于篮球+健康专区 图片/关于篮球-篮球历史-图片3.jpg" alt="奈史密斯公布的 13 条篮球规则插图" class="history-image-thumb">
+              <figcaption style="margin-top: 8px; color: var(--gray); font-size: 0.9rem;">
+                图 3：奈史密斯在 1892 年《三角》杂志上发表的文章中，列出的 13 条篮球规则插图。
+              </figcaption>
+            </figure>
+          </article>
+
+          <article id="diyichang-bisai" class="sub-section">
+            <h3>第一场篮球比赛</h3>
+            <p>
+              1891 年 12 月 21 日，奈史密斯在斯普林菲尔德正式向学生公布这项新游戏的规则，
+              并在军械库街的球场组织了一场 9 对 9 的比赛——使用一只足球和两个桃篮。
+              有人提议以他的名字命名这项运动，但奈史密斯笑着说：“我们有球和篮筐，为什么不叫它<strong>篮球</strong>呢？”
+            </p>
+            <p>
+              参加这场比赛的 18 名球员分别是：约翰·G·汤普森、尤金·S·利比、埃德温·P·拉格尔斯、威廉·R·蔡斯、T·邓肯·帕顿、弗兰克·马汉、
+              芬利·G·麦克唐纳、威廉·H·戴维斯和莱曼·阿奇博尔德，他们以 1 比 0 战胜了乔治·韦勒、威尔伯特·凯里、欧内斯特·希尔德纳、
+              雷蒙德·凯恩、石川源三郎、本杰明·S·弗伦奇、富兰克林·巴恩斯、乔治·戴和亨利·格伦，进球者是蔡斯。
+            </p>
+            <p>
+              与今天的比赛相比，最初的篮球有许多不同之处：早期使用封底桃篮作篮筐，球必须人工取出；到 1906 年，人们才开始使用金属篮圈、球网和篮板。
+              1894 年，奈史密斯联系斯伯丁公司制造了首批专用篮球，逐渐取代了最初使用的足球。
+            </p>
+          </article>
+
+          <article id="nvzi-lanqiu" class="sub-section">
+            <h3>女子篮球</h3>
+            <p>
+              篮球发明后不久，女子篮球也迅速发展起来。附近史密斯学院的体育教师森达·贝伦森前往奈史密斯所在学院学习规则，
+              深受这项新运动及其蕴含的团队合作和公平竞争精神吸引，并在校内根据女性特点对规则做出适当调整，组织学生比赛。
+            </p>
+            <p>
+              仅仅 11 个月后，第一场正式的女子校际篮球比赛在加州大学和海德小姐学校之间举行。
+              1899 年，在斯普林菲尔德举行的体育训练会议上，专门的委员会成立，负责制定女子篮球通用规则。
+              随着规则逐渐统一，女子篮球很快在全美各地的中小学、学院和大学中普及开来。
+            </p>
+          </article>
+        </section>
+
+        <section id="ymca" class="history-section">
+          <div class="section-header">
+            <h2>YMCA、美国陆军推广发展</h2>
+          </div>
+          <p>
+            基督教青年会（YMCA）在篮球运动从美国走向世界的过程中扮演了关键角色。
+            19 世纪末到 20 世纪初，大批 YMCA 传教士和体育教师将篮球规则带到各地：1893 年，梅尔·里德奥特在巴黎蒙马特安排了第一场欧洲篮球比赛；
+            同一时期，鲍勃·盖利将篮球带到中国天津，邓肯·帕顿去了印度，石川源三郎去了日本，C·哈里克则前往波斯。
+          </p>
+          <p>
+            第一次世界大战爆发后，美国陆军于 1917 年开始在欧洲作战。美军随军的官兵和体育教官在军营、训练场和临时营地中组织篮球比赛，
+            让这项运动随着美国远征军的脚步传播到欧洲大陆。奈史密斯本人也曾在战时于法国的 YMCA 工作两年，继续推广篮球运动。
+          </p>
+        </section>
+
+        <section id="zaoqi-lianmeng" class="history-section">
+          <div class="section-header">
+            <h2>早期的职业联赛、球队和组织</h2>
+          </div>
+          <p>
+            篮球在学校和 YMCA 普及之后，很快催生了职业化的尝试。1898 年，第一个职业篮球联赛——全国篮球联赛（National Basketball League）成立，
+            共有六支球队参加，特伦顿国民队（Trenton Nationals）获得首届冠军，随后纽约流浪者队、布里斯托尔打桩机队和卡姆登电气队也先后夺冠。
+            由于经济和组织等多重因素，这一早期联赛于 1904 年解散。
+          </p>
+          <p>
+            此后，虽然有大量小型锦标赛和挑战赛出现，但真正具有号召力的往往是一些“巡回表演+强队挑战”的比赛。
+            其中最具代表性的便是初代凯尔特人队，他们被认为是“篮球之父”，一度被誉为“世界篮球冠军”。
+            球员必须与球队签约，并像马戏团一样跟随球队在各城镇巡回比赛，从 1922 年辉煌至 1928 年，最终因所有权问题而解散。
+          </p>
+          <p>
+            1922 年，第一支全非裔美国人职业球队——伦斯队（New York Renaissance，又称哈莱姆文艺复兴队）成立，
+            成为初代凯尔特人的常客对手，并在 1939 年赢得首届世界职业篮球锦标赛冠军。20 世纪 20–30 年代，
+            东部篮球联盟（1909 年成立）、大都会篮球联盟（1921 年成立）和美国篮球联盟（1925 年成立）是最重要的地区性职业联赛。
+          </p>
+        </section>
+
+        <section id="spalding-1922" class="history-section">
+          <div class="section-header">
+            <h2>1922年的斯伯丁篮球</h2>
+          </div>
+          <p>
+            随着比赛水平的提高和规则的完善，人们逐渐意识到需要一种<strong>专门为篮球设计的用球</strong>。
+            1894 年起，奈史密斯与斯伯丁公司合作研发专用篮球，用以取代最初使用的足球。
+            到 1920 年代，斯伯丁生产的篮球已在职业联赛和高水平赛事中广泛使用，成为当时质量和标准的象征。
+          </p>
+          <figure style="margin-top: 12px; text-align: center;">
+            <img src="关于篮球+健康专区 图片/关于篮球-篮球历史-图片4.jpg" alt="1922 年的斯伯丁篮球" class="history-image-thumb">
+            <figcaption style="margin-top: 8px; color: var(--gray); font-size: 0.9rem;">
+              图 4：1922 年的斯伯丁篮球，是早期职业篮球比赛中广泛使用的器材之一。
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="meiguo-daxue" class="history-section">
+          <div class="section-header">
+            <h2>美国大学篮球</h2>
+          </div>
+          <p>
+            除了 YMCA，美国高校是篮球早期发展中最活跃的力量之一。已知第一支与校外球队比赛的大学队是范德比尔特大学，
+            他们于 1893 年 2 月 7 日在田纳西州纳什维尔对阵当地 YMCA。第二场有记录的大学对外比赛是 1893 年 4 月 8 日日内瓦学院对阵新布莱顿 YMCA，日内瓦学院以 3 比 0 获胜。
+          </p>
+          <p>
+            有记录的第一场大学球队之间的比赛发生在 1895 年 2 月 9 日，由哈姆林大学对阵明尼苏达农工大学（后并入明尼苏达大学），采用每队 9 名球员的规则。
+            第一场采用现代<strong>五人制</strong>规则的大学间比赛通常被认为是 1896 年 1 月 18 日芝加哥大学对阵爱荷华大学的比赛，
+            比赛由曾在斯普林菲尔德向奈史密斯学习过的阿莫斯·阿隆佐·斯塔格组织，最终芝加哥队以 15 比 12 获胜。
+          </p>
+          <p>
+            1897 年起，美国业余体育联盟（AAU）开始从 YMCA 手中接管篮球活动的管理权。
+            1905 年 4 月，15 所大学代表成立了“篮球规则委员会”，负责大学篮球的竞赛规则制定，该机构于 1909 年并入全国大学体育协会（NCAA）的前身。
+            广受欢迎的 NCAA 男子篮球锦标赛始于 1939 年，标志着大学篮球进入一个全新的时代。
+          </p>
+        </section>
+
+        <section id="shoujie-yundonghui" class="history-section">
+          <div class="section-header">
+            <h2>首届国际运动会</h2>
+          </div>
+          <p>
+            篮球传入欧洲后发展迅速。1909 年，首场国际性篮球比赛在圣彼得堡举行：圣彼得堡马雅克队击败了美国 YMCA 队。
+            1919 年，在巴黎附近的茹安维尔勒蓬举办的协约国运动会上，首次出现了大型国际篮球赛事。
+          </p>
+          <p>
+            在那次比赛中，由未来名人堂球员马克斯·弗里德曼领衔的美国队战胜了意大利和法国，而意大利队则击败法国队获得亚军。
+            随着赛事的举办，篮球在法国、意大利等欧洲国家间逐渐流行，各国也开始组建本国代表队和联赛。
+          </p>
+        </section>
+
+        <section id="fiba" class="history-section">
+          <div class="section-header">
+            <h2>国际篮联的成立</h2>
+          </div>
+          <p>
+            随着篮球在世界范围内的发展，一项真正意义上的国际管理机构在 1932 年终于诞生。
+            1932 年 6 月 18 日，来自阿根廷、希腊、意大利、拉脱维亚、葡萄牙、罗马尼亚、瑞士和捷克斯洛伐克等 8 个国家的代表在日内瓦成立了
+            <strong>国际篮球联合会</strong>（Fédération Internationale de Basketball Amateur，FIBA）。
+          </p>
+          <p>
+            国际篮联的成立，为各国之间的比赛提供了统一的规则和组织框架，并在推动篮球进入奥运会方面发挥了关键作用。
+            1936 年柏林奥运会上，篮球首次成为正式比赛项目，美国队在室外红土球场上夺得首届奥运会男子篮球金牌。
+            1950 年，首届世界男子篮球锦标赛在阿根廷举行，标志着世界级篮球赛事体系的初步形成。
+          </p>
+        </section>
+
+        <section id="nba-lishi" class="history-section">
+          <div class="section-header">
+            <h2>NBA历史</h2>
+          </div>
+
+          <article id="xiandai-nba" class="sub-section">
+            <h3>现代NBA</h3>
+            <p>
+              美国篮球协会（BAA）于 1946 年 6 月 6 日在纽约成立，并在 1949 年与竞争对手国家篮球联盟（NBL）合并，更名为
+              <strong>国家篮球协会（NBA）</strong>。进入 21 世纪后，NBA 在人气、收入、球员薪资和竞技水平等方面，已成为全球最具影响力的职业篮球联赛。
+            </p>
+            <p>
+              NBA 的发展伴随着规则的不断调整：1951 年和 1964 年罚球区被拓宽，削弱了低位中锋的统治力；
+              1954 年引入 24 秒进攻时限以加快比赛节奏；1979–1980 赛季起，三分线正式加入 NBA。
+              这些改变让比赛节奏更快、空间更大，也为后来的战术革新铺平了道路。
+            </p>
+            <p>
+              20 世纪 50–60 年代，大量非裔美国球员的加入极大提升了联盟观赏性，使 NBA 焕发活力。
+              然而到 70 年代末，联盟又一次面临上座率和电视收视率下滑的压力。80 年代，“魔术师”约翰逊与拉里·伯德的对决为 NBA 注入新生命，
+              随后迈克尔·乔丹、哈基姆·奥拉朱旺、大卫·罗宾逊、查尔斯·巴克利等超级球星的崛起，进一步推动 NBA 走向世界。
+            </p>
+            <p>
+              进入 90 年代和 21 世纪后，乔丹的“公牛王朝”、科比·布莱恩特和沙奎尔·奥尼尔领衔的湖人三连冠，以及后来的詹姆斯、邓肯、诺维茨基等球星，
+              共同构成了现代 NBA 的黄金叙事，使篮球成为真正意义上的全球化运动。
+            </p>
+          </article>
+
+          <article id="aba" class="sub-section">
+            <h3>美国篮球协会</h3>
+            <p>
+              美国篮球协会（ABA）成立于 1967 年，旨在与当时已经相当成熟的 NBA 竞争。
+              ABA 在规则和比赛风格上进行了大胆创新：引入红白蓝三色篮球、更开放自由的比赛节奏以及更具观赏性的三分球，
+              并通过一系列市场推广活动吸引球迷。
+            </p>
+            <p>
+              朱利叶斯·欧文（Julius Erving）是 ABA 的招牌球星之一，他标志性的腾空扣篮和篮筐上方进攻方式，
+              预示了现代篮球“空中作业”的时代。
+              尽管如此，由于全国知名度和商业收入有限，ABA 最终在 1976 年夏天与 NBA 合并，
+              其中纽约篮网、丹佛掘金、印第安纳步行者和圣安东尼奥马刺四支球队加入 NBA。
+              NBA 也吸收了 ABA 的三分线和更具娱乐性的比赛风格。
+            </p>
+          </article>
+
+          <article id="feiyi" class="sub-section">
+            <h3>非裔美国人篮球</h3>
+            <p>
+              在种族隔离仍然影响美国社会各个层面的年代，全黑人篮球队（“黑人五人队”）应运而生。
+              1904 年起，纽约、华盛顿、芝加哥、匹兹堡、费城和克利夫兰等城市先后出现多支黑人球队。
+              1906 年，布鲁克林的 Smart Set 体育俱乐部和纽约的圣克里斯托弗俱乐部成立，成为最早的组织化全黑人篮球队。
+            </p>
+            <p>
+              1907 年，由多家黑人体育俱乐部和 YMCA 组成的业余全黑人奥林匹克体育联盟在纽约成立；
+              1908 年，布鲁克林 Smart Set 体育俱乐部被授予首届“有色人种篮球世界冠军”称号。
+              1910 年，霍华德大学建立了第一支大学校队篮球队。1920 年代，联邦五人队以及 1923 年成立的纽约文艺复兴队相继登场，
+              后者在 1939 年世界职业篮球锦标赛中击败全白人组成的奥什科什全明星队夺冠。
+            </p>
+            <p>
+              从 20 世纪 20 年代末开始，哈林篮球队以巡回表演的方式在世界各地推广篮球，并在 1940 年赢得 WPBT 冠军。
+              1942 年起，全白人组成的国家篮球联盟（NBL）开始种族融合，一批黑人球员加入托莱多和芝加哥的球队。
+              1950–51 赛季，NBA 也迎来三位破冰者：查克·库珀成为第一位被 NBA 选中的黑人球员，
+              纳特·克利夫顿成为第一位与 NBA 签约的黑人球员，厄尔·劳埃德则成为第一位在 NBA 比赛中登场的黑人球员。
+            </p>
+            <p>
+              随着 NBA 实现融合，哈林篮球队逐渐将重心转向国际巡回表演和篮球娱乐秀，成为推动篮球全球化的“民间大使”。
+            </p>
+          </article>
+
+          <article id="aoyun-lanqiu" class="sub-section">
+            <h3>奥运篮球</h3>
+            <p>
+              篮球自诞生起便与奥林匹克运动紧密相连。1932 年 FIBA 在瑞士日内瓦成立后，在堪萨斯大学教练福格·艾伦等人的推动下，
+              篮球终于在 1936 年柏林奥运会上成为正式比赛项目。那届比赛在室外网球场进行，奈史密斯亲自为前三名球队颁奖。
+            </p>
+            <p>
+              在严格的“业余身份”规则下，美国队依靠大学生球员长期统治奥运会：自 1936 年起的很长一段时间里，他们几乎场场取胜，
+              直到 1972 年在一场极具争议的决赛中被苏联队以一分逆转。其后，美国队在 1976 年重夺金牌，
+              而 1980 年和 1984 年则分别因美苏互相抵制而缺席或缺少主要对手。
+            </p>
+            <p>
+              冷战时期，东欧国家依托“国家资助的全职业余运动员制度”在国际赛场上与美国抗衡。
+              1989 年 4 月，在秘书长博里斯拉夫·斯坦科维奇的推动下，FIBA 允许 NBA 球员参加包括奥运会在内的国际赛事。
+              1992 年巴塞罗那奥运会上，由乔丹、魔术师约翰逊、拉里·伯德等人领衔的“梦之队”横扫对手夺冠，
+              也让篮球在全球的影响力迈上新台阶。
+            </p>
+            <p>
+              此后，美国男篮在 1996、2000、2008、2012、2016 等多届奥运会上持续强势，但也曾在 2004 年被阿根廷队夺走金牌。
+              女子篮球自 1976 年蒙特利尔奥运会起成为正式项目，苏联队赢得首届冠军。
+              1996 年起女子比赛扩军至 12 支球队，此后美国女篮在奥运会中保持统治地位，实现惊人的连胜纪录。
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 图片放大查看的弹层 -->
+  <div class="image-modal" id="imageModal">
+    <div class="image-modal-content">
+      <button class="image-modal-close" id="imageModalClose" aria-label="关闭大图">×</button>
+      <img src="" alt="预览图片" id="imageModalImg">
+    </div>
+  </div>
+
+  <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>球知社</h3>
+                <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球知识，推动篮球运动发展。</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-qq"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>快速链接</h3>
+                <ul class="footer-links">
+                    <li><a href="#">关于我们</a></li>
+                    <li><a href="#">篮球规则</a></li>
+                    <li><a href="#">岗位信息</a></li>
+                    <li><a href="#">技术教程</a></li>
+                    <li><a href="#">装备评测</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>联系我们</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:contact@qiuzhishe.com"><i class="fas fa-envelope"></i> contact@qiuzhishe.com</a></li>
+                    <li><a href="tel:400-123-4567"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 北京市朝阳区体育中心路8号</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <p>&copy; 2025 球知社 版权所有 | 篮球科普知识平台</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 侧边栏折叠（与球星页面统一：点击主项展开 / 收起对应子菜单）
+        (function() {
+            var items = document.querySelectorAll('.side-nav-item.has-sub');
+            items.forEach(function(item) {
+                var link = item.querySelector('.side-nav-link');
+                if (!link) return;
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // 关闭其他
+                    items.forEach(function(other) {
+                        if (other !== item) {
+                            other.classList.remove('open');
+                        }
+                    });
+                    // 当前切换
+                    item.classList.toggle('open');
+                });
+            });
+        })();
+
+        // 图片放大查看
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('imageModalImg');
+        const modalClose = document.getElementById('imageModalClose');
+
+        document.querySelectorAll('.history-image-thumb').forEach(img => {
+            img.addEventListener('click', () => {
+                modalImg.src = img.src;
+                modal.classList.add('open');
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modalImg.src = '';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+    </script>
+
+
+    <script>window.pagePath = 'guanyulanqiu-lishi.html';</script>
+<script src="favorites.js"></script>
+</body>
+</html>

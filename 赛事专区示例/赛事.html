@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛事专区 | 篮球百科</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .breadcrumb ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 40px 0 80px;
+        }
+        
+        /* 左侧分类导航 */
+        .sidebar {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-title {
+            padding: 0 25px 20px;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-title h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-nav {
+            list-style: none;
+        }
+        
+        .category-item {
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .category-item:last-child {
+            border-bottom: none;
+        }
+        
+        .category-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-link:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+            color: var(--primary);
+            padding-left: 30px;
+        }
+        
+        .category-link.active {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .category-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* 右侧内容区域 */
+        .content-area {
+            background-color: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .content-header {
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid var(--light-gray);
+        }
+        
+        .content-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .content-header h1 i {
+            color: var(--primary);
+        }
+        
+        .content-intro {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* 赛事分类区域 */
+        .competition-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 5px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .competition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .competition-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .competition-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title .event-icon {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            vertical-align: middle;
+        }
+
+        .card-subtitle {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 80px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .footer-links i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+
+            .competition-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                display: none;
+            }
+            
+            .content-area {
+                padding: 25px;
+            }
+            
+            .content-header h1 {
+                font-size: 2rem;
+            }
+
+            .competition-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <img src="../logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="../guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="../规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="../装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="../jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="../技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事.html" class="active"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="../视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="../儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="../论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="../gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="../login.html" class="btn btn-login">登录</a>
+                        <a href="../login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="../index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><span>赛事专区</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 主内容区域 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 左侧分类导航 -->
+            
+ 
+<aside class="sidebar">
+    <nav class="sticky-nav">
+        <ul class="category-nav">
+            <li class="category-item">
+                <div class="category-link active" data-section="职业比赛">
+                    <span class="category-icon">
+                        <i class="fas fa-basketball-ball"></i>
+                        职业比赛
+                    </span>
+                    <span class="category-count">7</span>
+                </div>
+            </li>
+            <li class="category-item">
+                <div class="category-link" data-section="国家队国际赛事">
+                    <span class="category-icon">
+                        <i class="fas fa-flag"></i>
+                        国家队国际赛事
+                    </span>
+                    <span class="category-count">2</span>
+                </div>
+            </li>
+            <li class="category-item">
+                <div class="category-link" data-section="女子联赛">
+                    <span class="category-icon">
+                        <i class="fas fa-venus"></i>
+                        女子联赛
+                    </span>
+                    <span class="category-count">2</span>
+                </div>
+            </li>
+            <li class="category-item">
+                <div class="category-link" data-section="学生联赛">
+                    <span class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                        学生联赛
+                    </span>
+                    <span class="category-count">4</span>
+                </div>
+            </li>
+        </ul>
+    </nav>
+</aside>
+            <!-- 右侧内容区域 -->
+            <main class="content-area">
+                <div class="content-header">
+                    <h1><i class="fas fa-trophy"></i> 篮球赛事专区</h1>
+                    <p class="content-intro">探索全球顶级篮球赛事，从职业联赛到国际大赛，从男子到女子，从职业到业余，全方位了解篮球竞技的精彩世界。</p>
+                </div>
+
+                <!-- 职业比赛 -->
+                <section class="competition-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-basketball-ball"></i>
+                        职业比赛
+                    </h2>
+<div class="competition-grid">
+                        <div class="competition-card" onclick="window.location.href='赛事-NBA子网页.html'">
+                            <div class="card-image">
+                                <img src="赛事/图片/赛事-NBA-图片-封面图像.webp" alt="NBA 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-NBA-图片-图标.png" alt="NBA图标" class="event-icon">NBA</h3>
+                                <p class="card-subtitle">美国职业篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">30</div>
+                                        <div class="stat-label">球队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">82</div>
+                                        <div class="stat-label">常规赛</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">全球</div>
+                                        <div class="stat-label">影响力</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-CBA子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #C8102E, #FDB927);">
+                                <img src="赛事/图片/赛事-CBA-图片-封面图像.webp" alt="CBA 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-CBA-图片-图标.webp" alt="CBA图标" class="event-icon">CBA</h3>
+                                <p class="card-subtitle">中国男子篮球职业联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">20</div>
+                                        <div class="stat-label">球队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">46</div>
+                                        <div class="stat-label">常规赛</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">中国</div>
+                                        <div class="stat-label">顶级联赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-WNBA子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #FF6B35, #004E89);">
+                                <img src="赛事/图片/赛事-WNBA-图片-封面图像.webp" alt="WNBA 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-WNBA-图片-图标.webp" alt="WNBA图标" class="event-icon">WNBA</h3>
+                                <p class="card-subtitle">美国女子职业篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">12</div>
+                                        <div class="stat-label">球队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">40</div>
+                                        <div class="stat-label">常规赛</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">女子</div>
+                                        <div class="stat-label">顶级联赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-WCBA子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #E31837, #FFC72C);">
+                                <img src="赛事/图片/赛事-WCBA-封面图像.webp" alt="WCBA 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-WCBA-图片-图标.webp" alt="WCBA图标" class="event-icon">WCBA</h3>
+                                <p class="card-subtitle">中国女子篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">18</div>
+                                        <div class="stat-label">球队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">38</div>
+                                        <div class="stat-label">常规赛</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">中国</div>
+                                        <div class="stat-label">女子联赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-NBL中国子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #002B5C, #ED174C);">
+                                <img src="赛事/图片/赛事-NBL中国-图片-封面图像.webp" alt="NBL 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-NBL中国-图片-图标.webp" alt="NBL中国图标" class="event-icon">NBL</h3>
+                                <p class="card-subtitle">中国男子篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">16</div>
+                                        <div class="stat-label">球队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">职业</div>
+                                        <div class="stat-label">二级联赛</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">中国</div>
+                                        <div class="stat-label">本土赛事</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-NBL澳大利亚子网页.html'">
+                            <div class="card-image">
+                                <img src="赛事/图片/赛事-NBL澳大利亚-图片-封面图像.webp" alt="NBL澳大利亚 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-NBL澳大利亚-图片-图标.webp" alt="NBL澳大利亚图标" class="event-icon">NBL澳大利亚</h3>
+                                <p class="card-subtitle">澳大利亚国家篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">10</div>
+                                        <div class="stat-label">球队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">职业</div>
+                                        <div class="stat-label">顶级联赛</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">澳大利亚</div>
+                                        <div class="stat-label">本土赛事</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-欧篮联子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #0E4C92, #FFC72C);">
+                                <img src="赛事/图片/赛事-欧篮联-图片-封面图像.webp" alt="欧篮联 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-欧篮联-图片-图标.webp" alt="欧篮联图标" class="event-icon">欧篮联</h3>
+                                <p class="card-subtitle">欧洲篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">18</div>
+                                        <div class="stat-label">球队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">34</div>
+                                        <div class="stat-label">常规赛</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">欧洲</div>
+                                        <div class="stat-label">顶级联赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 国家队国际赛事 -->
+                <section class="competition-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-flag"></i>
+                        国家队国际赛事
+                    </h2>
+                    <div class="competition-grid">
+                        <div class="competition-card" onclick="window.location.href='赛事-奥运会子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #0081C8, #FCB131);">
+                                <img src="赛事/图片/赛事-奥运会-图片-封面图像.webp" alt="奥运会 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-奥运会-图片-图标.webp" alt="奥运会图标" class="event-icon">奥运会篮球赛</h3>
+                                <p class="card-subtitle">Olympic Basketball</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">12</div>
+                                        <div class="stat-label">参赛队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">4年</div>
+                                        <div class="stat-label">一届</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">最高</div>
+                                        <div class="stat-label">荣誉</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-FIBA子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #C8102E, #003DA5);">
+                                <img src="赛事/图片/赛事-FIBA-图片-封面图像.webp" alt="FIBA 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-FIBA-图片-图标.webp" alt="FIBA世界杯图标" class="event-icon">FIBA世界杯</h3>
+                                <p class="card-subtitle">FIBA Basketball World Cup</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">32</div>
+                                        <div class="stat-label">参赛队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">4年</div>
+                                        <div class="stat-label">一届</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">世界</div>
+                                        <div class="stat-label">大赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <!--  -->
+        <!-- 国家队国际赛事 -->
+                <section class="competition-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-flag"></i>
+                        女子联赛
+                    </h2>
+                    <div class="competition-grid">
+                        <div class="competition-card" onclick="window.location.href='赛事-WNBA子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #FF6B35, #004E89);">
+                                <img src="赛事/图片/赛事-WNBA-图片-封面图像.webp" alt="WNBA 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-WNBA-图片-图标.webp" alt="WNBA图标" class="event-icon">WNBA</h3>
+                                <p class="card-subtitle">美国女子职业篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">12</div>
+                                        <div class="stat-label">球队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">40</div>
+                                        <div class="stat-label">常规赛</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">女子</div>
+                                        <div class="stat-label">顶级联赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-WCBA子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #E31837, #FFC72C);">
+                                <img src="赛事/图片/赛事-WCBA-封面图像.webp" alt="WCBA 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-WCBA-图片-图标.webp" alt="WCBA图标" class="event-icon">WCBA</h3>
+                                <p class="card-subtitle">中国女子篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">18</div>
+                                        <div class="stat-label">球队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">38</div>
+                                        <div class="stat-label">常规赛</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">中国</div>
+                                        <div class="stat-label">女子联赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </section>
+               
+
+                <!-- 学生联赛 -->
+                <section class="competition-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        学生联赛
+                    </h2>
+                    <div class="competition-grid">
+                        <div class="competition-card" onclick="window.location.href='赛事-CUBAL子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #003087, #C8102E);">
+                                <img src="赛事/图片/赛事-CUBAL-图片-封面图像.webp" alt="CUBAL 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-CUBAL-图片-图标.webp" alt="CUBAL图标" class="event-icon">CUBAL</h3>
+                                <p class="card-subtitle">中国大学生篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">32</div>
+                                        <div class="stat-label">参赛队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">大学</div>
+                                        <div class="stat-label">级别</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">中国</div>
+                                        <div class="stat-label">学生赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-NCAA子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #003DA5, #FFFFFF);">
+                                <img src="赛事/图片/赛事-NCAA-封面图像.webp" alt="NCAA 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-NCAA-图片-图标.webp" alt="NCAA图标" class="event-icon">NCAA</h3>
+                                <p class="card-subtitle">美国大学体育协会篮球赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">68</div>
+                                        <div class="stat-label">参赛队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">疯狂</div>
+                                        <div class="stat-label">三月</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">美国</div>
+                                        <div class="stat-label">大学赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-AUBL子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #FF6B35, #004E89);">
+                                <img src="赛事/图片/赛事-AUBL-图片-封面图像.webp" alt="AUBL 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-AUBL-图片-图标.webp" alt="AUBL图标" class="event-icon">AUBL</h3>
+                                <p class="card-subtitle">亚洲大学篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">24</div>
+                                        <div class="stat-label">参赛队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">大学</div>
+                                        <div class="stat-label">级别</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">亚洲</div>
+                                        <div class="stat-label">学生赛</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="competition-card" onclick="window.location.href='赛事-CHBL子网页.html'">
+                            <div class="card-image" style="background: linear-gradient(135deg, #E31837, #002B5C);">
+                                <img src="赛事/图片/赛事-CHBL-图片-封面图像.webp" alt="CHBL 封面">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title"><img src="赛事/图片/赛事-CHBL-图片-图标.webp" alt="CHBL图标" class="event-icon">CHBL</h3>
+                                <p class="card-subtitle">中国高中篮球联赛</p>
+                                <div class="card-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">48</div>
+                                        <div class="stat-label">参赛队</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">高中</div>
+                                        <div class="stat-label">级别</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">青少年</div>
+                                        <div class="stat-label">培养</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>球知社</h3>
+                    <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球规则，提升篮球技能。</p>
+                    <div class="social-icons">
+                        <a href="#" title="微博">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" title="微信">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 关于我们</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球规则</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 赛事信息</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 技术教程</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 装备评测</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:contact@qiuzhishe.com">
+                                <i class="fas fa-envelope"></i> 
+                                contact@qiuzhishe.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:400-123-4567">
+                                <i class="fas fa-phone"></i> 
+                                400-123-4567
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-map-marker-alt"></i> 
+                                北京市朝阳区体育中心路88号
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 球知社 版权所有 | 篮球百科知识平台</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 分类导航交互
+        document.querySelectorAll('.category-link').forEach(link => {
+            link.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.category-link').forEach(l => l.classList.remove('active'));
+                // 添加active到当前点击的
+                this.classList.add('active');
+                
+                // 滚动到对应的内容区域
+                const categoryText = this.querySelector('.category-icon').textContent.trim();
+                const sections = document.querySelectorAll('.section-title');
+                sections.forEach(section => {
+                    if(section.textContent.includes(categoryText)) {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        });
+
+        // 卡片点击效果
+        document.querySelectorAll('.competition-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // 添加点击动画
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.competition-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 50);
+            });
+        });
+    </script>
+</body>
+</html>

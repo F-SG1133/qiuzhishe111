@@ -1,0 +1,700 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运动损伤预防与处理 | 球知社</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            margin-left: 10px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-3px);
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 72px;
+            z-index: 900;
+        }
+        
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+        }
+        
+        .breadcrumb-list a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb-list a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb-list .active {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* 主要内容区域 */
+        .content-wrapper {
+            padding: 40px 0;
+        }
+        
+        .main-content {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 50px;
+        }
+        
+        /* 页面标题区域 */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .page-header h1 i {
+            color: var(--primary);
+            font-size: 2.5rem;
+        }
+        
+        .page-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* 内容区块 */
+        .content-section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        .section-content {
+            color: var(--dark);
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+        
+        /* 列表样式 */
+        .content-section ul {
+            margin-bottom: 30px;
+            padding-left: 30px;
+        }
+        
+        .content-section ul li {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: var(--dark);
+        }
+        
+        /* 提示框 */
+        .tip-box {
+            background: rgba(255, 107, 0, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        
+        .tip-box h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tip-box p {
+            color: var(--dark);
+            line-height: 1.8;
+        }
+        
+        /* 返回按钮 */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .back-button:hover {
+            background: var(--primary);
+            transform: translateX(-5px);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #222;
+            color: white;
+            margin-top: 80px;
+            padding: 50px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+        
+        .footer-column p {
+            color: #aaa;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid #333;
+            margin-top: 50px;
+            padding: 25px 0;
+            text-align: center;
+            color: #aaa;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* 收藏按钮样式 */
+        .favorite-btn {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .favorite-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            background-color: #e55c00;
+            box-shadow: 0 6px 25px rgba(255, 107, 0, 0.4);
+        }
+        
+        .favorite-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .favorite-btn.active {
+            color: #ffd700;
+        }
+        
+        /* 响应式设计中收藏按钮的适配 */
+        @media (max-width: 768px) {
+            .favorite-btn {
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html" class="active"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><a href="jiankangzhuanqu.html">运动健康与损伤预防</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li class="active">运动损伤预防与处理</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 内容区域 -->
+    <div class="container">
+        <div class="content-wrapper">
+            <main class="main-content">
+                <!-- 返回按钮 -->
+                <a href="jiankangzhuanqu.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>返回健康专区</span>
+                </a>
+                
+                <!-- 收藏按钮 -->
+                <button class="favorite-btn" id="favoriteBtn" title="收藏本页面">
+                    <i class="far fa-star"></i>
+                </button>
+
+                <!-- 页面标题 -->
+                <div class="page-header">
+                    <h1><i class="fas fa-shield-alt"></i> 运动损伤预防与处理</h1>
+                    <p>了解常见运动损伤类型，学习科学的预防措施和急救处理方法</p>
+                </div>
+
+                <!-- 简介 -->
+                <section class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        简介
+                    </h2>
+                    <p class="section-content">
+                        篮球运动是一项高强度的体育运动，容易导致各种运动伤害。本专区将介绍篮球运动中常见的伤害类型、预防措施、现场急救处理方法、康复期治疗建议以及安全防护装备的选择和使用指南等内容，帮助您更好地预防和处理运动伤害，享受健康运动的乐趣。
+                    </p>
+                </section>
+
+                <!-- 篮球运动常见伤害类型 -->
+                <section class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        篮球运动常见伤害类型
+                    </h2>
+                    <ul>
+                        <li><strong>关节扭伤</strong>：常见于踝关节、手腕关节及膝关节，多数由于运动前热身不足、运动中的突然变向或跳跃等动作引起。</li>
+                        <li><strong>关节脱位</strong>：多发生在肩关节、肘关节及手指指间关节，通常由直接外力撞击或关节过度伸展导致。</li>
+                        <li><strong>肌肉拉伤</strong>：通常发生在瞬间爆发性用力时，如跳跃、投篮等动作，严重时可听到肌肉撕裂的声音。</li>
+                        <li><strong>骨折与骨裂</strong>：骨裂是骨折的一种，表现为骨质部分断裂，但并未完全断开，常见于长期运动劳损或应力性骨折。骨折可发生在身体任何部位，但篮球运动中多见于手腕、脚踝及小腿等部位，通常由摔倒或碰撞等外力引起。</li>
+                        <li><strong>头部损伤</strong>：可能导致脑震荡、颅骨骨折等严重后果，通常由摔倒、碰撞等外力引起。</li>
+                        <li><strong>脊柱损伤</strong>：可致截瘫或四肢功能障碍，多由摔倒时臀部着地或身体受到强烈撞击导致。</li>
+                    </ul>
+                </section>
+
+                <!-- 预防措施与准备活动 -->
+                <section class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-running"></i>
+                        预防措施与准备活动
+                    </h2>
+                    <ul>
+                        <li><strong>热身运动与拉伸练习</strong>：通过全身性的有氧运动，提高身体温度，增加关节灵活性。针对篮球运动的特点，进行关节和肌肉的动态拉伸，预防运动损伤。对容易受伤的部位进行按摩，促进血液循环，缓解肌肉紧张。我们将在下一细分专区“科学热身与拉伸”进行详细介绍，点击跳转。</li>
+                        <li><strong>专项力量训练</strong>：如深蹲、蛙跳等，增强腿部肌肉力量，提高关节稳定性。如平板支撑、仰卧起坐等，增强腰腹部核心力量，保持身体平衡。如俯卧撑、哑铃训练等，增强上肢力量，提高投篮和传球能力。</li>
+                        <li><strong>技巧训练</strong>：学习并掌握正确的着地技巧，减少冲击力对关节和肌肉的损伤。在倒地时如何用手臂和腿部进行缓冲，减少身体受伤。学习正确的防守和进攻技巧，避免不必要的身体接触和碰撞。</li>
+                        <li><strong>合理安排运动时间和强度</strong>：循序渐进，合理安排休息时间，给身体充足的恢复和修复时间。多样化训练，结合多种训练方式，如力量训练、有氧运动、技巧训练等，全面提高身体素质。逐渐增加运动强度和时间，避免过度疲劳和受伤。</li>
+                    </ul>
+                </section>
+
+                <!-- 现场急救处理方法 -->
+                <section class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-ambulance"></i>
+                        现场急救处理方法
+                    </h2>
+                    <ul>
+                        <li><strong>初步评估</strong>：判断伤者的意识、呼吸、心跳等生命体征，确定是否存在紧急危险。</li>
+                        <li><strong>寻求专业医疗救助</strong>：拨打急救电话或送往医院救治，同时告诉医生伤者的情况和受伤过程。避免加重伤势或造成二次伤害。切勿随意移动重伤者。</li>
+                        <li><strong>止血、包扎、固定等初步处理措施</strong>：止血采用直接加压止血法，用干净的纱布或绷带压迫伤口，控制出血。包扎用消毒纱布或绷带包扎伤口，保护伤口免受污染和进一步损伤。固定对骨折部位进行简单固定，减少疼痛和进一步损伤。</li>
+                        <li><strong>心肺复苏术（CPR）在紧急情况下的应用</strong>：判断心跳呼吸确认伤者是否出现心跳、呼吸停止等紧急情况。在心脏位置进行连续、有节奏的按压，帮助恢复血液循环。配合胸外按压进行人工呼吸，维持伤者的呼吸功能。保持呼吸道通畅确保伤者呼吸道畅通，避免窒息。保持安静、保暖避免伤者受到过多的干扰和寒冷刺激。密切观察伤者情况在转运途中要时刻关注伤者的生命体征和病情变化，以便及时处理。</li>
+                    </ul>
+                </section>
+
+                <!-- 康复期治疗与恢复训练建议 -->
+                <section class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-heart"></i>
+                        康复期治疗与恢复训练建议
+                    </h2>
+                    <ul>
+                        <li><strong>物理治疗</strong>：通过专业的物理治疗师进行康复，包括热敷、冷敷、按摩、理疗等，促进局部血液循环，缓解疼痛和肿胀。</li>
+                        <li><strong>药物治疗</strong>：依照医生的建议，按时按量服用药物，如消炎药、止痛药等，减轻炎症和疼痛。</li>
+                        <li><strong>伤口护理</strong>：保持伤口清洁干燥，避免感染，根据伤口情况定期更换敷料。</li>
+                        <li><strong>运动康复训练</strong>：初期可进行一些轻度的活动，如散步、慢跑等，以促进血液循环、恢复关节活动度。在医生指导下进行有针对性的功能训练，如肌肉力量训练、平衡训练等，逐步恢复运动功能。随着恢复进展，逐渐增加运动强度和运动量，但要避免过度劳累。</li>
+                        <li><strong>心理调适和自信心重建</strong>：参加康复小组或运动俱乐部，与他人交流康复经验，减轻孤独感和压力。通过逐步完成训练目标，增强自信心和积极性，促进身体功能的恢复。受伤后容易产生焦虑、抑郁等情绪，心理辅导可帮助患者调整心态，积极面对康复过程。</li>
+                    </ul>
+                </section>
+
+                <!-- 预防再次受伤措施 -->
+                <section class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-shield-virus"></i>
+                        预防再次受伤措施
+                    </h2>
+                    <ul>
+                        <li><strong>充分热身</strong>：每次运动前进行充分的热身活动，提高肌肉温度和关节活动度，减少受伤风险。</li>
+                        <li><strong>运动保护</strong>：佩戴合适的运动护具，如护膝、护肘等，以减少运动时的冲击和损伤。</li>
+                        <li><strong>技术指导</strong>：接受专业的技术指导和培训，提高运动技能水平，降低受伤概率。</li>
+                        <li><strong>合理安排运动负荷</strong>：根据自身的身体状况和运动能力，合理安排运动负荷，避免过度疲劳和过度训练。</li>
+                        <li><strong>选择篮球运动安全防护装备</strong>：如头盔、护膝等个人防护装备介绍：选择符合安全标准的头盔，能够有效防止头部受伤。佩戴护膝可以减少膝盖受伤的概率，特别是在跳跃和落地时。护肘可以保护肘部免受撞击和擦伤。</li>
+                        <li><strong>运动服装</strong>：穿着舒适、透气的运动服装，可以提高运动表现，同时降低受伤风险。</li>
+                        <li><strong>运动鞋选购要点及保养方法</strong>：选择鞋底防滑、鞋面透气、缓震效果好的运动鞋。定期清洗鞋子，保持干燥，避免长时间暴露在阳光下。当鞋底磨损严重或缓震效果降低时，应及时更换运动鞋。</li>
+                    </ul>
+                </section>
+
+                <!-- 场地设施安全检查 -->
+                <section class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-check-circle"></i>
+                        场地设施安全检查
+                    </h2>
+                    <ul>
+                        <li><strong>检查篮球架</strong>：确保篮球架稳固，没有松动或损坏的部件。</li>
+                        <li><strong>检查场地</strong>：清理场地上的杂物和积水，确保场地平整、干燥。</li>
+                        <li><strong>检查器材</strong>：检查篮球、球泵等器材是否完好，以减少因器材问题导致的运动伤害。</li>
+                    </ul>
+                </section>
+
+                <!-- 比赛规则与安全意识 -->
+                <section class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-gavel"></i>
+                        比赛规则与安全意识
+                    </h2>
+                    <ul>
+                        <li><strong>了解并遵守比赛规则</strong>：避免因违规行为而导致的受伤。</li>
+                        <li><strong>尊重裁判的判决</strong>：不争执、不打架，保持良好的比赛秩序。</li>
+                        <li><strong>保持冷静</strong>：在比赛中保持冷静，避免因情绪激动而做出危险的动作。</li>
+                        <li><strong>科学训练</strong>：根据个人体能和技术水平制定合适的训练计划，避免过度训练和不当动作。</li>
+                        <li><strong>合理饮食</strong>：均衡摄入营养，增加蛋白质和维生素的摄入，有助于肌肉修复和增强免疫力。</li>
+                        <li><strong>充足休息</strong>：保证充足的睡眠和恢复时间，避免疲劳和过度使用身体。</li>
+                    </ul>
+                </section>
+
+                <!-- 提示框 -->
+                <div class="tip-box">
+                    <h4><i class="fas fa-lightbulb"></i> 重要提示</h4>
+                    <p>如果在运动中受伤，请立即停止运动并寻求专业医疗帮助。不要忽视任何疼痛或不适，及时的治疗和康复对于避免长期损伤至关重要。</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>关于球知社</h3>
+                    <p>球知社是一家专注于篮球知识传播的平台，致力于为篮球爱好者提供全面、专业的篮球资讯、技巧指导和健康建议。</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                        <li><a href=""><i class="fas fa-gavel"></i> 规则</a></li>
+                        <li><a href="zhuangbei.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                        <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                        <li><a href=""><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contact@qiuzhishe.com</li>
+                        <li><i class="fas fa-phone"></i> 400-123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 北京市朝阳区体育中心路88号</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 球知社 版权所有 | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+    
+
+    <script>window.pagePath = 'jiankang-yufangchuli.html';</script>
+<script src="favorites.js"></script>
+</body>
+</html>

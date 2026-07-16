@@ -1,0 +1,746 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>球队文化 | 球知社</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    }
+    :root {
+      --primary: #FF6B00;
+      --secondary: #1D428A;
+      --dark: #222222;
+      --light: #F5F5F5;
+      --gray: #777;
+      --light-gray: #f0f0f0;
+    }
+    body {
+      background-color: #f9f9f9;
+      color: var(--dark);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background-color: white;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 72px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+    .logo:hover {
+      transform: scale(1.05);
+    }
+    .logo i {
+      color: var(--secondary);
+      font-size: 1.9rem;
+    }
+    .logo span {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      justify-content: space-between;
+      margin-left: 24px;
+    }
+    .main-nav {
+      display: flex;
+      list-style: none;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 5px 0;
+    }
+    .main-nav li {
+      display: flex;
+      align-items: center;
+      height: auto;
+      margin: 0;
+      padding: 5px 0;
+    }
+    .main-nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: auto;
+      line-height: normal;
+      padding: 8px 10px;
+      margin: 0;
+      border-radius: 6px;
+    }
+    .main-nav a i {
+      display: flex;
+      align-items: center;
+      line-height: 1;
+    }
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--primary);
+    }
+    .main-nav a.active {
+      position: relative;
+    }
+    .main-nav a.active::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background-color: var(--primary);
+      bottom: 0;
+      left: 0;
+      border-radius: 2px;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .btn {
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      font-size: 0.9rem;
+    }
+    .btn-login {
+      background-color: transparent;
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+    }
+    .btn-login:hover {
+      background-color: var(--secondary);
+      color: white;
+    }
+    .btn-register {
+      background-color: var(--primary);
+      color: white;
+    }
+    .btn-register:hover {
+      background-color: #e55c00;
+      transform: translateY(-2px);
+    }
+    .breadcrumb {
+      background-color: white;
+      padding: 20px 0;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 72px;
+      z-index: 900;
+    }
+    .breadcrumb-list {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      list-style: none;
+    }
+    .breadcrumb-list a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .breadcrumb-list a:hover {
+      color: var(--primary);
+    }
+    .breadcrumb-list .active {
+      color: var(--dark);
+      font-weight: 600;
+    }
+    .content-wrapper {
+      display: flex;
+      gap: 30px;
+      padding: 40px 0;
+    }
+    .side-nav {
+      width: 280px;
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      overflow-y: auto;
+      max-height: calc(100vh - 120px);
+    }
+    .side-nav-list {
+      list-style: none;
+    }
+    .side-nav-item {
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .side-nav-item:last-child {
+      border-bottom: none;
+    }
+    .side-nav-link {
+      display: block;
+      padding: 18px 25px;
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-left: 4px solid transparent;
+    }
+    .side-nav-link:hover {
+      background-color: rgba(255, 107, 0, 0.05);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      padding-left: 35px;
+    }
+    .side-nav-link.active {
+      background-color: rgba(255, 107, 0, 0.1);
+      color: var(--primary);
+      border-left-color: var(--primary);
+    }
+    .side-nav-submenu {
+      list-style: none;
+      background-color: var(--light);
+      display: none;
+    }
+    .side-nav-submenu.active {
+      display: block;
+    }
+    .side-nav-subitem .side-nav-link {
+      padding: 12px 45px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .side-nav-submenu .side-nav-submenu {
+      background-color: var(--light-gray);
+    }
+    .side-nav-submenu .side-nav-subitem .side-nav-link {
+      padding-left: 65px;
+    }
+    .side-nav-item:has(> .side-nav-submenu),
+    .side-nav-subitem:has(> .side-nav-submenu) {
+      position: relative;
+    }
+    .side-nav-item:has(> .side-nav-submenu) > .side-nav-link::after,
+    .side-nav-subitem:has(> .side-nav-submenu) > .side-nav-link::after {
+      content: '▼';
+      position: absolute;
+      right: 25px;
+      font-size: 0.8rem;
+      transition: transform 0.3s;
+    }
+    .side-nav-item:has(> .side-nav-submenu.active) > .side-nav-link::after,
+    .side-nav-subitem:has(> .side-nav-submenu.active) > .side-nav-link::after {
+      transform: rotate(180deg);
+    }
+    .main-content {
+      flex: 1;
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      padding: 40px;
+    }
+    .history-section {
+      margin-bottom: 60px;
+      scroll-margin-top: 150px;
+    }
+    .section-header {
+      margin-bottom: 40px;
+    }
+    .section-header h2 {
+      font-size: 1.8rem;
+      color: var(--secondary);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .section-header h2 i {
+      color: var(--primary);
+      font-size: 2.5rem;
+    }
+    .section-header p {
+      color: var(--dark);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+    .history-section p {
+      color: var(--dark);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .team-logo {
+      display: block;
+      max-width: 40%;
+      margin: 12px auto 0;
+      border-radius: 8px;
+    }
+    .team-caption {
+      margin-top: 6px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    footer {
+      background-color: #222;
+      color: white;
+      margin-top: 80px;
+      padding: 50px 0 0;
+    }
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+    .footer-column h3 {
+      color: white;
+      font-size: 1.4rem;
+      margin-bottom: 25px;
+    }
+    .footer-column p {
+      color: #aaa;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+    .social-icons a:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li {
+      margin-bottom: 15px;
+    }
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-links a:hover {
+      color: white;
+    }
+    .copyright {
+      border-top: 1px solid #333;
+      margin-top: 50px;
+      padding: 25px 0;
+      text-align: center;
+      color: #aaa;
+      background-color: rgba(0, 0, 0, 0.2);
+    }
+    /* 收藏按钮样式 */
+    .favorite-btn {
+        position: fixed;
+        right: 30px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 60px;
+        height: 60px;
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3);
+        transition: all 0.3s ease;
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .favorite-btn:hover {
+        transform: translateY(-50%) scale(1.1);
+        background-color: #e55c00;
+        box-shadow: 0 6px 25px rgba(255, 107, 0, 0.4);
+    }
+
+    .favorite-btn:active {
+        transform: translateY(-50%) scale(0.95);
+    }
+
+    .favorite-btn.active {
+        color: #ffd700;
+    }
+
+    /* 响应式设计中收藏按钮的适配 */
+    @media (max-width: 768px) {
+        .favorite-btn {
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html" class="active"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li><a href="guanyulanqiu.html">关于篮球</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li class="active">球队文化</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="content-wrapper">
+      <aside class="side-nav">
+        <ul class="side-nav-list">
+          <li class="side-nav-item">
+            <a href="#nba" class="side-nav-link"><i class="fas fa-star"></i> NBA</a>
+            <ul class="side-nav-submenu active">
+              <li class="side-nav-subitem"><a href="#lakers" class="side-nav-link">洛杉矶湖人</a></li>
+              <li class="side-nav-subitem"><a href="#celtics" class="side-nav-link">波士顿凯尔特人</a></li>
+              <li class="side-nav-subitem"><a href="#warriors" class="side-nav-link">金州勇士</a></li>
+              <li class="side-nav-subitem"><a href="#bulls" class="side-nav-link">芝加哥公牛</a></li>
+            </ul>
+          </li>
+
+          <li class="side-nav-item">
+            <a href="#cba" class="side-nav-link"><i class="fas fa-flag"></i> CBA</a>
+            <ul class="side-nav-submenu">
+              <li class="side-nav-subitem"><a href="#guangdong" class="side-nav-link">广东宏远</a></li>
+              <li class="side-nav-subitem"><a href="#beijing" class="side-nav-link">北京首钢</a></li>
+              <li class="side-nav-subitem"><a href="#liaoning" class="side-nav-link">辽宁本钢</a></li>
+            </ul>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="main-content">
+        <!-- 收藏按钮 -->
+        <button class="favorite-btn" id="favoriteBtn" title="收藏本页面">
+            <i class="far fa-star"></i>
+        </button>
+        <section id="nba" class="history-section">
+          <div class="section-header">
+            <h2>NBA 球队文化</h2>
+            <p>
+              在 NBA，伟大球队从来不仅靠战术和天赋，更依赖一种深入骨髓的球队文化——它决定了球队如何面对胜利与失败、
+              如何对待球迷与城市、以及如何在时代更迭中延续荣耀。从"紫金王朝"的星光与执念，到"绿军精神"的铁血与团队，
+              再到"勇士式快乐篮球"的创新与包容，以及"公牛王朝基因"的坚韧与传奇，不同球队用截然不同的气质，
+              写出了 NBA 历史上一段又一段无法复制的故事。
+            </p>
+            <p>
+              这些文化并非一朝一夕形成，而是由无数场关键比赛、一次次不放弃的逆转、一个个城市与球迷共同经历的高峰与低谷所沉淀而来。
+              当我们谈论湖人、公牛、凯尔特人或勇士时，说的不仅是球队本身，更是一种代代相传的精神图腾。
+            </p>
+          </div>
+        </section>
+
+        <section id="lakers" class="history-section">
+          <div class="section-header">
+            <h2>洛杉矶湖人</h2>
+          </div>
+          <p>
+            湖人的文化内核是<strong>“赢球至上 + 传奇延续”</strong>。17 座总冠军奖杯铸就的“紫金荣耀”，
+            让这里成为无数巨星心中的终极舞台——从“魔术师”约翰逊华丽传球引领的“Showtime 时代”，
+            到科比·布莱恩特偏执而坚韧的“曼巴精神”，再到勒布朗·詹姆斯延续冠军基因，湖人从不缺星光，更不缺对胜利的极致追求。
+          </p>
+          <p>
+            斯台普斯中心（现 Crypto.com 球馆）上空一件件退役球衣，既代表“一人一城”的忠诚，也象征着“王朝更迭”的韧性。
+            对湖人而言，“湖人总冠军”不是一句玩笑式口号，而是一种<strong>刻在球队骨子里的信仰</strong>——
+            无论经历多长的低谷期，球队与球迷始终以豪门的姿态，向巅峰发起新一轮冲击。
+          </p>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球队文化-图片1.jpg" alt="洛杉矶湖人队 Logo" class="team-logo">
+            <figcaption class="team-caption">图 1：洛杉矶湖人队 Logo（紫金配色象征荣耀与王朝气质）。</figcaption>
+          </figure>
+        </section>
+
+        <section id="celtics" class="history-section">
+          <div class="section-header">
+            <h2>波士顿凯尔特人</h2>
+          </div>
+          <p>
+            作为 NBA 历史最悠久、最成功的球队之一，凯尔特人的文化底色是<strong>“铁血防守 + 团队至上”</strong>。
+            17 座总冠军奖杯与“红衣主教”奥尔巴赫的雪茄传奇，共同构成了“绿军精神”的核心：坚韧、团结、防守第一。
+          </p>
+          <p>
+            比尔·拉塞尔用盖帽与领导力锁死禁区，拉里·伯德以精准投射和强大心理压迫对手，凯文·加内特的嘶吼与激情则把“绿军气质”拉满。
+            在波士顿花园球馆，每一次无球跑动、每一次补防和协防、每一次地板球的拼抢，都是“团队大于个人”的最好注脚。
+            更衣室里的团结象征、训练中的细节偏执，让“绿军”成为篮球世界中<strong>“团队篮球”的代名词</strong>。
+          </p>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球队文化-图片2.jpg" alt="波士顿凯尔特人队 Logo" class="team-logo">
+            <figcaption class="team-caption">图 2：波士顿凯尔特人队 Logo（绿色象征顽强与传统底蕴）。</figcaption>
+          </figure>
+        </section>
+
+        <section id="warriors" class="history-section">
+          <div class="section-header">
+            <h2>金州勇士</h2>
+          </div>
+          <p>
+            勇士用一种近乎“革命性”的打法，重新定义了现代篮球——他们的文化关键词是<strong>“快乐、创新、包容”</strong>。
+            以史蒂芬·库里为代表的三分浪潮，加上科尔教练推行的传切体系，让“人人都参与进攻、人人都能成为威胁”成为现实。
+          </p>
+          <p>
+            在勇士，“快乐篮球”并非只是一种表象情绪，而是扎根于战术与更衣室氛围的理念：球频繁在队友之间传递，替补席的呐喊成为球队能量的一部分，
+            角色球员被充分信任和激活。无论是“海啸主场”甲骨文球馆，还是科技感十足的大通中心，
+            都在见证一种以<strong>三分革命与团队信任</strong>为核心的新时代王朝，“勇士式篮球”也因此成为现代篮球潮流的标杆。
+          </p>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球队文化-图片3.jpg" alt="金州勇士队 Logo" class="team-logo">
+            <figcaption class="team-caption">图 3：金州勇士队 Logo（金门大桥与勇士蓝金配色，象征湾区与新时代气质）。</figcaption>
+          </figure>
+        </section>
+
+        <section id="bulls" class="history-section">
+          <div class="section-header">
+            <h2>芝加哥公牛</h2>
+          </div>
+          <p>
+            芝加哥公牛的球队文化，与迈克尔·乔丹这三个字紧密相连——<strong>坚韧、极致竞争、王朝基因</strong>是这支球队的核心标签。
+            上世纪 90 年代，乔丹的“飞人”身影和“永不满足”的竞争欲望，配合皮蓬的全能防守、罗德曼的篮板痴狂，以及菲尔·杰克逊的“三角进攻”，
+            成就了两次“三连冠”的公牛王朝，让联合中心球馆成为无数球迷心中的篮球圣地。
+          </p>
+          <p>
+            场馆外的乔丹雕像，不只是在纪念一位超级球星，更在提醒后人：公牛的基因就是“要么夺冠，要么拼到极限”。
+            即便王朝远去，球队仍以“乔丹时代”的标准要求自己——在防守端保持强硬，在关键时刻敢于承担责任，
+            让“公牛精神”成为激励一代又一代球员的力量，也让芝加哥一直保有“冠军之城”的骄傲。
+          </p>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球队文化-图片4.jpg" alt="芝加哥公牛队 Logo" class="team-logo">
+            <figcaption class="team-caption">图 4：芝加哥公牛队 Logo（红牛头像象征力量与强硬的比赛气质）。</figcaption>
+          </figure>
+        </section>
+
+        <section id="cba" class="history-section">
+          <div class="section-header">
+            <h2>CBA 球队文化</h2>
+          </div>
+          <p>
+            相较于 NBA 的商业化与全球视野，CBA 球队文化更多地承载着<strong>本土情怀、城市记忆与拼搏底色</strong>。
+            广东宏远的“华南虎精神”、北京首钢的“铁血防守”、辽宁本钢的“东北豪情”，
+            都紧密连接着当地球迷的生活方式与性格气质——是城市与球队互相塑造的结果。
+          </p>
+          <p>
+            在这些球队身上，我们看到的不只是战术风格与冠军数量，更是“家乡荣誉感”和“为这件球衣拼尽全力”的态度。
+            当主场看台被球队颜色染满、当球迷在寒夜中守候球队归来时，篮球早已超越比分本身，成为一种情感寄托与地方文化符号。
+          </p>
+        </section>
+
+        <section id="guangdong" class="history-section">
+          <div class="section-header">
+            <h2>广东宏远</h2>
+          </div>
+          <p>
+            作为 CBA “九冠王”（甚至不断冲击更多冠军），广东宏远的“华南虎精神”以<strong>拼搏、务实、青训为本</strong>为核心。
+            从李春江时代的“铁血防守 + 快速反击”，到杜锋执教下的“年轻化、高强度”，广东队始终不追求花哨包装，
+            而是把“赢球”作为唯一目标：易建联的内线支柱、朱芳雨的外线火力、赵睿的敢打敢拼，一代代球员用“跑不死、防到底”的韧性诠释着球队气质。
+          </p>
+          <p>
+            更难能可贵的是宏远完善的青训体系——从梯队到一队，源源不断地向 CBA 乃至国家队输送人才，
+            胡明轩、徐杰等年轻球员的成长，正是这种体系化培养的成果。
+            “低调务实、永不言弃”的球队文化，让广东宏远成为 CBA 中<strong>最具稳定性与持续竞争力</strong>的王朝球队之一。
+          </p>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球队文化-图片5.jpg" alt="广东宏远队 Logo" class="team-logo">
+            <figcaption class="team-caption">图 5：广东宏远队 Logo（“华南虎”形象代表速度、力量与攻击性）。</figcaption>
+          </figure>
+        </section>
+
+        <section id="beijing" class="history-section">
+          <div class="section-header">
+            <h2>北京首钢</h2>
+          </div>
+          <p>
+            北京首钢的球队文化深深烙印着“北京气质”——<strong>坚韧、执着、有担当</strong>。
+            2011–2015 年的“四年三冠”，让“铁血防守”成为这支球队最鲜明的标签：马布里从“独狼”蜕变为“城市英雄”，
+            翟晓川一次次飞扑救球，莫里斯与孙悦在攻防两端的默契配合，共同构筑出“五棵松铁血主场”的记忆。
+          </p>
+          <p>
+            首钢始终强调“团队大于个人”：每一次卡位、每一次协防、每一次倒地抢球，都是对城市荣誉的守护。
+            即便在低谷期，球队依旧坚守防守端的硬度，用“态度”去弥补天赋或状态的起伏。
+            对许多北京球迷来说，“首钢篮球”代表的不仅是一支队伍，更是一种<strong>与城市共进退的荣誉感</strong>。
+          </p>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球队文化-图片6.jpg" alt="北京首钢队 Logo" class="team-logo">
+            <figcaption class="team-caption">图 6：北京首钢队 Logo（钢铁与蓝色调象征城市工业和冷静坚韧）。</figcaption>
+          </figure>
+        </section>
+
+        <section id="liaoning" class="history-section">
+          <div class="section-header">
+            <h2>辽宁本钢</h2>
+          </div>
+          <p>
+            辽宁本钢的文化充满鲜明的“东北味道”——<strong>豪情、团结、家乡荣誉感</strong>。
+            作为 CBA 传统劲旅，辽篮拥有深厚的篮球土壤：从郭士强时代的务实体系，到杨鸣执教后的年轻化升级，
+            球队始终保持着北方球队的硬朗风格和对抗强度。
+          </p>
+          <p>
+            韩德君在内线既能强硬对抗又不失温情，郭艾伦的突破潇洒又敢于承担责任，赵继伟则以冷静的组织和关键球能力著称。
+            他们像兄弟一样并肩作战，也与看台上的辽篮球迷构成了一个巨大的“辽篮大家庭”——
+            主场山呼海啸般的助威声，见证了这支队伍多次在落后时完成逆转。“不放弃、不服输”的劲头，
+            让“东北虎”的豪情与坚韧，成为辽宁队最打动人的文化符号。
+          </p>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球队文化-图片7.jpg" alt="辽宁本钢队 Logo" class="team-logo">
+            <figcaption class="team-caption">图 7：辽宁本钢队 Logo（虎的意象代表辽篮的冲击力与战斗精神）。</figcaption>
+          </figure>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-column">
+        <h3>球知社</h3>
+        <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球知识，推动篮球运动发展。</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-weibo"></i></a>
+          <a href="#"><i class="fab fa-weixin"></i></a>
+          <a href="#"><i class="fab fa-qq"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>快速链接</h3>
+        <ul class="footer-links">
+          <li><a href="#">关于我们</a></li>
+          <li><a href="#">篮球规则</a></li>
+          <li><a href="#">岗位信息</a></li>
+          <li><a href="#">技术教程</a></li>
+          <li><a href="#">装备评测</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>联系我们</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@qiuzhishe.com"><i class="fas fa-envelope"></i> contact@qiuzhishe.com</a></li>
+          <li><a href="tel:400-123-4567"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+          <li><a href="#"><i class="fas fa-map-marker-alt"></i> 北京市朝阳区体育中心路8号</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <div class="container">
+        <p>&copy; 2025 球知社 版权所有 | 篮球科普知识平台</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 侧边导航展开/折叠功能
+    document.querySelectorAll('.side-nav-item > .side-nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const parentItem = this.parentNode;
+        const submenu = parentItem.querySelector('.side-nav-submenu');
+        
+        if (submenu) {
+          submenu.classList.toggle('active');
+        }
+      });
+    });
+    
+    // 处理嵌套子菜单的点击事件
+    document.querySelectorAll('.side-nav-subitem > .side-nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const submenu = this.nextElementSibling;
+        if (submenu && submenu.classList.contains('side-nav-submenu')) {
+          e.preventDefault();
+          submenu.classList.toggle('active');
+        }
+      });
+    });
+  </script>
+
+    <script>window.pagePath = 'guanyulanqiu-qiudui.html';</script>
+<script src="favorites.js"></script>
+</body>
+</html>

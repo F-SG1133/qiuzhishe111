@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>进攻核心技巧 | 篮球百科</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00; /* 篮球橙色 */
+            --secondary: #1D428A; /* 深蓝色 */
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .breadcrumb ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 40px 0 80px;
+        }
+        
+        /* 左侧分类导航 */
+        .sidebar {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-title {
+            padding: 0 25px 20px;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-title h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-nav {
+            list-style: none;
+        }
+        
+        .category-item {
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .category-item:last-child {
+            border-bottom: none;
+        }
+        
+        .category-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-link:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+            color: var(--primary);
+            padding-left: 30px;
+        }
+        
+        .category-link.active {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .category-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* 右侧内容区域 */
+        .content-area {
+            background-color: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .content-header {
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid var(--light-gray);
+        }
+        
+        .content-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .content-header h1 i {
+            color: var(--primary);
+        }
+        
+        .content-intro {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* 技巧内容 */
+        .skill-content {
+            margin-bottom: 60px;
+        }
+        
+        .skill-section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .skill-section h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .skill-section h2 i {
+            color: var(--primary);
+        }
+        
+        .skill-section h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin: 25px 0 15px;
+        }
+        
+        .skill-section p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .skill-section ul {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+        
+        .skill-section li {
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .skill-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-tip {
+            background-color: rgba(255, 107, 0, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .skill-tip i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 80px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                display: none;
+            }
+            
+            .content-area {
+                padding: 25px;
+            }
+            
+            .content-header h1 {
+                font-size: 2rem;
+            }
+            
+            .skill-section {
+                padding: 20px;
+            }
+            
+            .skill-section h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <img src="../logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="../guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="../规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="../装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="../jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="../技巧专区_主子页面/jiqiao.html" class="active"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="../赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="../视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="../儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="../论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="../gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="../login.html" class="btn btn-login">登录</a>
+                        <a href="../login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="../index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><a href="jiqiao.html">技巧专区</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><span>进攻核心技巧</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 主内容区域 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 左侧分类导航 -->
+            <aside class="sidebar">
+                <div class="sidebar-title">
+                    <h2><i class="fas fa-list"></i> 技巧分类</h2>
+                </div>
+                <nav>
+                    <ul class="category-nav">
+                        <li class="category-item">
+                            <a href="jiqiao_jichu.html" class="category-link">
+                                <span class="category-icon">
+                                    <i class="fas fa-futbol"></i>
+                                    打下基础必备技巧
+                                </span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="jiqiao_jingong.html" class="category-link active">
+                                <span class="category-icon">
+                                    <i class="fas fa-bolt"></i>
+                                    进攻核心技巧
+                                </span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="jiqiao_fangshou.html" class="category-link">
+                                <span class="category-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                    防守实战技巧
+                                </span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="jiqiao_zhanwei.html" class="category-link">
+                                <span class="category-icon">
+                                    <i class="fas fa-users"></i>
+                                    常见站位
+                                </span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- 右侧内容区域 -->
+            <main class="content-area">
+                <div class="content-header">
+                    <h1><i class="fas fa-bolt"></i> 进攻核心技巧</h1>
+                    <p class="content-intro">掌握篮球进攻的核心技术，包括突破、投篮、得分等关键技能，提升你的进攻威胁。</p>
+                </div>
+
+                <div class="skill-content">
+                    <!-- 直线突破技巧 -->
+                    <section class="skill-section">
+                        <h2><i class="fas fa-running"></i> 直线突破技巧</h2>
+                        <p>直线突破是进攻中最直接有效的得分方式之一，能够快速突破防守球员，创造得分机会。</p>
+                        
+                        <img src="技巧专区/照片/技巧专区_进攻实战技巧_直线突破.jpeg" alt="直线突破技巧" class="skill-image">
+                        
+                        <h3><i class="fas fa-graduation-cap"></i> 初级入门</h3>
+                        <h4>1. 突破准备姿势</h4>
+                        <ul>
+                            <li>双脚与肩同宽，膝盖微屈，身体重心降低</li>
+                            <li>持球于腰间，保护好球</li>
+                            <li>眼睛平视前方，观察防守球员的站位</li>
+                            <li>利用假动作迷惑防守球员，制造突破空间</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-rocket"></i> 进阶</h3>
+                        <h4>2. 突破动作要点</h4>
+                        <ul>
+                            <li>第一步要快，用前脚掌发力蹬地</li>
+                            <li>突破时身体稍微前倾，降低重心</li>
+                            <li>用非持球手保护球，防止被抢断</li>
+                            <li>突破后保持身体平衡，准备上篮或传球</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-exclamation-circle"></i> 注意事项</h3>
+                        <div class="skill-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>技巧提示：</strong>突破时要注意观察防守球员的重心移动，抓住防守球员失去平衡的瞬间进行突破。
+                        </div>
+                        <div class="skill-tip">
+                            <i class="fas fa-shield-alt"></i>
+                            <strong>安全提示：</strong>突破时要注意保护自己，避免与防守球员发生激烈碰撞，尤其是在篮下区域。
+                    </section>
+
+                    <!-- 急停跳投技巧 -->
+                    <section class="skill-section">
+                        <h2><i class="fas fa-basketball-ball"></i> 急停跳投技巧</h2>
+                        <p>急停跳投是比赛中常用的得分手段，能够在快速移动中突然停下来投篮，让防守球员难以防守。</p>
+                        
+                        <h3><i class="fas fa-graduation-cap"></i> 初级入门</h3>
+                        <h4>1. 急停动作</h4>
+                        <ul>
+                            <li>行进间运球时，突然用前脚掌发力蹬地</li>
+                            <li>双脚快速落地，膝盖微屈，身体重心降低</li>
+                            <li>落地时双脚分开与肩同宽，保持身体平衡</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-rocket"></i> 进阶</h3>
+                        <h4>2. 投篮动作</h4>
+                        <ul>
+                            <li>急停后迅速将球举至投篮位置</li>
+                            <li>保持正确的投篮姿势，手腕发力</li>
+                            <li>投篮时眼睛注视篮筐，保持身体稳定</li>
+                            <li>投篮后跟随动作，保持手臂伸直</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-exclamation-circle"></i> 注意事项</h3>
+                        <div class="skill-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>技巧提示：</strong>急停跳投的关键是保持身体平衡，急停和投篮动作要连贯，不要停顿。
+                        </div>
+                        <div class="skill-tip">
+                            <i class="fas fa-shield-alt"></i>
+                            <strong>安全提示：</strong>急停时要注意膝盖的保护，避免过度弯曲导致受伤。可以通过加强腿部肌肉力量来提高稳定性。
+                        </div>
+                    </section>
+
+                    <!-- 后撤步投篮技巧 -->
+                    <section class="skill-section">
+                        <h2><i class="fas fa-arrow-left"></i> 后撤步投篮技巧</h2>
+                        <p>后撤步投篮是现代篮球中非常流行的进攻技巧，能够拉开与防守球员的距离，创造投篮空间。</p>
+                        
+                        <h3><i class="fas fa-graduation-cap"></i> 初级入门</h3>
+                        <h4>1. 基本动作</h4>
+                        <ul>
+                            <li>持球面对防守球员，保持三威胁姿势</li>
+                            <li>突然向后迈步，与防守球员拉开距离</li>
+                            <li>迈步的同时将球举至投篮位置</li>
+                            <li>保持身体平衡，准备投篮</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-rocket"></i> 进阶</h3>
+                        <h4>2. 技术要点</h4>
+                        <ul>
+                            <li>后撤步的幅度要足够，确保与防守球员拉开距离</li>
+                            <li>后撤步时要保持身体平衡，不要摔倒</li>
+                            <li>投篮时手腕发力，控制好球的方向和力度</li>
+                            <li>投篮后跟随动作，保持手臂伸直</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-exclamation-circle"></i> 注意事项</h3>
+                        <div class="skill-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>技巧提示：</strong>后撤步投篮需要良好的核心力量和身体控制能力，平时要多进行力量训练和平衡训练。
+                        </div>
+                        <div class="skill-tip">
+                            <i class="fas fa-shield-alt"></i>
+                            <strong>安全提示：</strong>后撤步时要注意脚步的稳定性，避免脚踝受伤。可以通过增强脚踝力量和平衡训练来提高稳定性。
+                        </div>
+                    </section>
+
+                    <!-- 抛投技巧 -->
+                    <section class="skill-section">
+                        <h2><i class="fas fa-angle-double-up"></i> 抛投技巧</h2>
+                        <p>抛投是小个子球员常用的得分手段，能够在大个子球员的防守下完成投篮。</p>
+                        
+                        <h3><i class="fas fa-graduation-cap"></i> 初级入门</h3>
+                        <h4>1. 抛投动作</h4>
+                        <ul>
+                            <li>突破到篮下附近，身体稍微前倾</li>
+                            <li>用手腕发力，将球向上抛起</li>
+                            <li>保持球的旋转，控制好球的方向和力度</li>
+                            <li>投篮后跟随动作，保持手臂伸直</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-rocket"></i> 进阶</h3>
+                        <h4>2. 技术要点</h4>
+                        <ul>
+                            <li>抛投的高度要足够，避免被大个子球员封盖</li>
+                            <li>抛投时要保持身体平衡，不要摔倒</li>
+                            <li>控制好球的旋转，确保球能够进入篮筐</li>
+                            <li>抛投后要注意抢篮板球</li>
+                        </ul>
+                        
+                        <h3><i class="fas fa-exclamation-circle"></i> 注意事项</h3>
+                        <div class="skill-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>技巧提示：</strong>抛投需要良好的手感和控制能力，平时要多进行练习，提高命中率。
+                        </div>
+                        <div class="skill-tip">
+                            <i class="fas fa-shield-alt"></i>
+                            <strong>安全提示：</strong>抛投时要注意落地的稳定性，避免在失去平衡时受伤。可以通过加强核心力量训练来提高身体控制能力。
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>关于我们</h3>
+                    <p>球知社是一个专注于篮球知识分享的平台，提供篮球技巧、赛事资讯、装备评测等内容，致力于帮助篮球爱好者提升技能，享受篮球运动的乐趣。</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-qq"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球技巧</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 赛事资讯</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 装备评测</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球规则</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 健康知识</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@qiuzhishe.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 北京市朝阳区篮球公园</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 球知社 版权所有 | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

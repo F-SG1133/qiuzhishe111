@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小朋友的篮球世界 - 球知社儿童专区</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --pink: #FF69B4;
+            --purple: #9B59B6;
+            --green: #2ECC71;
+            --yellow: #F1C40F;
+            --orange: #E67E22;
+            --blue: #3498DB;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE5F0 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: #333;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header .emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        /* 知识卡片区域 */
+        .knowledge-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .knowledge-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 3px dashed transparent;
+            transition: all 0.3s;
+        }
+        
+        .knowledge-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .knowledge-card.star {
+            border-color: var(--yellow);
+        }
+        
+        .knowledge-card.trophy {
+            border-color: var(--blue);
+        }
+        
+        .knowledge-card.bolt {
+            border-color: var(--purple);
+        }
+        
+        .knowledge-card.heart {
+            border-color: var(--green);
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .card-icon.star { background: linear-gradient(135deg, #FFD700, #FFA500); }
+        .card-icon.trophy { background: linear-gradient(135deg, #3498DB, #2980B9); }
+        .card-icon.bolt { background: linear-gradient(135deg, #9B59B6, #8E44AD); }
+        .card-icon.heart { background: linear-gradient(135deg, #2ECC71, #27AE60); }
+        
+        .knowledge-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .knowledge-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        
+        /* 基本功区域 */
+        .skills-section {
+            margin-bottom: 50px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .skill-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .skill-icon {
+            font-size: 2rem;
+        }
+        
+        .skill-header h3 {
+            font-size: 1.6rem;
+            color: #333;
+        }
+        
+        .skill-subtitle {
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        .skill-tips {
+            list-style: none;
+        }
+        
+        .skill-tips li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: #FFFBEA;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        
+        .skill-tips li::before {
+            content: '💡';
+            font-size: 1.3rem;
+        }
+        
+        .skill-footer {
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+        
+        /* 游戏区域 */
+        .games-section {
+            margin-bottom: 50px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 3px dashed var(--purple);
+            transition: all 0.3s;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .game-header {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .game-header h3 {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .game-players {
+            color: #888;
+            font-size: 1rem;
+        }
+        
+        .game-content {
+            padding: 20px 25px;
+            background: #F8F9FA;
+        }
+        
+        .game-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .game-goal {
+            background: #E8F5E9;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .game-goal strong {
+            color: #2E7D32;
+        }
+        
+        .game-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #9B59B6, #E91E63);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .game-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+        }
+        
+        /* 安全提示区域 */
+        .safety-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 4px solid #FFE5E5;
+            margin-bottom: 50px;
+        }
+        
+        .safety-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .safety-header .icon {
+            font-size: 4rem;
+            color: #E74C3C;
+            margin-bottom: 15px;
+        }
+        
+        .safety-header h2 {
+            font-size: 2rem;
+            color: #E74C3C;
+            margin-bottom: 10px;
+        }
+        
+        .safety-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .safety-tip {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: #FFF5F5;
+            border-radius: 15px;
+            border-left: 4px solid #E74C3C;
+        }
+        
+        .safety-tip .emoji {
+            font-size: 2.5rem;
+        }
+        
+        .safety-tip p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        /* 鼓励区域 */
+        .encouragement-section {
+            background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 4px dashed var(--yellow);
+        }
+        
+        .encouragement-icons {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .encouragement-section h2 {
+            font-size: 2.5rem;
+            color: #E74C3C;
+            margin-bottom: 15px;
+        }
+        
+        .encouragement-section p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .encouragement-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .encouragement-btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .encouragement-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-persist {
+            background: linear-gradient(135deg, #E74C3C, #C0392B);
+        }
+        
+        .btn-happy {
+            background: linear-gradient(135deg, #3498DB, #2980B9);
+        }
+        
+        .btn-grow {
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
+        }
+        
+        .btn-friends {
+            background: linear-gradient(135deg, #9B59B6, #8E44AD);
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-container {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+                padding: 25px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.4s;
+                pointer-events: none;
+                max-height: 80vh;
+                overflow-y: auto;
+                flex-direction: column;
+                align-items: flex-start;
+                margin-left: 0;
+            }
+            
+            .nav-container.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+            
+            .main-nav {
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                margin-bottom: 25px;
+            }
+            
+            .main-nav li {
+                padding: 15px 0;
+                border-bottom: 1px solid #eee;
+                width: 100%;
+            }
+            
+            .nav-right {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            
+            .nav-right a {
+                width: 100%;
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .user-actions {
+                width: 100%;
+                margin-left: 0;
+                justify-content: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .knowledge-grid,
+            .skills-grid,
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .encouragement-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .encouragement-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html" class="active"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="content-container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="emoji">😊</div>
+            <h1>小朋友的篮球世界</h1>
+            <p><span>🏀</span> 一起来学习篮球，变成超级小球星吧！<span>⭐</span></p>
+        </div>
+        
+        <!-- 有趣的篮球小知识 -->
+        <section class="knowledge-section">
+            <div class="section-title">
+                <h2><span>🎉</span> 有趣的篮球小知识</h2>
+            </div>
+            
+            <div class="knowledge-grid">
+                <div class="knowledge-card star">
+                    <div class="card-icon star">⭐</div>
+                    <h3>篮球是谁发明的？</h3>
+                    <p>篮球是詹姆斯·奈史密斯博士在1891年发明的，最初用的是桃子筐当篮筐！</p>
+                </div>
+                
+                <div class="knowledge-card trophy">
+                    <div class="card-icon trophy">🏆</div>
+                    <h3>篮球有多大？</h3>
+                    <p>标准篮球的周长是75厘米，重量是600克左右，就像一个小西瓜那么重！</p>
+                </div>
+                
+                <div class="knowledge-card bolt">
+                    <div class="card-icon bolt">⚡</div>
+                    <h3>最高的篮球运动员</h3>
+                    <p>姚明身高2.26米，差不多有3个小朋友那么高！他是中国最伟大的篮球运动员之一。</p>
+                </div>
+                
+
+            </div>
+        </section>
+        
+        <!-- 四个基本功 -->
+        <section class="skills-section">
+            <div class="section-title">
+                <h2><span>✨</span> 三个基本功</h2>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <span class="skill-icon">🏀</span>
+                        <div>
+                            <h3>运球</h3>
+                            <p class="skill-subtitle">像拍皮球一样控制篮球</p>
+                        </div>
+                    </div>
+                    <ul class="skill-tips">
+                        <li>用手指拍球，不要用手掌</li>
+                        <li>眼睛看前方，不要看球</li>
+                        <li>先学会原地运球，再学走动运球</li>
+                        <li>每天练习10分钟</li>
+                    </ul>
+                    <div class="skill-footer">🎊 超级好玩！</div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <span class="skill-icon">🎯</span>
+                        <div>
+                            <h3>投篮</h3>
+                            <p class="skill-subtitle">把球投进篮筐</p>
+                        </div>
+                    </div>
+                    <ul class="skill-tips">
+                        <li>双脚与肩同宽站好</li>
+                        <li>用手指按球，不是推球</li>
+                        <li>瞄准篮筐的后沿</li>
+                        <li>投篮后手臂要伸直</li>
+                    </ul>
+                    <div class="skill-footer">🎊 投进后超有成就感！</div>
+                </div>
+                
+                
+                
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <span class="skill-icon">🛡️</span>
+                        <div>
+                            <h3>防守</h3>
+                            <p class="skill-subtitle">阻止对手得分</p>
+                        </div>
+                    </div>
+                    <ul class="skill-tips">
+                        <li>膝盖微微弯曲</li>
+                        <li>双手张开像螃蟹</li>
+                        <li>盯着对手的肚子</li>
+                        <li>跟着对手左右移动</li>
+                    </ul>
+                    <div class="skill-footer">🎊 好防守才能赢比赛！</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 好玩的篮球游戏 -->
+        <section class="games-section">
+            <div class="section-title">
+                <h2><span>🎮</span> 好玩的篮球游戏</h2>
+            </div>
+            
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-header">
+                        <div class="game-icon">🎪</div>
+                        <h3>运球绕圈圈</h3>
+                        <p class="game-players">1人或多人</p>
+                    </div>
+                    <div class="game-content">
+                        <p class="game-description">在地上放几个标志物，运球绕圈不碰倒</p>
+                        <div class="game-goal">
+                            <strong>目标：</strong>提高运球控制能力
+                        </div>
+                        <button class="game-button">开始玩 🎯</button>
+                    </div>
+                </div>
+                
+                <div class="game-card">
+                    <div class="game-header">
+                        <div class="game-icon">🎯</div>
+                        <h3>投篮大挑战</h3>
+                        <p class="game-players">1人或多人</p>
+                    </div>
+                    <div class="game-content">
+                        <p class="game-description">从不同位置投篮，看谁投进的最多</p>
+                        <div class="game-goal">
+                            <strong>目标：</strong>提高投篮准确性
+                        </div>
+                        <button class="game-button">开始玩 🎯</button>
+                    </div>
+                </div>
+                
+                <div class="game-card">
+                    <div class="game-header">
+                        <div class="game-icon">🏃</div>
+                        <h3>传球接力赛</h3>
+                        <p class="game-players">4人以上</p>
+                    </div>
+                    <div class="game-content">
+                        <p class="game-description">分成两队，传球接力到终点</p>
+                        <div class="game-goal">
+                            <strong>目标：</strong>提高传球和团队配合
+                        </div>
+                        <button class="game-button">开始玩 🎯</button>
+                    </div>
+                </div>
+                
+                <div class="game-card">
+                    <div class="game-header">
+                        <div class="game-icon">👑</div>
+                        <h3>篮球之王</h3>
+                        <p class="game-players">3人以上</p>
+                    </div>
+                    <div class="game-content">
+                        <p class="game-description">每个人都要防守和进攻，得分最多的是国王</p>
+                        <div class="game-goal">
+                            <strong>目标：</strong>综合技能训练
+                        </div>
+                        <button class="game-button">开始玩 🎯</button>
+                    </div>
+                </div>
+                
+                <div class="game-card">
+                    <div class="game-header">
+                        <div class="game-icon">🎨</div>
+                        <h3>花式运球</h3>
+                        <p class="game-players">1人或多人</p>
+                    </div>
+                    <div class="game-content">
+                        <p class="game-description">尝试跨下运球、背后运球等酷炫动作</p>
+                        <div class="game-goal">
+                            <strong>目标：</strong>提高运球技巧和自信心
+                        </div>
+                        <button class="game-button">开始玩 🎯</button>
+                    </div>
+                </div>
+                
+                <div class="game-card">
+                    <div class="game-header">
+                        <div class="game-icon">🌈</div>
+                        <h3>彩虹投篮</h3>
+                        <p class="game-players">2人以上</p>
+                    </div>
+                    <div class="game-content">
+                        <p class="game-description">在篮筐周围画一个半圆，从每个点投篮</p>
+                        <div class="game-goal">
+                            <strong>目标：</strong>练习不同角度的投篮
+                        </div>
+                        <button class="game-button">开始玩 🎯</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 安全小贴士 -->
+        <section class="safety-section">
+            <div class="safety-header">
+                <div class="icon">⚠️</div>
+                <h2>安全小贴士</h2>
+                <p>记住这些，才能开心又安全地打篮球哦！</p>
+            </div>
+            
+            <div class="safety-grid">
+                <div class="safety-tip">
+                    <span class="emoji">👟</span>
+                    <p>穿合适的运动鞋，不要穿拖鞋或凉鞋</p>
+                </div>
+                
+                <div class="safety-tip">
+                    <span class="emoji">💧</span>
+                    <p>记得带水壶，运动时要多喝水</p>
+                </div>
+                
+                <div class="safety-tip">
+                    <span class="emoji">☀️</span>
+                    <p>在户外打球要涂防晒霜，戴帽子</p>
+                </div>
+                
+                <div class="safety-tip">
+                    <span class="emoji">🏃</span>
+                    <p>打球前要做热身运动，活动手脚</p>
+                </div>
+                
+                <div class="safety-tip">
+                    <span class="emoji">🛡️</span>
+                    <p>如果摔倒了不要怕，爬起来继续加油！</p>
+                </div>
+                
+                <div class="safety-tip">
+                    <span class="emoji">👨‍👩‍👧</span>
+                    <p>和爸爸妈妈或老师一起打球更安全</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 鼓励区域 -->
+        <section class="encouragement-section">
+            <div class="encouragement-icons">☀️ 🏀 🎉</div>
+            <h2>加油！你是最棒的！</h2>
+            <p>每天练习一点点，你就会越来越厉害！</p>
+            
+            <div class="encouragement-buttons">
+                <button class="encouragement-btn btn-persist">
+                    <span>💪</span> 坚持练习
+                </button>
+                <button class="encouragement-btn btn-happy">
+                    <span>😊</span> 快乐运动
+                </button>
+                <button class="encouragement-btn btn-grow">
+                    <span>🌱</span> 健康成长
+                </button>
+                <button class="encouragement-btn btn-friends">
+                    <span>👫</span> 交到朋友
+                </button>
+            </div>
+        </section>
+    </div>
+    
+    <script>
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navContainer = document.getElementById('navContainer');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navContainer.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (navContainer.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+        
+        // 游戏按钮交互
+        document.querySelectorAll('.game-button').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('游戏即将开始！记得注意安全哦！🏀');
+            });
+        });
+        
+        // 鼓励按钮交互
+        document.querySelectorAll('.encouragement-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const messages = [
+                    '你真棒！继续加油！💪',
+                    '每天进步一点点，你会越来越强！⭐',
+                    '相信自己，你可以做到！🌟',
+                    '篮球超级好玩，一起享受运动的快乐！😊'
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                alert(randomMessage);
+            });
+        });
+    </script>
+</body>
+</html>

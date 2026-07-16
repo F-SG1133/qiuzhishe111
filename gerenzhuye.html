@@ -1,0 +1,1235 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 球知社</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00; /* 篮球橙色 */
+            --secondary: #1D428A; /* 深蓝色 */
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            margin-left: 10px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-3px);
+        }
+        
+        /* 个人中心样式 */
+        .profile-page {
+            padding: 50px 0;
+        }
+        
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        
+        /* 侧边栏样式 */
+        .profile-sidebar {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+            height: calc(100vh - 150px);
+            overflow-y: auto;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .profile-info {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-top: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        /* 导航菜单 */
+        .profile-nav {
+            list-style: none;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        
+        /* 滚动条样式 */
+        .profile-nav::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .profile-nav::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 3px;
+        }
+        
+        .profile-nav::-webkit-scrollbar-thumb {
+            background: var(--gray);
+            border-radius: 3px;
+        }
+        
+        .profile-nav::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-gray);
+        }
+        
+        .profile-nav li {
+            margin-bottom: 10px;
+        }
+        
+        .profile-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .profile-nav a:hover {
+            background-color: var(--light-gray);
+            color: var(--primary);
+        }
+        
+        .profile-nav a.active {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+        
+        /* 主要内容区域 */
+        .profile-content {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .content-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        /* 消息中心 */
+        .messages-section {
+            margin-bottom: 50px;
+        }
+        
+        .message-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .message-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .message-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .message-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background-color: var(--light);
+            transition: all 0.3s;
+        }
+        
+        .message-item:hover {
+            background-color: var(--light-gray);
+            transform: translateY(-2px);
+        }
+        
+        .message-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .message-time {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .message-text {
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .message-action {
+            font-size: 0.85rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        .message-action:hover {
+            text-decoration: underline;
+        }
+        
+        /* 收藏内容 */
+        .favorites-section {
+            margin-bottom: 50px;
+        }
+        
+        .favorites-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .favorite-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .favorite-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .favorite-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+        
+        .favorite-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .favorite-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+        
+        .favorite-image.video::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+        
+        .favorite-image.video::after {
+            content: '\f008';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .favorite-info {
+            padding: 20px;
+        }
+        
+        .favorite-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .favorite-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .favorite-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        /* 浏览历史 */
+        .history-section {
+            margin-bottom: 50px;
+        }
+        
+        .history-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .history-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .history-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .history-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: var(--light);
+            transition: all 0.3s;
+        }
+        
+        .history-item:hover {
+            background-color: var(--light-gray);
+            transform: translateY(-2px);
+        }
+        
+        .history-image {
+            width: 120px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .history-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .history-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .history-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        /* 我的帖子 */
+        .posts-section {
+            margin-bottom: 50px;
+        }
+        
+        .posts-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .post-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .post-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .post-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        .post-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .post-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .post-content {
+            padding: 20px;
+        }
+        
+        .post-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .post-excerpt {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .post-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .post-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #222;
+            color: white;
+            margin-top: 80px;
+            padding: 50px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+        
+        .footer-column p {
+            color: #aaa;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid #333;
+            margin-top: 50px;
+            padding: 25px 0;
+            text-align: center;
+            color: #aaa;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-sidebar {
+                position: static;
+            }
+            
+            .messages-section,
+            .favorites-section {
+                margin-bottom: 40px;
+            }
+            
+            .content-title {
+                font-size: 1.5rem;
+            }
+            
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html" class="active"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 个人中心页面 -->
+    <section class="profile-page">
+        <div class="container">
+            <div class="profile-container">
+                <!-- 侧边栏 -->
+                <aside class="profile-sidebar">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2 class="profile-name">小明</h2>
+                        <p class="profile-info">资深篮球迷 | 收藏达人</p>
+                        
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">45</span>
+                                <span class="stat-label">关注</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">23</span>
+                                <span class="stat-label">粉丝</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <ul class="profile-nav">
+                        <li><a href="#messages" class="active"><i class="fas fa-bell"></i> 我的消息</a></li>
+                        <li><a href="#posts"><i class="fas fa-file-alt"></i> 我的帖子</a></li>
+                        <li><a href="#favorites"><i class="fas fa-heart"></i> 我的收藏</a></li>
+                        <li><a href="#history"><i class="fas fa-clock"></i> 浏览历史</a></li>
+                        <li><a href="#settings"><i class="fas fa-cog"></i> 账户设置</a></li>
+                        <li><a href="#logout"><i class="fas fa-sign-out-alt"></i> 退出登录</a></li>
+                    </ul>
+                </aside>
+                
+                <!-- 主要内容 -->
+                <main class="profile-content">
+                    <!-- 消息中心 -->
+                    <section class="messages-section" id="messages">
+                        <div class="content-header">
+                            <h2 class="content-title">我的消息</h2>
+                        </div>
+                        
+                        <div class="message-tabs">
+                            <div class="message-tab active">全部消息</div>
+                            <div class="message-tab">通知</div>
+                            <div class="message-tab">评论</div>
+                            <div class="message-tab">点赞</div>
+                        </div>
+                        
+                        <div class="messages-list">
+                            <!-- 消息项 -->
+                            <div class="message-item" data-type="comment">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <span class="message-sender">篮球小王子</span>
+                                        <span class="message-time">2小时前</span>
+                                    </div>
+                                    <p class="message-text">在你的帖子《NBA季后赛分析》中回复："分析得很到位！"</p>
+                                    <span class="message-action">查看详情</span>
+                                </div>
+                            </div>
+                            
+                            <div class="message-item" data-type="like">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <span class="message-sender">篮球达人</span>
+                                        <span class="message-time">5小时前</span>
+                                    </div>
+                                    <p class="message-text">点赞了你的帖子《篮球技巧分享》</p>
+                                    <span class="message-action">查看详情</span>
+                                </div>
+                            </div>
+                            
+                            <div class="message-item" data-type="notification">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <span class="message-sender">系统通知</span>
+                                        <span class="message-time">昨天</span>
+                                    </div>
+                                    <p class="message-text">你关注的用户"篮球教练"发布了新帖子：《如何提高投篮命中率》</p>
+                                    <span class="message-action">查看详情</span>
+                                </div>
+                            </div>
+                            
+                            <div class="message-item" data-type="notification">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <span class="message-sender">NBA官方</span>
+                                        <span class="message-time">3天前</span>
+                                    </div>
+                                    <p class="message-text">NBA季后赛赛程已更新，点击查看最新安排</p>
+                                    <span class="message-action">查看详情</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- 我的帖子 -->
+                    <section class="posts-section" id="posts">
+                        <div class="content-header">
+                            <h2 class="content-title">我的帖子</h2>
+                        </div>
+                        <!-- 移除了全部帖子标签 -->
+                        <div class="posts-grid">
+                            <div class="post-item">
+                                <div class="post-image">
+                                    <i class="fas fa-basketball-ball"></i>
+                                </div>
+                                <div class="post-content">
+                                    <div class="post-title">讨论：谁是NBA历史最佳得分手？</div>
+                                    <div class="post-excerpt">分享你心目中的NBA历史最佳得分手，理由是什么？欢迎大家一起讨论...</div>
+                                    <div class="post-stats">
+                                        <span class="post-stat"><i class="far fa-eye"></i> 234</span>
+                                        <span class="post-stat"><i class="far fa-comment"></i> 42</span>
+                                        <span class="post-stat"><i class="far fa-thumbs-up"></i> 156</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="post-item">
+                                <div class="post-image">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="post-content">
+                                    <div class="post-title">如何提高篮球投篮命中率？</div>
+                                    <div class="post-excerpt">分享一些提高投篮命中率的技巧和训练方法，欢迎大家交流...</div>
+                                    <div class="post-stats">
+                                        <span class="post-stat"><i class="far fa-eye"></i> 189</span>
+                                        <span class="post-stat"><i class="far fa-comment"></i> 36</span>
+                                        <span class="post-stat"><i class="far fa-thumbs-up"></i> 124</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="post-item">
+                                <div class="post-image">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <div class="post-content">
+                                    <div class="post-title">分享一个精彩的扣篮视频</div>
+                                    <div class="post-excerpt">刚刚看到一个非常精彩的扣篮视频，分享给大家...</div>
+                                    <div class="post-stats">
+                                        <span class="post-stat"><i class="far fa-eye"></i> 456</span>
+                                        <span class="post-stat"><i class="far fa-comment"></i> 78</span>
+                                        <span class="post-stat"><i class="far fa-thumbs-up"></i> 234</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- 我的收藏 -->
+                    <section class="favorites-section" id="favorites">
+                        <div class="content-header">
+                            <h2 class="content-title">我的收藏</h2>
+                        </div>
+                        
+                        <div class="favorites-tabs">
+                            <div class="favorite-tab active">全部</div>
+                            <div class="favorite-tab">图文</div>
+                            <div class="favorite-tab">视频</div>
+                        </div>
+                        
+                        <div class="favorites-grid">
+                            <!-- 收藏内容将由 JavaScript 动态加载 -->
+                        </div>
+                    </section>
+                    
+                    <!-- 浏览历史 -->
+                    <section class="history-section" id="history">
+                        <div class="content-header">
+                            <h2 class="content-title">浏览历史</h2>
+                        </div>
+                        <div class="history-tabs">
+                            <div class="history-tab active">今日浏览</div>
+                            <div class="history-tab">本周浏览</div>
+                            <div class="history-tab">历史记录</div>
+                        </div>
+                        <div class="history-list">
+                            <div class="history-item">
+                                <div class="history-image">
+                                    <i class="fas fa-basketball-ball"></i>
+                                </div>
+                                <div class="history-info">
+                                    <div class="history-title">2024 NBA季后赛预测分析</div>
+                                    <div class="history-meta">
+                                        <span>30分钟前</span>
+                                        <span>阅读时长: 5分钟</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="history-item">
+                                <div class="history-image">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <div class="history-info">
+                                    <div class="history-title">字母哥MVP赛季高光集锦</div>
+                                    <div class="history-meta">
+                                        <span>2小时前</span>
+                                        <span>视频时长: 8分钟</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="history-item">
+                                <div class="history-image">
+                                    <i class="fas fa-shoe-prints"></i>
+                                </div>
+                                <div class="history-info">
+                                    <div class="history-title">篮球鞋选购指南</div>
+                                    <div class="history-meta">
+                                        <span>5小时前</span>
+                                        <span>阅读时长: 10分钟</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+
+                    <!-- 退出登录 -->
+                    <section class="logout-section" id="logout">
+                        <div class="content-header">
+                            <h2 class="content-title">退出登录</h2>
+                        </div>
+                        <div class="logout-info">
+                            <p>确定要退出当前账户吗？</p>
+                            <button class="btn btn-register">确认退出</button>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </section>
+    
+
+    
+    <script>
+        // 侧边导航栏点击事件
+        document.querySelectorAll('.profile-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 移除所有active类
+                document.querySelectorAll('.profile-nav a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // 添加当前点击项的active类
+                this.classList.add('active');
+                
+                // 跳转到对应的section
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // 消息标签切换
+        document.querySelectorAll('.message-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.message-tab').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // 添加当前点击项的active类
+                this.classList.add('active');
+                
+                // 获取标签类型
+                const tabType = this.textContent.trim();
+                const messageItems = document.querySelectorAll('.message-item');
+                
+                // 显示对应类型的消息
+                messageItems.forEach(item => {
+                    if (tabType === '全部消息') {
+                        item.style.display = 'flex';
+                    } else if (tabType === '通知' && item.dataset.type === 'notification') {
+                        item.style.display = 'flex';
+                    } else if (tabType === '评论' && item.dataset.type === 'comment') {
+                        item.style.display = 'flex';
+                    } else if (tabType === '点赞' && item.dataset.type === 'like') {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 收藏标签切换
+        document.querySelectorAll('.favorite-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.favorite-tab').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // 添加当前点击项的active类
+                this.classList.add('active');
+                
+                // 获取标签类型
+                const tabType = this.textContent.trim();
+                const favoriteItems = document.querySelectorAll('.favorite-item');
+                
+                // 显示对应类型的收藏
+                favoriteItems.forEach(item => {
+                    if (tabType === '全部收藏') {
+                        item.style.display = 'block';
+                    } else if (tabType === '图文收藏' && item.dataset.type === 'image') {
+                        item.style.display = 'block';
+                    } else if (tabType === '视频收藏' && item.dataset.type === 'video') {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 历史记录标签切换
+        document.querySelectorAll('.history-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.history-tab').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // 添加当前点击项的active类
+                this.classList.add('active');
+            });
+        });
+    </script>
+    <script>window.pagePath = 'gerenzhuye.html';</script>
+<script src="favorites.js"></script>
+
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>球知社</h3>
+                <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球知识，推动篮球运动发展。</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-qq"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>快速链接</h3>
+                <ul class="footer-links">
+                    <li><a href="#">关于我们</a></li>
+                    <li><a href="#">篮球规则</a></li>
+                    <li><a href="#">岗位信息</a></li>
+                    <li><a href="#">技术教程</a></li>
+                    <li><a href="#">装备评测</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>联系我们</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:contact@qiuzhishe.com"><i class="fas fa-envelope"></i> contact@qiuzhishe.com</a></li>
+                    <li><a href="tel:400-123-4567"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 北京市朝阳区体育中心路8号</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <p>&copy; 2025 球知社 版权所有 | 篮球科普知识平台</p>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+</html>

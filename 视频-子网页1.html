@@ -1,0 +1,1153 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频播放 | 篮球百科</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            margin-left: 10px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-3px);
+        }
+        
+        /* 视频播放区 */
+        .video-player-section {
+            padding: 40px 0;
+        }
+        
+        .video-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+        }
+        
+        /* 左侧主视频区 */
+        .main-video-area {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .video-player {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 ratio */
+            background-color: #000;
+        }
+        
+        .video-player iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-details {
+            padding: 30px;
+        }
+        
+        .video-header {
+            margin-bottom: 20px;
+        }
+        
+        .video-title-main {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .video-stats {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .video-stats span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .video-stats i {
+            color: var(--primary);
+        }
+        
+        .video-actions {
+            display: flex;
+            gap: 15px;
+            padding: 25px 0;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            margin: 20px 0;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background-color: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .action-btn:hover {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+        }
+        
+        .action-btn.liked {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+        }
+        
+        .action-btn i {
+            font-size: 1.1rem;
+        }
+        
+        .video-description-box {
+            background-color: var(--light-gray);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .video-description-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .video-description-text {
+            color: var(--dark);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        .video-tags-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .video-tag-large {
+            background-color: rgba(29, 66, 138, 0.1);
+            color: var(--secondary);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .video-tag-large:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* 右侧推荐区 */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .sidebar-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .sidebar-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .recommended-video {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .recommended-video:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .recommended-video:last-child {
+            margin-bottom: 0;
+        }
+        
+        .recommended-thumb {
+            position: relative;
+            width: 140px;
+            height: 85px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .recommended-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .recommended-duration {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .recommended-info {
+            flex: 1;
+        }
+        
+        .recommended-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+        
+        .recommended-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        .recommended-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .recommended-meta i {
+            font-size: 0.7rem;
+            color: var(--primary);
+        }
+        
+        /* 评论区 */
+        .comments-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .comments-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+        
+        .comments-header h3 {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .comment-input-box {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .comment-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 15px;
+        }
+        
+        .comment-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .comment-submit {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .comment-submit:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        .comment-item {
+            padding: 25px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+        
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .comment-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .comment-user-info {
+            flex: 1;
+        }
+        
+        .comment-username {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 3px;
+        }
+        
+        .comment-time {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+        
+        .comment-text {
+            color: var(--dark);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .comment-action-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .comment-action-btn:hover {
+            color: var(--primary);
+        }
+        
+         /* 页脚 */
+               footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 80px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .footer-links i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        
+
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-container {
+                display: none;
+            }
+            
+            .core-equipment,
+            .clothing-grid,
+            .protection-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .equipment-nav-list {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .equipment-nav-item {
+                text-align: center;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            footer {
+                padding-top: 60px;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .video-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                max-width: 800px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                display: none;
+            }
+            
+            .video-details {
+                padding: 20px;
+            }
+            
+            .video-title-main {
+                font-size: 1.4rem;
+            }
+            
+            .video-actions {
+                flex-wrap: wrap;
+            }
+            
+            .recommended-thumb {
+                width: 120px;
+                height: 72px;
+            }
+        }
+    </style>
+    
+    <script>
+        const videoData = {
+            '1': {
+                bvid: 'BV1b4411j7Xv',
+                title: '【篮球规则详解】你知道篮球比赛场地吗？',
+                views: '125,847',
+                date: '2024-12-05',
+                likes: '3,421',
+                description: '本视频详细讲解篮球规则和比赛场地，帮助你全面了解篮球运动的基本规则。<br><br><strong>主要内容：</strong><br>1. 篮球场地标准尺寸介绍<br>2. 各区域功能说明<br>3. 篮筐、三分线等关键设施规格',
+                tags: ['规则', '场地', '基础教学']
+            },
+            '2': {
+                bvid: 'BV1Ew411x7wb',
+                title: '篮球基本规则',
+                views: '15.6万',
+                date: '2024-01-15',
+                likes: '78',
+                description: '本视频详细讲解篮球的基本规则，帮助初学者快速入门。<br><br><strong>主要内容：</strong><br>1. 比赛时间和场地介绍<br>2. 球员位置和职责<br>3. 基本得分规则<br>4. 犯规和违例的判定',
+                tags: ['规则', '基础教学', '入门']
+            },
+            '3': {
+                bvid: 'BV1HE411o7de',
+                page: '11',
+                title: '裁判员的手势 - 篮球裁判标准手势教学',
+                views: '156,234',
+                date: '2024-12-01',
+                likes: '4,562',
+                description: '国家级裁判员示范标准篮球裁判手势，涵盖所有常用判罚手势。<br><br><strong>主要内容：</strong><br>1. 得分手势<br>2. 犯规类型手势<br>3. 暂停、换人手势<br>4. 违例手势',
+                tags: ['裁判', '手势', '教学']
+            },
+            '4': {
+                bvid: 'BV1XF411h7mM',
+                title: '新手必练的3种运球动作，学会你就是高手！',
+                views: '58.2万',
+                date: '2024-11-20',
+                likes: '1.8万',
+                description: '本视频详细讲解三种基础的运球动作，帮助初学者快速提升运球技术。<br><br><strong>主要内容：</strong><br>1. 原地大力运球练习<br>2. 手指控球训练<br>3. 低姿态运球技巧<br>4. 节奏感和球感的培养',
+                tags: ['运球训练', '基础训练', '新手必看']
+            },
+            '5': {
+                bvid: 'BV1Ew411x7wb',
+                title: '篮球基本规则',
+                views: '15.6万',
+                date: '2024-01-15',
+                likes: '78',
+                description: '本视频详细讲解篮球的基本规则，帮助初学者快速入门。<br><br><strong>主要内容：</strong><br>1. 比赛时间和场地介绍<br>2. 球员位置和职责<br>3. 基本得分规则<br>4. 犯规和违例的判定',
+                tags: ['规则', '基础教学', '入门']
+            },
+            '6': {
+                bvid: 'BV1gQ4y1a79s',
+                title: '【新手向】篮球入门及提高',
+                views: '108.4万',
+                date: '2023-05-20',
+                likes: '509',
+                description: '完整的篮球入门教程，从基本规则到实战技巧，系统学习篮球运动。<br><br><strong>主要内容：</strong><br>1. 基本规则和计分规则<br>2. 违例和犯规详解<br>3. 传球、运球、投篮技术<br>4. 防守技巧和战术配合',
+                tags: ['入门教学', '基础技巧', '新手必看']
+            },
+            '7': {
+                bvid: 'BV1pt411U7i1',
+                title: '每天10分钟 | 基础运球训练动作 TOP10',
+                views: '100.2万',
+                date: '2022-08-15',
+                likes: '2.3万',
+                description: '每天10分钟的运球基础训练，帮助提高运球技术和球感。<br><br><strong>主要内容：</strong><br>1. 原地运球练习<br>2. 行进间运球训练<br>3. 变向和组合运球<br>4. 防守下的运球突破',
+                tags: ['运球训练', '基础训练', '球感提升']
+            }
+        };
+        
+        function getVideoId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('v');
+        }
+        
+        function loadVideo() {
+            const videoId = getVideoId();
+            const video = videoData[videoId];
+            
+            if (video) {
+                document.getElementById('default-content').style.display = 'none';
+                document.getElementById('video-content').style.display = 'block';
+                
+                const pageParam = video.page ? `&page=${video.page}` : '';
+                document.getElementById('video-iframe').src = 
+                    `https://player.bilibili.com/player.html?bvid=${video.bvid}${pageParam}&high_quality=1&danmaku=0`;
+                
+                document.getElementById('video-title').textContent = video.title;
+                document.getElementById('video-views').textContent = `${video.views} 次观看`;
+                document.getElementById('video-date').textContent = video.date;
+                document.getElementById('video-likes').textContent = video.likes;
+                document.getElementById('video-likes-btn').textContent = `点赞 ${video.likes}`;
+                document.getElementById('video-description').innerHTML = video.description;
+                
+                const tagsContainer = document.getElementById('video-tags');
+                tagsContainer.innerHTML = '';
+                video.tags.forEach(tag => {
+                    const span = document.createElement('span');
+                    span.className = 'video-tag-large';
+                    span.innerHTML = `<i class="fas fa-tag"></i> ${tag}`;
+                    tagsContainer.appendChild(span);
+                });
+                
+                document.title = `${video.title} | 篮球百科`;
+            }
+        }
+        
+        window.onload = loadVideo;
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html" ><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html" class="active"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- 视频播放区 -->
+    <section class="video-player-section">
+        <div class="container">
+            <div class="video-layout">
+                <!-- 左侧主视频区 -->
+                <div class="main-video-area">
+                    <!-- 默认内容 -->
+                    <div id="default-content">
+                        <div class="video-player">
+                            <iframe src="https://player.bilibili.com/player.html?bvid=BV1sW411y7ZV&page=1&high_quality=1&danmaku=0" 
+                                    allowfullscreen 
+                                    scrolling="no" 
+                                    border="0" 
+                                    frameborder="no" 
+                                    framespacing="0">
+                            </iframe>
+                        </div>
+                        
+                        <div class="video-details">
+                            <div class="video-header">
+                                <h1 class="video-title-main">篮球裁判基础教学 - 从入门到精通</h1>
+                                <div class="video-stats">
+                                    <span><i class="fas fa-eye"></i> 125,847 次观看</span>
+                                    <span><i class="fas fa-calendar"></i> 2024-12-05</span>
+                                    <span><i class="fas fa-thumbs-up"></i> 3,421</span>
+                                </div>
+                            </div>
+                            
+                            <div class="video-actions">
+                                <button class="action-btn" onclick="this.classList.toggle('liked')">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    点赞 3,421
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-share"></i>
+                                    分享
+                                </button>
+                                <button class="action-btn favorite-btn">
+                                    <i class="fas fa-bookmark"></i>
+                                    收藏
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-download"></i>
+                                    下载
+                                </button>
+                            </div>
+                            
+                            <div class="video-description-box">
+                                <h3><i class="fas fa-align-left"></i> 视频简介</h3>
+                                <p class="video-description-text">
+                                    本视频详细讲解篮球裁判的基本要领。适合初学者系统学习，也适合有一定基础的巩固提高。通过科学的训练方法和实战技巧，帮助你快速提升裁判水平，增强场上判罚能力。
+                                    <br><br>
+                                    <strong>主要内容：</strong><br>
+                                    1. 裁判基本手势和姿势<br>
+                                    2. 位置站位练习方法<br>
+                                    3. 判罚技巧讲解<br>
+                                    <br>
+                                </p>
+                            </div>
+                            
+                            <div class="video-tags-box">
+                                <span class="video-tag-large"><i class="fas fa-tag"></i> 基础教学</span>
+                                <span class="video-tag-large"><i class="fas fa-tag"></i> 运球技巧</span>
+                                <span class="video-tag-large"><i class="fas fa-tag"></i> 初学者</span>
+                                <span class="video-tag-large"><i class="fas fa-tag"></i> 实战技巧</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 动态视频内容 -->
+                    <div id="video-content">
+                        <div class="video-player">
+                            <iframe id="video-iframe" src="" 
+                                    allowfullscreen 
+                                    scrolling="no" 
+                                    border="0" 
+                                    frameborder="no" 
+                                    framespacing="0">
+                            </iframe>
+                        </div>
+                        
+                        <div class="video-details">
+                            <div class="video-header">
+                                <h1 id="video-title" class="video-title-main"></h1>
+                                <div class="video-stats">
+                                    <span><i class="fas fa-eye"></i> <span id="video-views"></span></span>
+                                    <span><i class="fas fa-calendar"></i> <span id="video-date"></span></span>
+                                    <span><i class="fas fa-thumbs-up"></i> <span id="video-likes"></span></span>
+                                </div>
+                            </div>
+                            
+                            <div class="video-actions">
+                                <button class="action-btn" onclick="this.classList.toggle('liked')">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <span id="video-likes-btn"></span>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-share"></i>
+                                    分享
+                                </button>
+                                <button class="action-btn favorite-btn">
+                                    <i class="fas fa-bookmark"></i>
+                                    收藏
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-download"></i>
+                                    下载
+                                </button>
+                            </div>
+                            
+                            <div class="video-description-box">
+                                <h3><i class="fas fa-align-left"></i> 视频简介</h3>
+                                <p id="video-description" class="video-description-text">
+                                </p>
+                            </div>
+                            
+                            <div id="video-tags" class="video-tags-box">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧推荐区 -->
+   
+
+                        
+<aside class="sidebar">
+    <div class="sidebar-section">
+        <h3><i class="fas fa-fire"></i> 推荐视频</h3>
+        
+        <div class="recommended-video" onclick="window.location.href='视频-子网页1.html?v=1'">
+            <div class="recommended-thumb">
+                <img src="图像/下载.webp" alt="篮球规则详解">
+                <div class="recommended-duration">16:02</div>
+            </div>
+            <div class="recommended-info">
+                <div class="recommended-title">【篮球规则详解】你知道篮球比赛场地吗？</div>
+                <div class="recommended-meta">
+                    <span><i class="fas fa-eye"></i> 125,847</span>
+                    <span><i class="fas fa-thumbs-up"></i> 3,421</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recommended-video" onclick="window.location.href='视频-子网页1.html?v=2'">
+            <div class="recommended-thumb">
+                <img src="图像\下载 (1).webp" alt="篮球基本规则">
+                <div class="recommended-duration">05:35</div>
+            </div>
+            <div class="recommended-info">
+                <div class="recommended-title">篮球基本规则</div>
+                <div class="recommended-meta">
+                    <span><i class="fas fa-eye"></i> 15.6万</span>
+                    <span><i class="fas fa-thumbs-up"></i> 78</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recommended-video" onclick="window.location.href='视频-子网页1.html?v=3'">
+            <div class="recommended-thumb">
+                <img src="图像\下载 (2).webp" alt="裁判手势">
+                <div class="recommended-duration">19:18</div>
+            </div>
+            <div class="recommended-info">
+                <div class="recommended-title">裁判员的手势 - 篮球裁判标准手势教学</div>
+                <div class="recommended-meta">
+                    <span><i class="fas fa-eye"></i> 156,234</span>
+                    <span><i class="fas fa-thumbs-up"></i> 4,562</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recommended-video" onclick="window.location.href='视频-子网页1.html?v=4'">
+            <div class="recommended-thumb">
+                <img src="图像\下载 (3).webp" alt="运球动作">
+                <div class="recommended-duration">03:14</div>
+            </div>
+            <div class="recommended-info">
+                <div class="recommended-title">新手必练的3种运球动作，学会你就是高手！</div>
+                <div class="recommended-meta">
+                    <span><i class="fas fa-eye"></i> 58.2万</span>
+                    <span><i class="fas fa-thumbs-up"></i> 1.8万</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recommended-video" onclick="window.location.href='视频-子网页1.html?v=5'">
+            <div class="recommended-thumb">
+                <img src="图像\下载 (4).webp" alt="篮球入门">
+                <div class="recommended-duration">05:35</div>
+            </div>
+            <div class="recommended-info">
+                <div class="recommended-title">篮球基本规则</div>
+                <div class="recommended-meta">
+                    <span><i class="fas fa-eye"></i> 15.6万</span>
+                    <span><i class="fas fa-thumbs-up"></i> 78</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</aside>
+            </div>
+        <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>球知社</h3>
+                    <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球规则，提升篮球技能。</p>
+                    <div class="social-icons">
+                        <a href="#" title="微博">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" title="微信">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 关于我们</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球规则</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 赛事信息</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 技术教程</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 装备评测</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:contact@qiuzhishe.com">
+                                <i class="fas fa-envelope"></i> 
+                                contact@qiuzhishe.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:400-123-4567">
+                                <i class="fas fa-phone"></i> 
+                                400-123-4567
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-map-marker-alt"></i> 
+                                北京市朝阳区体育中心路88号
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 202 球知社 版权所有 | 篮球百科知识平台</p>
+            </div>
+        </div>
+    </footer>
+<script>window.pagePath = '视频-子网页1.html';</script>
+<script src="favorites.js"></script>
+</body>
+</html>
+    

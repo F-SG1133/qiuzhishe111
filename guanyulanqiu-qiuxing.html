@@ -1,0 +1,865 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>球星故事 | 球知社</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    }
+    :root {
+      --primary: #FF6B00;
+      --secondary: #1D428A;
+      --dark: #222222;
+      --light: #F5F5F5;
+      --gray: #777;
+      --light-gray: #f0f0f0;
+    }
+    body {
+      background-color: #f9f9f9;
+      color: var(--dark);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+        background-color: white;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-decoration: none;
+        transition: transform 0.3s;
+    }
+    
+    .logo:hover {
+        transform: scale(1.05);
+    }
+    
+    .logo i {
+        color: var(--secondary);
+        font-size: 2.2rem;
+    }
+    
+    .logo span {
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .nav-container {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        justify-content: space-between;
+        margin-left: 40px;
+    }
+    
+    .main-nav {
+        display: flex;
+        list-style: none;
+        gap: 28px;
+    }
+    
+    .main-nav a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 600;
+        font-size: 1.05rem;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 0;
+    }
+    
+    .main-nav a:hover,
+    .main-nav a.active {
+        color: var(--primary);
+    }
+    
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    
+    .nav-right a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 600;
+        font-size: 1.05rem;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        border-radius: 8px;
+    }
+    
+    .nav-right a:hover {
+        color: var(--primary);
+        background-color: rgba(255, 107, 0, 0.05);
+    }
+    
+    .user-actions {
+        display: flex;
+        gap: 15px;
+        margin-left: 10px;
+    }
+    
+    .btn {
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        font-size: 1rem;
+    }
+    
+    .btn-login {
+        background-color: transparent;
+        color: var(--secondary);
+        border: 2px solid var(--secondary);
+    }
+    
+    .btn-login:hover {
+        background-color: var(--secondary);
+        color: white;
+    }
+    
+    .btn-register {
+        background-color: var(--primary);
+        color: white;
+        box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+    }
+    
+    .btn-register:hover {
+        background-color: #e55c00;
+        transform: translateY(-3px);
+    }
+    .breadcrumb {
+      background-color: white;
+      padding: 20px 0;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 72px;
+      z-index: 900;
+    }
+    .breadcrumb-list {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      list-style: none;
+    }
+    .breadcrumb-list a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .breadcrumb-list a:hover {
+      color: var(--primary);
+    }
+    .breadcrumb-list .active {
+      color: var(--dark);
+      font-weight: 600;
+    }
+    .content-wrapper {
+      display: flex;
+      gap: 30px;
+      padding: 40px 0;
+    }
+    .side-nav {
+      width: 280px;
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      overflow-y: auto;
+      max-height: calc(100vh - 120px);
+    }
+    .side-nav-list {
+      list-style: none;
+    }
+    .side-nav-item {
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .side-nav-item:last-child {
+      border-bottom: none;
+    }
+    .side-nav-link {
+      display: block;
+      padding: 18px 40px 18px 25px; /* 右侧预留箭头空间 */
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-left: 4px solid transparent;
+      position: relative;
+    }
+    .side-nav-link:hover {
+      background-color: rgba(255, 107, 0, 0.05);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      padding-left: 35px;
+    }
+    .side-nav-link.active {
+      background-color: rgba(255, 107, 0, 0.1);
+      color: var(--primary);
+      border-left-color: var(--primary);
+    }
+    /* 子菜单折叠箭头 */
+    .side-nav-link::after {
+      content: '';
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%) rotate(0deg);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid var(--primary); /* 小三角朝下 */
+      transition: transform 0.2s ease;
+    }
+    /* 收起状态：箭头旋转为朝右的效果 */
+    .side-nav-item:not(.open) .side-nav-link::after {
+      transform: translateY(-50%) rotate(-90deg);
+    }
+    .side-sub-nav {
+      list-style: none;
+      padding: 0 0 12px 35px;
+      background-color: #fff;
+      display: none;
+    }
+    .side-sub-nav li {
+      margin-bottom: 4px;
+    }
+    .side-sub-link {
+      display: block;
+      padding: 4px 25px 4px 8px;
+      font-size: 0.8rem;
+      color: var(--gray);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: all 0.3s;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    .side-sub-link:hover {
+      color: var(--primary);
+      border-left-color: var(--primary);
+      padding-left: 12px;
+    }
+    .side-nav-item.open .side-sub-nav {
+      display: block;
+    }
+    .main-content {
+      flex: 1;
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      padding: 40px;
+    }
+    .history-section {
+      margin-bottom: 60px;
+      scroll-margin-top: 130px;
+    }
+    .section-header {
+      margin-bottom: 40px;
+    }
+    .section-header h2 {
+      font-size: 2.2rem;
+      color: var(--secondary);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .section-header h2 i {
+      color: var(--primary);
+      font-size: 2.5rem;
+    }
+    .section-header p {
+      color: var(--dark);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+    .history-section p {
+      color: var(--dark);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .player-photo {
+      display: block;
+      max-width: 35%;
+      margin: 16px auto 0;
+      border-radius: 8px;
+    }
+    .player-caption {
+      margin-top: 6px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+    .info-table th,
+    .info-table td {
+      border: 1px solid #e0e0e0;
+      padding: 10px 12px;
+    }
+    .info-table th {
+      width: 22%;
+      background-color: var(--light);
+      text-align: left;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .info-table td {
+      color: var(--dark);
+    }
+    .sub-section-title {
+      font-size: 1.25rem;
+      color: var(--secondary);
+      margin: 26px 0 12px;
+      scroll-margin-top: 130px;
+    }
+    .history-section ul {
+      margin: 8px 0 0 1.2em;
+      line-height: 1.8;
+    }
+    .history-section ol {
+      margin: 8px 0 0 1.2em;
+      line-height: 1.8;
+    }
+    footer {
+      background-color: #222;
+      color: white;
+      margin-top: 80px;
+      padding: 50px 0 0;
+    }
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+    .footer-column h3 {
+      color: white;
+      font-size: 1.4rem;
+      margin-bottom: 25px;
+    }
+    .footer-column p {
+      color: #aaa;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+    .social-icons a:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li {
+      margin-bottom: 15px;
+    }
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-links a:hover {
+      color: white;
+    }
+    .copyright {
+      border-top: 1px solid #333;
+      margin-top: 50px;
+      padding: 25px 0;
+      text-align: center;
+      color: #aaa;
+      background-color: rgba(0, 0, 0, 0.2);
+    }
+    /* 收藏按钮样式 */
+    .favorite-btn {
+        position: fixed;
+        right: 30px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 60px;
+        height: 60px;
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3);
+        transition: all 0.3s ease;
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .favorite-btn:hover {
+        transform: translateY(-50%) scale(1.1);
+        background-color: #e55c00;
+        box-shadow: 0 6px 25px rgba(255, 107, 0, 0.4);
+    }
+
+    .favorite-btn:active {
+        transform: translateY(-50%) scale(0.95);
+    }
+
+    .favorite-btn.active {
+        color: #ffd700;
+    }
+
+    /* 响应式设计中收藏按钮的适配 */
+    @media (max-width: 768px) {
+        .favorite-btn {
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html" class="active"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li><a href="guanyulanqiu.html">关于篮球</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li class="active">球星故事</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="content-wrapper">
+      <aside class="side-nav">
+        <ul class="side-nav-list">
+          <li class="side-nav-item open">
+            <a href="#jabbar" class="side-nav-link active">卡里姆·阿卜杜勒贾巴尔</a>
+            <ul class="side-sub-nav">
+              <li><a href="#jabbar-profile" class="side-sub-link">核心档案</a></li>
+              <li><a href="#jabbar-milestone" class="side-sub-link">生涯里程碑</a></li>
+              <li><a href="#jabbar-skill" class="side-sub-link">赛场与技术亮点</a></li>
+              <li><a href="#jabbar-offcourt" class="side-sub-link">场外与影响</a></li>
+              <li><a href="#jabbar-classic" class="side-sub-link">经典瞬间</a></li>
+            </ul>
+          </li>
+          <li class="side-nav-item">
+            <a href="#jordan" class="side-nav-link">迈克尔·乔丹</a>
+            <ul class="side-sub-nav">
+              <li><a href="#jordan-profile" class="side-sub-link">核心档案</a></li>
+              <li><a href="#jordan-milestone" class="side-sub-link">生涯里程碑</a></li>
+              <li><a href="#jordan-skill" class="side-sub-link">赛场与技术亮点</a></li>
+              <li><a href="#jordan-offcourt" class="side-sub-link">场外与影响</a></li>
+              <li><a href="#jordan-classic" class="side-sub-link">经典瞬间</a></li>
+            </ul>
+          </li>
+          <li class="side-nav-item">
+            <a href="#harden" class="side-nav-link">詹姆斯·哈登</a>
+            <ul class="side-sub-nav">
+              <li><a href="#harden-profile" class="side-sub-link">核心档案</a></li>
+              <li><a href="#harden-milestone" class="side-sub-link">生涯里程碑</a></li>
+              <li><a href="#harden-skill" class="side-sub-link">赛场与技术亮点</a></li>
+              <li><a href="#harden-offcourt" class="side-sub-link">场外与影响</a></li>
+              <li><a href="#harden-classic" class="side-sub-link">经典瞬间</a></li>
+            </ul>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="main-content">
+        <!-- 收藏按钮 -->
+        <button class="favorite-btn" id="favoriteBtn" title="收藏本页面">
+            <i class="far fa-star"></i>
+        </button>
+        <section id="jabbar" class="history-section">
+          <div class="section-header">
+            <h2>卡里姆·阿卜杜勒贾巴尔</h2>
+            <p>
+              卡里姆·阿卜杜勒贾巴尔（Kareem Abdul-Jabbar）是 NBA 历史上最伟大的中锋之一，以标志性“天勾”、超长 20 年巅峰期与满身荣誉著称。
+              他先后效力于雄鹿与湖人，拿下 6 次总冠军、6 次常规赛 MVP、2 次总决赛 MVP、19 次全明星，退役时以 38387 分高居历史得分王（后被詹姆斯超越）。
+            </p>
+          </div>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球星故事-图片1.jpg" alt="卡里姆·阿卜杜勒贾巴尔天勾投篮" class="player-photo">
+            <figcaption class="player-caption">
+              图 1：卡里姆·阿卜杜勒贾巴尔以其标志性的“天勾”而闻名，曾长期是 NBA 历史得分王。
+            </figcaption>
+          </figure>
+
+          <h3 id="jabbar-profile" class="sub-section-title">核心档案</h3>
+          <table class="info-table">
+            <tr>
+              <th>原名</th>
+              <td>费迪南德·路易斯·阿尔辛多二世</td>
+            </tr>
+            <tr>
+              <th>出生日期</th>
+              <td>1947 年 4 月 16 日（美国纽约市）</td>
+            </tr>
+            <tr>
+              <th>身高 / 位置</th>
+              <td>约 2.18 米，中锋</td>
+            </tr>
+            <tr>
+              <th>NBA 生涯</th>
+              <td>1969–1989（雄鹿 1969–1975；湖人 1975–1989）</td>
+            </tr>
+            <tr>
+              <th>关键荣誉</th>
+              <td>6 次总冠军、6 次常规赛 MVP、2 次总决赛 MVP、19 次全明星、最佳新秀、2 次得分王</td>
+            </tr>
+            <tr>
+              <th>生涯数据</th>
+              <td>场均 24.6 分、11.2 篮板、3.6 助攻、3.1 盖帽，命中率 55.9%，总得分 38387 分</td>
+            </tr>
+            <tr>
+              <th>标志性技术</th>
+              <td>天勾（高出手点、难以封盖的禁区终结手段）</td>
+            </tr>
+          </table>
+
+          <h3 id="jabbar-milestone" class="sub-section-title">生涯里程碑</h3>
+          <ol>
+            <li><strong>大学时代（UCLA）</strong>：在约翰·伍登麾下率队 3 夺 NCAA 冠军，连续 3 年当选锦标赛 MVP，胜率惊人，为职业统治力奠定基础。</li>
+            <li><strong>雄鹿崛起（1969–1975）</strong>：1969 年以状元身份进入联盟，新秀赛季立刻提升球队战绩并当选最佳新秀；1970–71 赛季与奥斯卡·罗伯特森搭档，率雄鹿取得 66 胜并横扫夺冠，个人荣膺总决赛 MVP，同期多次拿下得分王与常规赛 MVP。</li>
+            <li><strong>湖人“表演时刻”（1975–1989）</strong>：1975 年被交易至湖人后继续统治禁区；1979 年“魔术师”约翰逊加盟，开启“Showtime”时代，湖人 9 次获得分区冠军、8 次打入总决赛、5 次夺冠。1984 年 4 月 5 日，他用一记天勾超越张伯伦登顶历史得分王。</li>
+            <li><strong>晚年封神与退役</strong>：1985 年总决赛在波士顿花园打出统治级表现，38 岁高龄当选总决赛 MVP，被他视为“最甜蜜的一冠”；1988–89 赛季完成“告别巡演”，多支球队为他举行致敬仪式，42 岁正式退役。</li>
+            <li><strong>名人堂与社会正义奖</strong>：1995 年入选奈史密斯篮球名人堂；2021 年，NBA 以他之名设立“卡里姆·阿卜杜勒贾巴尔社会正义奖”，表彰致力于社会正义的现役球员。</li>
+          </ol>
+
+          <h3 id="jabbar-skill" class="sub-section-title">赛场与技术亮点</h3>
+          <ul>
+            <li><strong>天勾为王</strong>：出手点极高、角度刁钻，几乎无法被正面封盖，是联盟最稳定的禁区终结武器之一，让他在高对抗环境下仍能保持高效得分与长寿巅峰。</li>
+            <li><strong>全能中锋</strong>：不仅得分稳定、篮板与盖帽出色，还具备良好的传球视野与低位策应能力，重新定义了中锋的全面性。</li>
+            <li><strong>极致自律</strong>：长期坚持瑜伽、武术与冥想训练，严格控制体重与饮食，使其在 30 多岁仍保持场均 20+ 得分，40 岁后依旧能在季后赛发挥关键作用。</li>
+            <li><strong>纪录收割机</strong>：职业生涯包揽得分、盖帽、MVP、全明星出场次数等多项历史第一，在常规赛、季后赛和全明星赛都留下大量纪录。</li>
+          </ul>
+
+          <h3 id="jabbar-offcourt" class="sub-section-title">场外与影响</h3>
+          <ul>
+            <li><strong>性格与公众形象</strong>：生涯早期低调寡言，与媒体互动较少，被贴上“冷漠”的标签；随年龄增长逐渐敞开心扉，退役时得到全联盟尊重与致敬，口碑完成“反转”。</li>
+            <li><strong>社会担当</strong>：长期关注种族平等、教育与反饥饿议题，撰写多部书籍，以专栏作者、演讲者身份持续发声，成为运动员投身社会正义的典范。</li>
+            <li><strong>文化符号</strong>：“天勾”成为篮球文化中最具辨识度的技术之一，他的自律与长寿为后世球员树立了职业标杆；“表演时刻”湖人的华丽风格，也极大提升了 NBA 的观赏性与全球影响力。</li>
+          </ul>
+
+          <h3 id="jabbar-classic" class="sub-section-title">经典瞬间</h3>
+          <ul>
+            <li>1971 年总决赛横扫巴尔的摩子弹队，拿下生涯首冠与首个总决赛 MVP。</li>
+            <li>1984 年 4 月 5 日，对阵爵士一记天勾得分，超越张伯伦成为历史得分王。</li>
+            <li>1985 年总决赛，在波士顿花园打出统治级表现，率湖人击败宿敌凯尔特人，38 岁荣膺总决赛 MVP。</li>
+            <li>1988 年随湖人完成卫冕，成为多年来首支卫冕冠军球队，他在其中扮演关键内线角色。</li>
+          </ul>
+        </section>
+
+        <section id="jordan" class="history-section">
+          <div class="section-header">
+            <h2>迈克尔·乔丹</h2>
+          </div>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球星故事-图片2.jpg" alt="迈克尔·乔丹腾空扣篮" class="player-photo">
+            <figcaption class="player-caption">
+              图 2：迈克尔·乔丹被公认为“篮球史上最伟大的运动员”，其“飞人”形象影响了全世界。
+            </figcaption>
+          </figure>
+
+          <h3 id="jordan-profile" class="sub-section-title">核心档案</h3>
+          <table class="info-table">
+            <tr>
+              <th>出生日期</th>
+              <td>1963 年 2 月 17 日（美国纽约布鲁克林）</td>
+            </tr>
+            <tr>
+              <th>身高 / 位置</th>
+              <td>1.98 米，得分后卫</td>
+            </tr>
+            <tr>
+              <th>NBA 生涯</th>
+              <td>1984–1993、1995–1998、2001–2003（芝加哥公牛；华盛顿奇才）</td>
+            </tr>
+            <tr>
+              <th>关键荣誉</th>
+              <td>6 次 NBA 总冠军、6 次总决赛 MVP、5 次常规赛 MVP、14 次全明星、3 次全明星 MVP、1 次最佳防守球员、10 次得分王、9 次最佳防守一阵、10 次最佳阵容一阵、年度最佳新秀、2009 年入选名人堂</td>
+            </tr>
+            <tr>
+              <th>生涯数据</th>
+              <td>场均 30.1 分（历史第一）、6.2 篮板、5.3 助攻、2.3 抢断，投篮命中率 49.7%</td>
+            </tr>
+            <tr>
+              <th>标志性技术</th>
+              <td>空中换手上篮、后仰跳投、关键球绝杀、超强突破第一步</td>
+            </tr>
+          </table>
+
+          <h3 id="jordan-milestone" class="sub-section-title">生涯里程碑</h3>
+          <ol>
+            <li><strong>大学崛起（北卡罗来纳大学）</strong>：高三因身高不足被校队淘汰，次年迅速成长；大学期间两度当选年度最佳球员，1982 年 NCAA 决赛终场前 18 秒命中绝杀，帮助球队夺冠，完成生涯首次大场面“封神”。</li>
+            <li><strong>新秀惊艳（1984–1987）</strong>：1984 年以探花秀加盟公牛，新秀赛季场均 28.2 分获最佳新秀，并入选最佳阵容二阵；1986 年季后赛对阵凯尔特人狂砍 63 分（季后赛历史纪录），虽败犹荣，被拉里·伯德称为“上帝化身”。</li>
+            <li><strong>公牛王朝奠基（1987–1993）</strong>：与皮蓬、格兰特等队友构建冠军班底；1988 年包揽常规赛 MVP、最佳防守球员和全明星 MVP；1991 年首夺总冠军并击败“Showtime 湖人”，随后完成 1991–1993 年“三连冠”，1993 年总决赛场均 41 分创纪录。</li>
+            <li><strong>退役、棒球与复出（1993–1995）</strong>：因父亲遇害而退役，转战棒球以完成父亲心愿；1995 年以一句“I’m Back”宣告重返 NBA，复出后对阵尼克斯的“55 分之战”（双镍币之战）证明巅峰犹在。</li>
+            <li><strong>第二个三连冠与“世纪一投”（1995–1998）</strong>：1996 年率队打出 72 胜 10 负的历史级战绩并夺冠；1996–1998 年再度完成三连冠，1998 年总决赛第六场在盐湖城命中晃倒拜伦·拉塞尔的“世纪一投”，为公牛王朝画上完美句号。</li>
+            <li><strong>后期生涯与管理者身份（2001–至今）</strong>：2001 年复出加盟奇才，2003 年正式退役；2010 年成为夏洛特黄蜂队大股东，转型为球队管理者与商人。</li>
+          </ol>
+
+          <h3 id="jordan-skill" class="sub-section-title">赛场与技术亮点</h3>
+          <ul>
+            <li><strong>攻防一体天花板</strong>：不仅是历史级得分手（场均 30.1 分），也是唯一拿下得分王同时当选最佳防守球员的后卫，9 次入选最佳防守一阵，展现了对攻防两端的全面统治力。</li>
+            <li><strong>关键球绝杀基因</strong>：生涯多次在常规赛和季后赛完成压哨绝杀，6 次总决赛全部夺冠且 6 次当选总决赛 MVP，从未让冠军旁落，被誉为“绝杀之王”。</li>
+            <li><strong>技术全面且极致</strong>：突破第一步爆发力极强，空中对抗后的换手上篮行云流水；后仰跳投弧度高、出手难度大却稳定高效；中距离投篮精准，使他在三分线尚未流行的年代依然不可阻挡。</li>
+            <li><strong>竞争欲望拉满</strong>：对胜利有近乎偏执的追求，训练中常与队友高强度对抗，比赛中无论比分如何都全力以赴，这种极致竞争精神成为后世所谓“乔丹精神”的核心。</li>
+          </ul>
+
+          <h3 id="jordan-offcourt" class="sub-section-title">场外与影响</h3>
+          <ul>
+            <li><strong>NBA 全球化推手</strong>：凭借“飞人”形象与无与伦比的赛场表现，让 NBA 从美国本土联赛走向全球；1992 年“梦之队”征战巴塞罗那奥运会，是篮球运动全球化的关键节点。</li>
+            <li><strong>商业与文化符号</strong>：与耐克合作推出 “Air Jordan” 球鞋，掀起全球抢购热潮，改变运动鞋的商业模式；主演电影《空中大灌篮》，将篮球文化与流行文化深度结合，成为跨领域超级偶像。</li>
+            <li><strong>个人风格与精神传承</strong>：标志性的吐舌头、宽松球裤造型引领篮球潮流；对队友要求严格，却从不公开嘲笑当年错过他的球队，其“永不言弃、追求极致”的精神影响了科比、詹姆斯等后辈巨星。</li>
+            <li><strong>公益与社会贡献</strong>：长期投身夏洛特等社区公益，捐赠巨额资金支持教育与医疗项目；疫情期间资助社区医疗机构，展现运动员的社会责任感。</li>
+          </ul>
+
+          <h3 id="jordan-classic" class="sub-section-title">经典瞬间</h3>
+          <ul>
+            <li>1986 年季后赛对阵凯尔特人，单场 63 分创季后赛历史纪录，被拉里·伯德誉为“上帝化身”。</li>
+            <li>1991 年总决赛首冠，击败“Showtime 湖人”，赛后抱球痛哭，标志着公牛王朝的正式开启。</li>
+            <li>1992 年总决赛第一场，上半场狂砍 35 分并命中 6 记三分，摊手耸肩的经典动作成为总决赛名场面。</li>
+            <li>1995 年复出后对阵尼克斯砍下 55 分（“双镍币之战”），宣告“飞人归来”。</li>
+            <li>1997 年总决赛第五场“流感之战”，在严重不适的情况下拿下 38 分，带队险胜爵士。</li>
+            <li>1998 年总决赛第六场，在终场前完成抢断 + “世纪一投”，实现第二个三连冠，为公牛时代画上完美句号。</li>
+          </ul>
+        </section>
+
+        <section id="harden" class="history-section">
+          <div class="section-header">
+            <h2>詹姆斯·哈登</h2>
+          </div>
+          <figure>
+            <img src="关于篮球+健康专区 图片/关于篮球-球星故事-图片3.jpg" alt="詹姆斯·哈登后撤步三分" class="player-photo">
+            <figcaption class="player-caption">
+              图 3：詹姆斯·哈登以标志性的后撤步三分和“得分 + 组织”双能风格闻名。
+            </figcaption>
+          </figure>
+
+          <h3 id="harden-profile" class="sub-section-title">核心档案</h3>
+          <table class="info-table">
+            <tr>
+              <th>出生日期</th>
+              <td>1989 年 8 月 26 日（美国加利福尼亚州洛杉矶）</td>
+            </tr>
+            <tr>
+              <th>身高 / 位置</th>
+              <td>1.96 米，得分后卫 / 控球后卫</td>
+            </tr>
+            <tr>
+              <th>NBA 生涯</th>
+              <td>2009 年至今（雷霆；火箭；篮网；76 人；快船）</td>
+            </tr>
+            <tr>
+              <th>关键荣誉</th>
+              <td>1 次常规赛 MVP、3 次得分王、2 次助攻王、1 次最佳第六人、6 次最佳阵容一阵、1 次最佳阵容三阵、11 次全明星、2012 年奥运金牌</td>
+            </tr>
+            <tr>
+              <th>生涯数据</th>
+              <td>总得分 28687 分（历史前列）、总助攻 8220 次、总三分 3144 个；场均 24.7 分、6.4 助攻、5.4 篮板、1.6 抢断</td>
+            </tr>
+            <tr>
+              <th>标志性技术</th>
+              <td>后撤步三分、欧洲步上篮、造犯规罚球、攻防转换中的组织串联</td>
+            </tr>
+          </table>
+
+          <h3 id="harden-milestone" class="sub-section-title">生涯里程碑</h3>
+          <ol>
+            <li><strong>雷霆第六人时期（2009–2012）</strong>：以首轮第三顺位被雷霆选中，作为“雷霆三少”之一担任替补；2011–12 赛季当选最佳第六人，西决天王山第四节独得 12 分，帮助球队逆转马刺闯入总决赛。</li>
+            <li><strong>火箭巅峰时期（2012–2021）</strong>：加盟火箭后成为绝对核心，2017–18 赛季场均 30.4 分当选常规赛 MVP；2017–2019 连续三年获得得分王，其中 2018–19 赛季场均 36.1 分，创 21 世纪以来单赛季最高得分纪录。</li>
+            <li><strong>多队辗转与组织转型（2021–2024）</strong>：先后效力篮网、76 人，逐渐从纯得分手转型为组织核心；2021–22 赛季以场均 10.3 助攻拿下助攻王，多次在季后赛关键战中砍下 40+ 分为球队续命。</li>
+            <li><strong>快船时期与关键先生角色（2024 至今）</strong>：加盟快船后更注重串联与节奏掌控；2024 年常规赛收官战加时独得 12 分，帮助球队力压勇士锁定季后赛；季后赛首轮多次砍下关键 30+ 分，展现老将大心脏。</li>
+          </ol>
+
+          <h3 id="harden-skill" class="sub-section-title">赛场与技术亮点</h3>
+          <ul>
+            <li><strong>得分效率双绝</strong>：后撤步三分拥有极高产量与命中率，既能持球高难度强投，又能接球出手；造犯规能力顶级，罚球命中率常年在 85% 以上，形成“三分 + 罚球”的高效得分组合。</li>
+            <li><strong>组织串联大师</strong>：总助攻数跻身历史前列，擅长通过挡拆、突破分球撕开防线，为内外线队友创造轻松得分机会，是少数兼具 20000+ 分与 8000+ 助攻的后卫之一。</li>
+            <li><strong>关键战大心脏</strong>：多次在季后赛和关键常规赛砍下 40+ 分或贡献绝杀，能够在压迫性防守下完成高难度进攻选择，展现强大的心理素质。</li>
+            <li><strong>风格影响时代</strong>：其“持球核心 + 三分主导”的打法，契合现代篮球强调空间与外线投射的潮流，后撤步三分被联盟大批后卫模仿与研究。</li>
+          </ul>
+
+          <h3 id="harden-offcourt" class="sub-section-title">场外与影响</h3>
+          <ul>
+            <li><strong>商业与潮流符号</strong>：标志性的“大胡子造型”和后撤步庆祝动作极具辨识度，与多家运动品牌合作，成为现代球星商业价值的代表之一。</li>
+            <li><strong>技术传承标杆</strong>：后撤步三分的训练方法与节奏控制被广泛研究，成为年轻后卫提升外线威胁与造犯规能力的重要参考模板。</li>
+            <li><strong>国际赛场荣誉</strong>：2012 年随美国男篮出征伦敦奥运会，担任替补火力点并随队夺得金牌，展现出在 FIBA 规则下的适应能力。</li>
+            <li><strong>团队价值重塑</strong>：无论在重建球队还是争冠球队，他都能根据角色需求在得分与组织之间切换，体现出极高的篮球智商和战术可塑性。</li>
+          </ul>
+
+          <h3 id="harden-classic" class="sub-section-title">经典瞬间</h3>
+          <ul>
+            <li>2012 年西决天王山第四节 4 投全中独得 12 分，帮助雷霆逆转马刺晋级总决赛。</li>
+            <li>2019 年对阵勇士，在多名主力缺阵的情况下轰下 44 分 10 篮板 15 助攻，并命中超远压哨三分，被称为“审判之投”。</li>
+            <li>2018–19 赛季场均 36.1 分，创 21 世纪以来单赛季最高得分纪录，展现个人得分极限。</li>
+            <li>2022 年东部半决赛 G1，恩比德缺阵时单场 45 分强轰凯尔特人，为球队偷下客场胜利。</li>
+            <li>2024 年常规赛收官战加时独得 12 分，帮助快船险胜勇士锁定季后赛资格。</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-column">
+        <h3>球知社</h3>
+        <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球知识，推动篮球运动发展。</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-weibo"></i></a>
+          <a href="#"><i class="fab fa-weixin"></i></a>
+          <a href="#"><i class="fab fa-qq"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>快速链接</h3>
+        <ul class="footer-links">
+          <li><a href="#">关于我们</a></li>
+          <li><a href="#">篮球规则</a></li>
+          <li><a href="#">岗位信息</a></li>
+          <li><a href="#">技术教程</a></li>
+          <li><a href="#">装备评测</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>联系我们</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@qiuzhishe.com"><i class="fas fa-envelope"></i> contact@qiuzhishe.com</a></li>
+          <li><a href="tel:400-123-4567"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+          <li><a href="#"><i class="fas fa-map-marker-alt"></i> 北京市朝阳区体育中心路8号</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <div class="container">
+        <p>&copy; 2025 球知社 版权所有 | 篮球科普知识平台</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 侧边球星子菜单折叠 / 展开
+    (function() {
+      var items = document.querySelectorAll('.side-nav-item');
+      items.forEach(function(item) {
+        var link = item.querySelector('.side-nav-link');
+        if (!link) return;
+        link.addEventListener('click', function() {
+          // 先关闭其他项
+          items.forEach(function(other) {
+            if (other !== item) {
+              other.classList.remove('open');
+            }
+          });
+          // 当前项切换展开 / 收起
+          item.classList.toggle('open');
+        });
+      });
+    })();
+  </script>
+
+    <script>window.pagePath = 'guanyulanqiu-qiuxing.html';</script>
+<script src="favorites.js"></script>
+</body>
+</html>

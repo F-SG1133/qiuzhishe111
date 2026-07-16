@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>篮球装备专区 | 篮球百科</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        /* 页面标题区 */
+        .page-hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+        
+        .page-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .page-hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+        }
+        
+        .breadcrumb-list a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb-list a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb-list .active {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* 装备分类导航 */
+        .equipment-nav {
+            background-color: white;
+            padding: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+        
+        .equipment-nav-list {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .equipment-nav-item {
+            padding: 12px 28px;
+            background-color: var(--light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .equipment-nav-item:hover,
+        .equipment-nav-item.active {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+        }
+        
+        /* 内容区域 */
+        .content-section {
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+        
+        /* 核心装备区 */
+        .core-equipment {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        .equipment-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .equipment-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .equipment-image {
+            height: 280px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .equipment-image::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.05) 10px,
+                rgba(255, 255, 255, 0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50%, 50%); }
+        }
+        
+        .equipment-image i {
+            font-size: 6rem;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .equipment-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+        
+        .equipment-content {
+            padding: 35px;
+        }
+        
+        .equipment-content h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .equipment-content h3 i {
+            color: var(--primary);
+        }
+        
+        .equipment-description {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        
+        .equipment-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .equipment-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--dark);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .equipment-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .equipment-features i {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .equipment-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), #ff8c42);
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .equipment-link:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+        }
+        
+        /* 功能性服装区 */
+        .functional-clothing {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .clothing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+        
+        .clothing-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 16px;
+            padding: 35px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .clothing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .clothing-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .clothing-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .clothing-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.2);
+        }
+        
+        .clothing-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .clothing-card h4 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .clothing-card p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .clothing-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .clothing-tag {
+            padding: 6px 14px;
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* 防护装备区 */
+        .protection-equipment {
+            padding: 80px 0;
+        }
+        
+        .protection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        
+        .protection-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+        }
+        
+        .protection-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .protection-visual {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .protection-visual::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .protection-visual i {
+            font-size: 5rem;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .protection-body {
+            padding: 30px;
+        }
+        
+        .protection-body h4 {
+            font-size: 1.6rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .protection-body p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .protection-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .protection-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        
+        .protection-list i {
+            color: #667eea;
+        }
+        
+        .learn-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s;
+        }
+        
+        .learn-more:hover {
+            gap: 15px;
+        }
+        
+        /* 装备选购指南 */
+        .buying-guide {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+        }
+        
+        .guide-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .guide-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .guide-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .guide-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .guide-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .guide-card h4 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+        
+        .guide-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* 页脚 */
+               footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 80px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .footer-links i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        
+
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-container {
+                display: none;
+            }
+            
+            .core-equipment,
+            .clothing-grid,
+            .protection-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .equipment-nav-list {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .equipment-nav-item {
+                text-align: center;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            footer {
+                padding-top: 60px;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html" class="active"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面标题区 -->
+    <section class="page-hero">
+        <div class="container page-hero-content">
+            <h1><i class="fas fa-tshirt"></i> 篮球装备专区</h1>
+            <p>从专业球鞋到防护装备，为您提供最全面的篮球装备选购和使用指南</p>
+        </div>
+    </section>
+
+    <!-- 面包屑导航 -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li><a href="#"><i class="fas fa-home"></i> 首页</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li class="active">装备专区</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 装备分类导航 -->
+    <section class="equipment-nav">
+        <div class="container">
+            <ul class="equipment-nav-list">
+                <li class="equipment-nav-item active">全部装备</li>
+                <li class="equipment-nav-item">核心装备</li>
+                <li class="equipment-nav-item">功能性服装</li>
+                <li class="equipment-nav-item">防护装备</li>
+                <li class="equipment-nav-item">辅助装备</li>
+                <li class="equipment-nav-item">选购指南</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 核心装备区 -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-star"></i> 核心装备</h2>
+                <p>篮球运动的必备装备，高品质的核心装备能显著提升您的运动表现和安全保障</p>
+            </div>
+            
+            <div class="core-equipment">
+                <div class="equipment-card">
+                    <div class="equipment-image">
+                        <i class="fas fa-basketball-ball"></i>
+                        <span class="equipment-badge">必备</span>
+                    </div>
+                    <div class="equipment-content">
+                        <h3><i class="fas fa-basketball-ball"></i> 篮球</h3>
+                        <p class="equipment-description">
+                            篮球是这项运动的核心装备。优质的篮球能提供更好的手感、弹跳性和耐用性，适合不同场地和使用场景。
+                        </p>
+                        <ul class="equipment-features">
+                            <li><i class="fas fa-check-circle"></i> 室内/室外专用球</li>
+                            <li><i class="fas fa-check-circle"></i> 不同尺寸规格（5号/6号/7号）</li>
+                            <li><i class="fas fa-check-circle"></i> PU、橡胶、真皮等材质</li>
+                            <li><i class="fas fa-check-circle"></i> 品牌推荐：斯伯丁、威尔胜、摩腾</li>
+                        </ul>
+                        <a href="装备-篮球子网页.html" class="equipment-link">
+        查看详细指南 <i class="fas fa-arrow-right"></i>
+    </a>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="equipment-card">
+                    <div class="equipment-image" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-running"></i>
+                        <span class="equipment-badge">核心</span>
+                    </div>
+                    <div class="equipment-content">
+                        <h3><i class="fas fa-running"></i> 篮球鞋</h3>
+                        <p class="equipment-description">
+                            专业篮球鞋能提供卓越的缓震、支撑和抓地力，保护您的脚踝和膝盖，让您在场上尽情发挥。
+                        </p>
+                        <ul class="equipment-features">
+                            <li><i class="fas fa-check-circle"></i> 高帮/中帮/低帮选择</li>
+                            <li><i class="fas fa-check-circle"></i> 缓震技术（Air、Boost等）</li>
+                            <li><i class="fas fa-check-circle"></i> 防滑耐磨外底</li>
+                            <li><i class="fas fa-check-circle"></i> 根据位置选择合适鞋型</li>
+                        </ul>
+                        <a href="装备-篮球鞋子网页.html" class="equipment-link">
+                            查看详细指南 <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能性服装区 -->
+    <section class="functional-clothing">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-tshirt"></i> 功能性服装</h2>
+                <p>专业的运动服装能帮助您在球场上保持最佳状态，提供舒适性和性能支持</p>
+            </div>
+            
+            <div class="clothing-grid">
+                <div class="clothing-card">
+                    <a href="装备-功能性服饰子网页.html" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="clothing-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h4>篮球服</h4>
+                        <p>采用速干透气面料，保持身体干爽舒适。宽松剪裁设计，不限制动作幅度，让您尽情发挥。</p>
+                        <div class="clothing-tags">
+                            <span class="clothing-tag">速干</span>
+                            <span class="clothing-tag">透气</span>
+                            <span class="clothing-tag">耐磨</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="clothing-card">
+                    <a href="装备-功能性服饰子网页.html" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="clothing-icon">
+                            <i class="fas fa-socks"></i>
+                        </div>
+                        <h4>篮球袜</h4>
+                        <p>专业运动袜提供足部支撑和缓冲，防止水泡产生。加厚毛巾底设计，吸汗防滑效果出色。</p>
+                        <div class="clothing-tags">
+                            <span class="clothing-tag">防滑</span>
+                            <span class="clothing-tag">吸汗</span>
+                            <span class="clothing-tag">加厚</span>
+                        </div>
+                    </a>
+                </div>
+                
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 防护装备区 -->
+    <section class="protection-equipment">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-shield-alt"></i> 防护与辅助装备</h2>
+                <p>科学的防护装备能有效降低运动伤害风险，让您安全地享受篮球运动</p>
+            </div>
+            
+            <div class="protection-grid">
+                <div class="protection-card">
+                    <a href="装备-防护与辅助装备子网页.html" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="protection-visual">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </div>
+                        <div class="protection-body">
+                            <h4>护膝</h4>
+                            <p>保护膝关节免受冲击和扭伤，提供额外支撑和稳定性。适合有膝盖问题或需要预防受伤的球员。</p>
+                            <ul class="protection-list">
+                                <li><i class="fas fa-check"></i> 缓冲减震设计</li>
+                                <li><i class="fas fa-check"></i> 透气弹性材质</li>
+                                <li><i class="fas fa-check"></i> 防滑固定带</li>
+                                <li><i class="fas fa-check"></i> 多尺码可选</li>
+                            </ul>
+                            <span class="learn-more">
+                                了解更多 <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="protection-card">
+                    <a href="装备-防护与辅助装备子网页.html" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="protection-visual" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-ankh"></i>
+                        </div>
+                        <div class="protection-body">
+                            <h4>护踝</h4>
+                            <p>防止脚踝扭伤，特别适合经常做变向和跳跃动作的球员。提供稳定支撑同时保持灵活性。</p>
+                            <ul class="protection-list">
+                                <li><i class="fas fa-check"></i> 8字绑带设计</li>
+                                <li><i class="fas fa-check"></i> 侧向支撑加强</li>
+                                <li><i class="fas fa-check"></i> 轻薄贴合</li>
+                                <li><i class="fas fa-check"></i> 可调节松紧</li>
+                            </ul>
+                            <span class="learn-more">
+                                了解更多 <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="protection-card">
+                    <a href="装备-防护与辅助装备子网页.html" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="protection-visual" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-glasses"></i>
+                        </div>
+                        <div class="protection-body">
+                            <h4>运动眼镜</h4>
+                            <p>保护眼睛免受碰撞和强光影响，专业防雾镜片设计，适合戴眼镜的球员使用。</p>
+                            <ul class="protection-list">
+                                <li><i class="fas fa-check"></i> 防冲击镜片</li>
+                                <li><i class="fas fa-check"></i> 防雾涂层</li>
+                                <li><i class="fas fa-check"></i> 可配近视度数</li>
+                                <li><i class="fas fa-check"></i> 柔软鼻托设计</li>
+                            </ul>
+                            <span class="learn-more">
+                                了解更多 <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+                
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 装备选购指南 -->
+    <section class="buying-guide">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-compass"></i> 装备选购指南</h2>
+                <p>科学选购篮球装备，让每一分投资都物有所值</p>
+            </div>
+            
+            <div class="guide-content">
+                <div class="guide-cards">
+                    <div class="guide-card">
+                        <div class="guide-number">1</div>
+                        <h4>明确需求</h4>
+                        <p>根据自己的位置、打法和使用场景（室内/室外）选择合适的装备类型。</p>
+                    </div>
+                    
+                    <div class="guide-card">
+                        <div class="guide-number">2</div>
+                        <h4>预算规划</h4>
+                        <p>制定合理预算，优先投资核心装备（鞋和球），再考虑其他辅助装备。</p>
+                    </div>
+                    
+                    <div class="guide-card">
+                        <div class="guide-number">3</div>
+                        <h4>尺码选择</h4>
+                        <p>务必试穿试用，确保尺码合适。篮球鞋建议预留半码空间，护具要贴合但不过紧。</p>
+                    </div>
+                    
+                    <div class="guide-card">
+                        <div class="guide-number">4</div>
+                        <h4>品质检查</h4>
+                        <p>检查材质、做工和缓震系统。选择正品渠道购买，避免假冒伪劣产品。</p>
+                    </div>
+                    
+                    <div class="guide-card">
+                        <div class="guide-number">5</div>
+                        <h4>功能优先</h4>
+                        <p>性能和舒适度比外观更重要。选择适合自己脚型和运动特点的装备。</p>
+                    </div>
+                    
+                    <div class="guide-card">
+                        <div class="guide-number">6</div>
+                        <h4>定期更换</h4>
+                        <p>根据使用频率定期更换装备。篮球鞋建议6-12个月更换，球类1-2年更换。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>球知社</h3>
+                    <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球规则，提升篮球技能。</p>
+                    <div class="social-icons">
+                        <a href="#" title="微博">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" title="微信">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 关于我们</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球规则</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 赛事信息</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 技术教程</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 装备评测</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:contact@qiuzhishe.com">
+                                <i class="fas fa-envelope"></i> 
+                                contact@qiuzhishe.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:400-123-4567">
+                                <i class="fas fa-phone"></i> 
+                                400-123-4567
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-map-marker-alt"></i> 
+                                北京市朝阳区体育中心路88号
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 202 球知社 版权所有 | 篮球百科知识平台</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

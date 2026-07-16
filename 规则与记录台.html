@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>规则与记录台专区 | 篮球百科</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+            --hover-gray: #f8f8f8;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .breadcrumb ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 40px 0 80px;
+        }
+        
+        /* 左侧分类导航 */
+        .sidebar {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-title {
+            padding: 0 25px 20px;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-title h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-nav {
+            list-style: none;
+        }
+        
+        .category-item {
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .category-item:last-child {
+            border-bottom: none;
+        }
+        
+        .category-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-link:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+            color: var(--primary);
+            padding-left: 30px;
+        }
+        
+        .category-link.active {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .category-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .subcategory-list {
+            list-style: none;
+            background-color: rgba(0, 0, 0, 0.02);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .category-item.expanded .subcategory-list {
+            max-height: 500px;
+        }
+        
+        .subcategory-list a {
+            display: block;
+            padding: 12px 25px 12px 55px;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .subcategory-list a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+            padding-left: 60px;
+        }
+        
+        .subcategory-list a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* 右侧内容区域 */
+        .content-area {
+            background-color: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .content-header {
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid var(--light-gray);
+        }
+        
+        .content-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .content-header h1 i {
+            color: var(--primary);
+        }
+        
+        .content-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* 规则分类网格 */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .rule-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .rule-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+        
+        .rule-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .rule-card:hover .rule-image {
+            transform: scale(1.1);
+        }
+        
+        .rule-image-wrapper {
+            overflow: hidden;
+            background-color: var(--light-gray);
+            position: relative;
+        }
+        
+        .rule-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--primary);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .rule-content {
+            padding: 25px;
+        }
+        
+        .rule-title {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .rule-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .rule-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .meta-item i {
+            color: var(--primary);
+        }
+        
+        .rule-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s;
+        }
+        
+        .rule-link:hover {
+            gap: 15px;
+        }
+        
+        /* 记录台专区 */
+        .scorer-table-section {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 3px solid var(--light-gray);
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        .scorer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .scorer-table th {
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .scorer-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .scorer-table tr:nth-child(even) {
+            background-color: rgba(29, 66, 138, 0.03);
+        }
+        
+        .scorer-table tr:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .workflow-section {
+            margin-top: 50px;
+        }
+        
+        .workflow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .workflow-step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .step-description {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 25px 0;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                display: none;
+            }
+            
+            .content-area {
+                padding: 25px;
+            }
+            
+            .content-header h1 {
+                font-size: 2rem;
+            }
+            
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .workflow-step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                align-self: flex-start;
+            }
+        }
+        .category-link.highlighted {
+            background-color: rgba(255, 107, 0, 0.15) !important;
+            color: var(--primary) !important;
+            border-left: 4px solid var(--primary) !important;
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 为各部分添加顶部内边距，避免被固定导航栏遮挡 */
+        .rules-grid,
+        .court-specifications,
+        .foul-details,
+        .scorer-workflow,
+        .equipment-section,
+        .rules-comparison {
+            scroll-margin-top: 100px;
+        }
+        .section-nav {
+            position: sticky;
+            top: 80px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .section-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .section-nav a {
+            padding: 8px 15px;
+            background: #f5f5f5;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .section-nav a:hover {
+            background: #FF6B00;
+            color: white;
+        }
+        .section-nav a.active {
+            background: #FF6B00;
+            color: white;
+        }
+        
+        /* 内容样式优化 */
+        .rules-article, .foul-details, .game-time-section, .violations-section, .court-specifications {
+            margin-bottom: 40px;
+            padding: 15px 25px 25px;
+            background-color: var(--hover-gray);
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .rules-article:hover, .foul-details:hover, .game-time-section:hover, .violations-section:hover, .court-specifications:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        }
+        
+        .rules-article h2, .foul-details h2, .game-time-section h2, .violations-section h2, .court-specifications h2 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .content-image {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .image-caption {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: -15px;
+            margin-bottom: 20px;
+        }
+        
+        /* 犯规分类样式 */
+        .foul-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .foul-category {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .foul-category h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .foul-category h3 i {
+            color: var(--primary);
+        }
+        
+        .penalty {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--light-gray);
+        }
+        
+        .penalty h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        /* 规格网格样式 */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .spec-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .spec-card h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        /* 时间线样式 */
+        .workflow-timeline {
+            position: relative;
+            margin-left: 0;
+            padding-left: 0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 40px;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .timeline-content h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        /* 工作流程部分大标题样式 */
+        .workflow-section h3 {
+            color: var(--dark);
+            margin: 30px 0 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        
+        /* 规则对比表格样式优化 */
+        .rules-comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .rules-comparison-table th {
+            background-color: var(--secondary);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .rules-comparison-table td {
+            padding: 18px;
+            border-bottom: 1px solid var(--light-gray);
+            transition: background-color 0.3s;
+        }
+        
+        .rules-comparison-table tr:nth-child(even) {
+            background-color: rgba(29, 66, 138, 0.03);
+        }
+        
+        .rules-comparison-table tr:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .rules-comparison-table tr:first-child td {
+            border-top: none;
+        }
+        
+        .rules-comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .rules-comparison-section h2 {
+            color: var(--secondary);
+            margin: 30px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        /* 记录台部分标题样式 */
+        .scorer-table-section h2 {
+            color: var(--secondary);
+            margin: 0px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html" class="active"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><span>规则与记录台专区</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 主内容区域 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 左侧导航栏 -->
+            <aside class="sidebar">
+                <div class="sidebar-title">
+                    <h2><i class="fas fa-list-ul"></i> 规则分类</h2>
+                </div>
+                <ul class="category-nav">
+                    <li class="category-item expanded">
+                        <a href="#fiba-rules" class="category-link">
+                            <div class="category-icon">
+                                <i class="fas fa-basketball-ball"></i>
+                                <span>FIBA2024版规则</span>
+                            </div>
+                        </a>
+                        <ul class="subcategory-list">
+                            <li><a href="#basic-rules">基本规定</a></li>
+                            <li><a href="#court-specs">球场规格</a></li>
+                            <li><a href="#game-time">比赛时间</a></li>
+                            <li><a href="#violations">违例规则</a></li>
+                            <li><a href="#foul-types">犯规类型</a></li>
+                        </ul>
+                    </li>
+                    <li class="category-item">
+                        <a href="#rules-comparison" class="category-link">
+                            <div class="category-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>规则对比</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="category-item">
+                        <a href="#scorer-table" class="category-link">
+                            <div class="category-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span>记录台工作</span>
+                            </div>
+                        </a>
+                        <ul class="subcategory-list">
+                            <li><a href="#scorer-position">位置要求</a></li>
+                            <li><a href="#scorer-roles">人员职责</a></li>
+                            <li><a href="#scorer-workflow">工作流程</a></li>
+                            <li><a href="#scorer-equipment">设备器材</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </aside>
+            <!-- 右侧内容区域 -->
+            <section class="content-area">
+                 <!-- 快速导航 -->
+                <nav class="section-nav">
+                    <ul>
+                        <li><a href="#fiba-rules" class="active">FIBA规则</a></li>
+                        <li><a href="#rules-comparison">规则对比</a></li>
+                        <li><a href="#scorer-table">记录台</a></li>
+                    </ul>
+                </nav>
+                <!-- FIBA规则部分 -->
+                <section id="fiba-rules" class="fiba-rules-section">
+                    <div class="content-header">
+                        <h1><i class="fas fa-gavel"></i> FIBA2024版篮球规则</h1>
+                        <p>国际篮球联合会(FIBA)最新发布的篮球比赛规则，适用于所有国际比赛。</p>
+                    </div>
+
+                    <!-- 基本规定 -->
+                    <article id="basic-rules" class="rules-article">
+                        <h2>1.1 比赛基本规定</h2>
+                        <p>篮球比赛由两个队参加，每队出场5名队员。比赛目标是在对方球篮得分，并阻止对方队得分。比赛由裁判员、记录台人员和技术代表管理。</p>
+                        
+                    </article>
+
+                    <!-- 球场规格 -->
+                    <article id="court-specs" class="court-specifications">
+                        <h2>1.2 球场规格</h2>
+                        <p>比赛场地应是一块平坦、且无障碍物的硬质地面，其尺寸是长28米、宽15米（从界线的内沿丈量）。</p>
+                        <img src="D:\大二上\信架构\作业\期末\数据\规则与记录台\文字\标准篮球场尺寸图.jpg" alt="篮球场示意图" class="content-image" width=300 >
+                        
+                        <div class="spec-grid">
+                            <div class="spec-card">
+                                <h3>三分投篮区域</h3>
+                                <p>以对方球篮中心正下方场地的点为圆心，圆弧半径6.75米</p>
+                            </div>
+                            <div class="spec-card">
+                                <h3>罚球线与限制区</h3>
+                                <p>罚球线距离端线5.80米，限制区为梯形区域</p>
+                            </div>
+                            <div class="spec-card">
+                                <h3>无撞人半圆区</h3>
+                                <p>以球篮中心正下方场地点为圆心，半径1.25米的半圆区域</p>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- 比赛时间 -->
+                    <article id="game-time" class="game-time-section">
+                        <h2>1.3 比赛时间与得分</h2>
+                        <ul>
+                            <li>比赛由4节组成，每节10分钟</li>
+                            <li>比赛休息期间：赛前20分钟，节间2分钟，半场15分钟</li>
+                            <li>得分规则：罚球中篮计1分，2分区域中篮计2分，3分区域中篮计3分</li>
+                        </ul>
+                    </article>
+
+                    <!-- 违例规则 -->
+                    <article id="violations" class="violations-section">
+                        <h2>1.4 违例规则详解</h2>
+                        <p>常见的违例情况包括：</p>
+                        <div class="foul-categories">
+                            <div class="foul-category">
+                                <h3><i class="fas fa-exclamation-circle"></i> 带球跑</h3>
+                                <p>持球队员发生的超出规则限制的非法移动</p>
+                            </div>
+                            <div class="foul-category">
+                                <h3><i class="fas fa-exclamation-circle"></i> 非法运球</h3>
+                                <p>运球队员一次运球结束后再次运球</p>
+                            </div>
+                            <div class="foul-category">
+                                <h3><i class="fas fa-exclamation-circle"></i> 时间违例</h3>
+                                <p>3秒、5秒、8秒、24秒违例</p>
+                            </div>
+                            <div class="foul-category">
+                                <h3><i class="fas fa-exclamation-circle"></i> 球回后场</h3>
+                                <p>前场控制球队员使球回到后场</p>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- 犯规类型 -->
+                    <article id="foul-types" class="foul-details">
+                        <h2>1.5 犯规类型与判罚</h2>
+                        
+                        <div class="foul-categories">
+                            <div class="foul-category">
+                                <h3><i class="fas fa-hand-paper"></i> 侵人犯规</h3>
+                                <p>队员通过伸展手、臂、肘、肩、髋、腿、膝或脚，或将其身体弯曲成"不正确的姿势"去拉、阻挡、推、撞、绊对方队员。</p>
+                                
+                                <div class="penalty">
+                                    <h4>罚则</h4>
+                                    <ul>
+                                        <li>对非投篮动作犯规：由非犯规队掷球入界</li>
+                                        <li>对投篮动作犯规：投篮成功计得分并加罚1次；不成功则判2或3次罚球</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="foul-category">
+                                <h3><i class="fas fa-ban"></i> 违反体育道德的犯规</h3>
+                                <p>队员没有在规则精神和意图范围内合法地使用技术动作而发生的身体接触犯规。</p>
+                                
+                                <div class="penalty">
+                                    <h4>罚则</h4>
+                                    <ul>
+                                        <li>登记一次违反体育道德的犯规</li>
+                                        <li>判给被犯规队员2次罚球（非投篮动作）或相应罚球（投篮动作）</li>
+                                        <li>随后在记录台对面的中线延长线掷球入界</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 了解更多按钮 -->
+                    <div class="rules-article" style="margin-top: 30px; padding: 30px; text-align: center; background-color: rgba(255, 107, 0, 0.05); border-radius: 10px; border: 2px solid rgba(255, 107, 0, 0.2);">
+                        <a href="https://refereeing.fiba.basketball/en/rules" target="_blank" class="btn btn-register" style="padding: 12px 32px; font-size: 1.1rem;">
+                            <i class="fas fa-external-link-alt"></i> 了解更多FIBA2024版规则
+                        </a>
+                    </div>
+                </section>
+                <!-- 规则对比部分 -->
+                <section id="rules-comparison" class="rules-comparison-section">
+                    <div class="content-header">
+                        <h1><i class="fas fa-exchange-alt"></i> FIBA与NBA规则对比</h1>
+                        <p>国际篮球规则(FIBA)与美国职业篮球联赛(NBA)规则的主要差异对比。</p>
+                    </div>
+
+                    <h2>2.1 主要规则差异对比</h2>
+                    <table class="rules-comparison-table">
+                        <thead>
+                            <tr>
+                                <th>规则项目</th>
+                                <th>FIBA</th>
+                                <th>NBA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>比赛时间</strong></td>
+                                <td>每节10分钟,共40分钟</td>
+                                <td>每节12分钟,共48分钟</td>
+                            </tr>
+                            <tr>
+                                <td><strong>三分线距离</strong></td>
+                                <td>三分线距离篮筐6.75米</td>
+                                <td>三分线距离篮筐7.24米</td>
+                            </tr>
+                            <tr>
+                                <td><strong>犯规规则</strong></td>
+                                <td>球员5次个人犯规即会被驱逐；技术犯规后，在罚一个罚球后球权返回中场</td>
+                                <td>球员达到6次个人犯规或2次技术犯规即被罚出场；技术犯规后，NBA球权停留在犯规发生地</td>
+                            </tr>
+                            <tr>
+                                <td><strong>干扰球</strong></td>
+                                <td>允许防守球员在球碰到篮筐后进行干扰，甚至可以推进得分</td>
+                                <td>防守球员不得干扰正在进球的球，否则对方得分</td>
+                            </tr>
+                            <tr>
+                                <td><strong>油漆区</strong></td>
+                                <td>球员在油漆区内没有时间限制，可以长时间占据位置</td>
+                                <td>三秒违例</td>
+                            </tr>
+                            <tr>
+                                <td><strong>暂停规则</strong></td>
+                                <td>每队上、下半场各有2次暂停，决胜期1次暂停</td>
+                                <td>每队有6次长暂停和2次短暂停，加时赛每队增加1次暂停</td>
+                            </tr>
+                            <tr>
+                                <td><strong>加时赛</strong></td>
+                                <td>每次加时5分钟</td>
+                                <td>每次加时5分钟</td>
+                            </tr>
+                            <tr>
+                                <td><strong>球的大小</strong></td>
+                                <td>男子比赛使用7号球，女子比赛使用6号球</td>
+                                <td>统一使用7号球</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h2>2.2 其他重要差异</h2>
+                    <ul>
+                        <li><strong>篮球规格</strong>：FIBA篮球有12块不同颜色的皮，NBA篮球主要是8块同色皮</li>
+                        <li><strong>防守规则</strong>：NBA对防守三秒有严格限制，FIBA无此规定</li>
+                        <li><strong>暂停使用时机</strong>：NBA允许在最后两分钟内使用更多暂停，FIBA有更严格的限制</li>
+                        <li><strong>裁判数量</strong>：FIBA国际比赛通常使用2或3名裁判，NBA固定使用3名裁判</li>
+                    </ul>
+                </section>
+
+                <!-- 记录台部分 -->
+                <section id="scorer-table" class="scorer-table-section">
+                    <div class="content-header">
+                        <h1><i class="fas fa-clipboard-list"></i> 记录台工作规范</h1>
+                        <p>篮球比赛记录台的工作规范、流程与设备要求，是保障比赛公平公正顺利进行的核心环节。</p>
+                    </div>
+
+                    <article id="scorer-importance" class="rules-article">
+                        <h2>3.1 记录台定位与重要性</h2>
+                        <p>记录台是篮球比赛的重要组成部分，它与临场裁判员是一个有机整体，共同保证比赛的顺利进行和公平公正。其工作质量直接影响裁判执法的权威性和比赛的规范性，是裁判执法工作顺利开展的基础和保障，对维护比赛秩序、保障赛事质量具有不可替代的作用。</p>
+                    </article>
+
+                    <article id="scorer-position" class="rules-article">
+                        <h2>3.2 物理位置要求</h2>
+                        <p>记录台应面向球场设置，距离边线3米，放置在高于球场地面0.15至0.30米的平台上。该位置设计可确保记录台全体人员能清晰观察全场比赛动态、裁判员手势信号，同时准确掌握两侧球队席的情况，为精准记录和及时响应提供物理保障。</p>
+                    </article>
+
+                    <article id="scorer-roles" class="rules-article">
+                        <h2>3.3 人员组成与核心职责</h2>
+                        <table class="scorer-table">
+                            <thead>
+                                <tr>
+                                    <th>岗位角色</th>
+                                    <th>核心职责描述</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>记录员</td>
+                                    <td>负责准确填写官方记录表，详细记录每一次得分、犯规、暂停等赛事数据；规范操作"交替拥有箭头"，确保球权归属准确；使用特定符号记录不同类型犯规。</td>
+                                </tr>
+                                <tr>
+                                    <td>助理记录员(宣告员)</td>
+                                    <td>负责发出暂停、换人等关键信号；通过广播系统及时告知赛事相关信息（如队员五次犯规、全队犯规累计情况等）；精准操作得分显示装置，保障比分实时更新。</td>
+                                </tr>
+                                <tr>
+                                    <td>计时员</td>
+                                    <td>负责控制比赛计时钟，根据裁判员手势和比赛规则准确开关计时；精准计量暂停时间和比赛休息时间；在关键时间节点发出提示信号。</td>
+                                </tr>
+                                <tr>
+                                    <td>24秒钟计时员</td>
+                                    <td>负责操作24秒进攻计时装置，根据比赛进程准确启动、停止、复位计时；按照规则要求及时调整14秒进攻计时，保障进攻时间合规。</td>
+                                </tr>
+                                <tr>
+                                    <td>技术代表</td>
+                                    <td>坐在记录员和计时员之间，监督记录台全体人员的工作质量；协助裁判员处理赛事中的各类问题，协调记录台与裁判组的沟通；保障比赛平稳有序运行。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </article>
+
+                    <article id="scorer-workflow" class="rules-article workflow-section">
+                        <h2>3.4 工作流程详解</h2>
+                        
+                        <h3>赛前准备流程</h3>
+                        <div class="workflow-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">1</div>
+                                <div class="timeline-content">
+                                    <h4>赛前60分钟</h4>
+                                    <p>计时员开启比赛大屏幕和计时钟，启动60分钟倒计时程序，同步检查电子设备供电状态。</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">2</div>
+                                <div class="timeline-content">
+                                    <h4>赛前20-30分钟</h4>
+                                    <p>记录台全体人员到位，逐项检查计时钟、24秒计时器、信号发生器、广播设备等核心器材；记录员开始填写记录表基本信息，包括比赛名称、日期、场地、双方球队名称等。</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">3</div>
+                                <div class="timeline-content">
+                                    <h4>赛前10分钟</h4>
+                                    <p>记录员请双方教练员核对队员名单并在记录表上签字确认，收集并记录双方提交的首发阵容名单。</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">4</div>
+                                <div class="timeline-content">
+                                    <h4>赛前6分钟</h4>
+                                    <p>宣告员主持入场仪式，宣布比赛即将开始；依次介绍双方运动员、教练员及临场裁判员；根据赛事要求奏唱国歌。</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">5</div>
+                                <div class="timeline-content">
+                                    <h4>赛前3分钟/1分30秒/30秒</h4>
+                                    <p>计时员按时间节点依次发出提示信号，告知球队和裁判员比赛启动倒计时；宣告员同步广播介绍双方首发阵容。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>赛中操作流程</h3>
+                        <div class="workflow-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">1</div>
+                                <div class="timeline-content">
+                                    <h4>常规记录操作</h4>
+                                    <p>比赛开始后，记录台全体人员进入高度专注状态：记录员需紧跟比赛节奏，采用双色笔记录（第1、3节用红色，第2、4节用蓝色或黑色），精准记录每一次得分、犯规和暂停；计时员和24秒计时员紧盯赛场动态和裁判员手势，毫秒级控制计时装置；宣告员在死球停表期间，及时、准确发出暂停和换人信号，并进行必要的赛事广播。</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">2</div>
+                                <div class="timeline-content">
+                                    <h4>犯规累积与处理</h4>
+                                    <ul>
+                                        <li><strong>个人犯规</strong>：一名队员累计5次（NBA为6次）犯规将被罚下场。当队员获得第5次犯规时，记录员需立即举起红色指示牌示意，宣告员同步广播：“XX队X号队员5次犯规，XX队需换人”。</li>
+                                        <li><strong>全队犯规</strong>：每一节中，某队全队犯规累计达到4次后，从第5次犯规开始，对方队每次非进攻犯规都将获得罚球机会。当全队犯规达4次时，球成活球瞬间，记录台启动全队犯规红色标志（如指示灯变红），宣告员及时广播通知全场。</li>
+                                        <li><strong>犯规符号记录</strong>：记录员使用标准符号记录不同类型犯规：侵人犯规（P）、技术犯规（T）、违反体育运动精神的犯规（U）、取消比赛资格的犯规（D）；教练员技术犯规分为自身行为导致（C）和其他原因导致（B）。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">3</div>
+                                <div class="timeline-content">
+                                    <h4>暂停与替换程序</h4>
+                                    <ul>
+                                        <li>暂停和换人申请仅在死球停表期间或投篮得分后（仅限非得分队）有效。</li>
+                                        <li>宣告员需在裁判员结束与记录台的沟通后、球再次成为活球前发出暂停/换人信号，确保信号时机合规。</li>
+                                        <li>暂停时间标准为1分钟，计时员在暂停进行到50秒时发出第一次提示信号，1分钟时发出第二次信号，提示暂停结束，双方球队需立即回到赛场。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>特殊情况处理与赛后工作</h3>
+                        <div class="workflow-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">1</div>
+                                <div class="timeline-content">
+                                    <h4>特殊情况处理</h4>
+                                    <p>当出现计时钟故障、比分记录错误、设备异常等情况时，记录台需立即按程序报告技术代表，同步通知裁判员暂停比赛；技术代表与裁判组协商后，根据规则做出处理决定，记录员详细记录故障情况及处理结果。</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">2</div>
+                                <div class="timeline-content">
+                                    <h4>赛后工作流程</h4>
+                                    <p>全场比赛结束后，记录员在30分钟内完成记录表的整理、核对与总结，确保所有数据准确无误；记录表需经双方教练员、技术代表及主裁判员签字确认后归档；记录台人员共同检查、整理所有设备器材，关闭电源，完成赛事收尾工作。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article id="scorer-equipment" class="equipment-section">
+                        <h2>3.5 必备设备与器材</h2>
+                        <div class="spec-grid">
+                            <div class="spec-card">
+                                <h3><i class="fas fa-cogs">/</i> 核心操作设备</h3>
+                                <ul style="text-align: left; line-height: 1.8;">
+                                    <li>官方记录表（一式多份，含复写纸）</li>
+                                    <li>比赛计时钟与24秒计时器操纵装置</li>
+                                    <li>信号发生器（暂停、换人专用蜂鸣器）</li>
+                                    <li>交替拥有箭头指示器</li>
+                                    <li>全队犯规指示器与个人犯规次数牌（1-5号）</li>
+                                    <li>宣告设备（麦克风、电喇叭）</li>
+                                </ul>
+                            </div>
+                            <div class="spec-card">
+                                <h3><i class="fas fa-tools"></i> 记录工具与备用器材</h3>
+                                <ul style="text-align: left; line-height: 1.8;">
+                                    <li>红、蓝（或黑）双色记录笔</li>
+                                    <li>直尺、记录垫板、橡皮</li>
+                                    <li>备用秒表（应对电子计时故障）</li>
+                                    <li>三音哨、警示锣（应急信号工具）</li>
+                                    <li>手动翻分牌（电力中断备用）</li>
+                                    <li>备用电池、充电设备</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p style="margin-top: 20px; color: var(--gray);">注：所有设备需在赛前完成全面检查，备用器材需确保状态良好，以应对突发情况，保障比赛在任何条件下都能顺利进行。</p>
+                    </article>
+                </section>
+            </section>
+        </div>
+    </div>
+
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>球知社</h3>
+                    <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球规则，提升篮球技能。</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-wechat"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 关于我们</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球规则</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 赛事信息</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 技术教程</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 装备评测</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> contact@qiuzhishe.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 北京市朝阳区体育中心路88号</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 球知社 版权所有 | 篮球百科知识平台</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 折叠菜单功能
+        document.querySelectorAll('.category-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                const categoryItem = this.closest('.category-item');
+                
+                // 如果是锚点链接，允许默认跳转行为
+                if (href && href.startsWith('#')) {
+                    // 滚动到对应部分
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                } else {
+                    e.preventDefault();
+                }
+                
+                categoryItem.classList.toggle('expanded');
+                
+                // 更新活跃状态
+                document.querySelectorAll('.category-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // 子菜单链接点击事件
+        document.querySelectorAll('.subcategory-list a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // 移除所有子菜单链接的活跃状态
+                document.querySelectorAll('.subcategory-list a').forEach(a => a.classList.remove('active'));
+                // 为当前点击的链接添加活跃状态
+                this.classList.add('active');
+            });
+        });
+        
+        // 快速导航链接活跃状态切换
+        document.querySelectorAll('.section-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                // 移除所有链接的活跃状态
+                document.querySelectorAll('.section-nav a').forEach(a => a.classList.remove('active'));
+                // 为当前点击的链接添加活跃状态
+                this.classList.add('active');
+                
+                // 滚动到对应部分
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 滚动时更新活跃的快速导航链接
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.section-nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

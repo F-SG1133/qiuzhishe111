@@ -1,0 +1,1288 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康专区 | 球知社</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+            --hotspot: rgba(255, 107, 0, .14);
+            --hotspotHover: rgba(255, 107, 0, .22);
+            --radius:16px;
+            --shadow: 0 10px 28px rgba(0,0,0,.06);
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            margin-left: 10px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-3px);
+        }
+        /* 面包屑导航 */
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 72px;
+            z-index: 900;
+        }
+        
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+        }
+        
+        .breadcrumb-list a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb-list a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb-list .active {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* 主要内容区域 */
+        .content-wrapper {
+            padding: 40px 0;
+        }
+        
+        .main-content {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 50px;
+        }
+        
+        /* 页面标题区域 */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* 功能卡片网格 */
+        .function-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .function-card {
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 16px;
+            padding: 30px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .function-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .function-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .function-card-header i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .function-card-header h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .function-card-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        
+        .function-card-footer {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            font-weight: 600;
+            gap: 8px;
+            margin-top: auto;
+        }
+        
+        .function-card:hover .function-card-footer {
+            gap: 12px;
+        }
+        
+        .function-card-footer i {
+            transition: transform 0.3s;
+        }
+        
+        .function-card:hover .function-card-footer i {
+            transform: translateX(5px);
+        }
+        
+        /* 损伤自查区域 - 新版 */
+        .injury-check-section {
+            margin-top: 60px;
+        }
+        
+        .injury-check-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .injury-check-content {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        /* 工具栏样式 */
+        .toolbar {
+            display:flex;
+            gap:10px;
+            padding:12px 12px 0;
+            flex-wrap:wrap;
+            align-items:center;
+            margin-bottom: 15px;
+        }
+        
+        .seg {
+            display:inline-flex;
+            border:1px solid var(--light-gray);
+            border-radius:999px;
+            overflow:hidden;
+            background:#fff;
+        }
+        
+        .seg button{
+            border:0;
+            background:transparent;
+            padding:8px 12px;
+            cursor:pointer;
+            color:var(--gray);
+            font-weight:700;
+        }
+        
+        .seg button.active{
+            background:rgba(255, 107, 0, .08);
+            color:var(--primary);
+        }
+        
+        .toggle{
+            display:flex;
+            gap:8px;
+            align-items:center;
+            margin-left:auto;
+            color:var(--gray);
+            font-size:13px;
+            user-select:none;
+        }
+        
+        .toggle input{transform: translateY(1px);}
+        
+        /* 图片容器 + 热区层 */
+        .body-diagram-container {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .imgWrap{
+            position:relative;
+            width:100%;
+            border-radius:14px;
+            overflow:hidden;
+            border:1px solid var(--light-gray);
+            background:#fff;
+        }
+        
+        .imgWrap img{
+            width:40%;
+            height:auto;
+            display:block;
+            margin:0 auto;
+        }
+        
+        .hotspots{
+            position:absolute;
+            inset:0;
+            pointer-events:none; /* 让子元素接管点击 */
+        }
+        
+        .hotspot{
+            position:absolute;
+            pointer-events:auto;
+            border:0;
+            padding:0;
+            background:transparent;
+            cursor:pointer;
+            border-radius:14px;
+            outline: none;
+        }
+        
+        .hotspot::before{
+            content:"";
+            position:absolute;
+            inset:0;
+            background: var(--hotspot);
+            border:1px solid rgba(255, 107, 0, .25);
+            border-radius: inherit;
+            opacity: 0;
+            transition: .15s;
+        }
+        
+        .hotspot:hover::before{
+            opacity:1;
+            background:var(--hotspotHover);
+        }
+        
+        .hotspot.active::before{
+            opacity:1;
+            background: rgba(255, 107, 0, .18);
+            border-color: rgba(255, 107, 0, .55);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, .10);
+        }
+        
+        .hotspot .dot{
+            position:absolute;
+            left:50%;
+            top:50%;
+            transform: translate(-50%,-50%);
+            width:11px;
+            height:11px;
+            border-radius:999px;
+            background: var(--primary);
+            color:#fff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:8px;
+            font-weight:900;
+            box-shadow: 0 10px 18px rgba(255, 107, 0, .25);
+            opacity: .95;
+        }
+        
+        /* debug 模式 */
+        .debug .hotspot::before{opacity:1}
+        
+        .body-diagram-hint {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+        
+        /* 右侧信息面板 */
+        .injury-details {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 30px;
+        }
+        
+        .injury-details h2{
+            margin:0 0 8px;
+            font-size:18px;
+            line-height:1.35;
+            color: var(--secondary);
+        }
+        
+        .injury-details .lead{
+            margin:0 0 12px;
+            color:var(--gray);
+            line-height:1.7;
+        }
+        
+        .section{
+            margin-top:12px;
+            padding-top:12px;
+            border-top:1px dashed var(--light-gray);
+        }
+        
+        .section h3{
+            margin:0 0 6px;
+            font-size:14px;
+            color:var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section h3 i {
+            color: var(--primary);
+        }
+        
+        .section p{
+            margin:0;
+            color:var(--dark);
+            line-height:1.75;
+            white-space:pre-line;
+        }
+        
+        .note{
+            margin-top:12px;
+            color:var(--gray);
+            font-size:12px;
+            line-height:1.6;
+        }
+        
+        /* 身体部位列表 */
+        .body-parts-list {
+            margin-top: 20px;
+        }
+        
+        .body-parts-list-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .body-parts-categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .body-part-category {
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .body-part-category h4 {
+            font-size: 1rem;
+            color: var(--secondary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .body-part-category h4 i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .body-part-items {
+            list-style: none;
+        }
+        
+        .body-part-item {
+            margin-bottom: 8px;
+        }
+        
+        .body-part-item a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--light);
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .body-part-item a:hover {
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            transform: translateX(3px);
+        }
+        
+        .body-part-item a i {
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #222;
+            color: white;
+            margin-top: 80px;
+            padding: 50px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+        
+        .footer-column p {
+            color: #aaa;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid #333;
+            margin-top: 50px;
+            padding: 25px 0;
+            text-align: center;
+            color: #aaa;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .function-cards {
+                gap: 20px;
+            }
+            
+            .injury-check-content {
+                gap: 30px;
+            }
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .back-button:hover {
+            background: var(--primary);
+            transform: translateX(-5px);
+        }
+        
+        /* 收藏按钮样式 */ 
+        .favorite-btn { 
+            position: fixed; 
+            right: 30px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            width: 60px; 
+            height: 60px; 
+            background-color: var(--primary); 
+            color: white; 
+            border: none; 
+            border-radius: 50%; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3); 
+            transition: all 0.3s ease; 
+            z-index: 999; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        } 
+        
+        .favorite-btn:hover { 
+            transform: translateY(-50%) scale(1.1); 
+            background-color: #e55c00; 
+            box-shadow: 0 6px 25px rgba(255, 107, 0, 0.4); 
+        } 
+        
+        .favorite-btn:active { 
+            transform: translateY(-50%) scale(0.95); 
+        } 
+        
+        .favorite-btn.active { 
+            color: #ffd700; 
+        } 
+        
+        /* 响应式设计中收藏按钮的适配 */ 
+        @media (max-width: 768px) { 
+            .favorite-btn { 
+                right: 20px; 
+                width: 50px; 
+                height: 50px; 
+                font-size: 1.2rem; 
+            }
+        }        
+        @media (max-width: 960px) {
+            .injury-check-content {
+                grid-template-columns: 1fr;
+            }
+            .toggle {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .function-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .body-parts-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 返回键样式 */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .back-button:hover {
+            background: var(--primary);
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html" class="active"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><a href="jiankangzhuanqu.html">运动健康与损伤预防</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li class="active">损伤自查</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 内容区域 -->
+    <div class="container">
+        <div class="content-wrapper">
+            <main class="main-content">
+                <!-- 返回健康专区 -->
+                <a href="jiankangzhuanqu.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>返回健康专区</span>
+                </a>
+                
+                <!-- 页面标题 -->
+                <div class="page-header">
+                    <h1>损伤自查</h1>
+                    <p>点击身体部位查看详细的损伤信息和医疗建议</p>
+                </div>
+                <!-- 收藏按钮 --> 
+                <button class="favorite-btn" id="favoriteBtn" title="收藏本页面"> 
+                    <i class="far fa-star"></i> 
+                </button>
+
+                <!-- 损伤自查区域 - 新版 -->
+                <section class="injury-check-section">
+                    <!-- 身体部位列表 -->
+                    <section class="body-parts-list">
+                        <div class="body-parts-categories">
+                            <!-- 下肢 -->
+                            <div class="body-part-category">
+                                <h4><i class="fas fa-walking"></i> 下肢</h4>
+                                <ul class="body-part-items">
+                                    <li class="body-part-item">
+                                        <a href="#" data-part="knee">
+                                            <i class="fas fa-bolt"></i>
+                                            <span>膝关节</span>
+                                        </a>
+                                    </li>
+                                    <li class="body-part-item">
+                                        <a href="#" data-part="ankle">
+                                            <i class="fas fa-bolt"></i>
+                                            <span>踝关节</span>
+                                        </a>
+                                    </li>
+                                    <li class="body-part-item">
+                                        <a href="#" data-part="thigh">
+                                            <i class="fas fa-bolt"></i>
+                                            <span>大腿</span>
+                                        </a>
+                                    </li>
+                                    <li class="body-part-item">
+                                        <a href="#" data-part="calf">
+                                            <i class="fas fa-bolt"></i>
+                                            <span>小腿</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- 躯干 -->
+                            <div class="body-part-category">
+                                <h4><i class="fas fa-user"></i> 躯干</h4>
+                                <ul class="body-part-items">
+                                    <li class="body-part-item">
+                                        <a href="#" data-part="waist">
+                                            <i class="fas fa-bolt"></i>
+                                            <span>腰部</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- 上肢 -->
+                            <div class="body-part-category">
+                                <h4><i class="fas fa-hand-paper"></i> 上肢</h4>
+                                <ul class="body-part-items">
+                                    <li class="body-part-item">
+                                        <a href="#" data-part="shoulder">
+                                            <i class="fas fa-bolt"></i>
+                                            <span>肩关节</span>
+                                        </a>
+                                    </li>
+                                    <li class="body-part-item">
+                                        <a href="#" data-part="finger">
+                                            <i class="fas fa-bolt"></i>
+                                            <span>手指</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                    <h2 class="injury-check-title">人体损伤部位图</h2>
+                    <div class="injury-check-content">
+                        <!-- 左侧：人体图 + 交互控制 -->
+                        <div class="body-diagram-container">
+                            <div class="toolbar">
+                                <div class="seg" role="tablist" aria-label="视角切换">
+                                    <button id="btnFront" class="active" type="button" aria-selected="true">正面</button>
+                                    <button id="btnBack" type="button" aria-selected="false">背面</button>
+                                </div>
+
+                                <label class="toggle" title="用于对齐热区，联调时打开更直观">
+                                    <input id="debugToggle" type="checkbox" />
+                                    显示热区
+                                </label>
+                            </div>
+
+                            <div id="imgWrap" class="imgWrap">
+                                <!-- 替换为你的人体图路径 -->
+                                <img id="bodyImg" src="关于篮球+健康专区 图片/健康专区-可交互对照图-图1.png" alt="人体损伤部位图正面">
+                                <div id="hotspots" class="hotspots" aria-hidden="false"></div>
+                            </div>
+                            <p class="body-diagram-hint">点击身体部位查看详细的损伤信息和医疗建议</p>
+                        </div>
+
+                        <!-- 右侧：详细信息面板 -->
+                        <div class="injury-details" id="injuryDetails">
+                            <h2 id="pTitle">请选择部位</h2>
+                            <p class="lead" id="pDesc">点击左侧人体图中的部位热区。</p>
+
+                            <div class="section">
+                                <h3><i class="fas fa-list"></i> 损伤部位细分</h3>
+                                <p id="pDetail">—</p>
+                            </div>
+
+                            <div class="section">
+                                <h3><i class="fas fa-question-circle"></i> 损伤原因</h3>
+                                <p id="pCause">—</p>
+                            </div>
+
+                            <div class="section">
+                                <h3><i class="fas fa-info-circle"></i> 症状</h3>
+                                <p id="pSymptom">—</p>
+                            </div>
+
+                            <div class="section">
+                                <h3><i class="fas fa-first-aid"></i> 紧急处理</h3>
+                                <p id="pFirstAid">—</p>
+                            </div>
+
+                            <p class="note">
+                                说明：此页面用于运动损伤自查科普，不替代诊疗。出现明显畸形、无法负重、持续加重的肿胀疼痛或神经症状，请及时就医。
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>球知社</h3>
+                <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球知识，推动篮球运动发展。</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-qq"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>快速链接</h3>
+                <ul class="footer-links">
+                    <li><a href="#">关于我们</a></li>
+                    <li><a href="#">篮球规则</a></li>
+                    <li><a href="#">岗位信息</a></li>
+                    <li><a href="#">技术教程</a></li>
+                    <li><a href="#">装备评测</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>联系我们</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:contact@qiuzhishe.com"><i class="fas fa-envelope"></i> contact@qiuzhishe.com</a></li>
+                    <li><a href="tel:400-123-4567"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 北京市朝阳区体育中心路8号</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <p>&copy; 2025 球知社 版权所有 | 篮球科普知识平台</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * 1) 损伤数据
+         */
+        const bodyPartsData = {
+            knee: {
+                title: "膝关节",
+                desc: "篮球运动常见损伤（下肢）",
+                detail: "髌骨软化、内外半月板伤、内外侧副韧带伤、前后交叉韧带伤、髌腱炎。",
+                cause: `在打篮球的过程中，错位防守、领接球、斜插快跑、起跳抢板等动作，很容易出现膝关节损伤。
+另外，篮球动作中的防守滑步、卡位、急停时，膝关节处于半蹲位，经常做这些动作会加重关节软骨磨损，导致关节慢性损伤。`,
+                symptom: `髌骨软化：上下楼梯、蹲起时膝关节前方疼痛，久坐站起时僵硬。
+半月板损伤：关节弹响、卡顿感，活动时疼痛、肿胀。
+韧带损伤：关节肿胀、剧痛，活动受限，严重时关节不稳。`,
+                firstAid: `立即停止运动，RICE 原则（休息、冰敷、加压、抬高）。
+佩戴膝关节支具固定。
+严重肿胀或畸形需立即就医。`
+            },
+            ankle: {
+                title: "踝关节",
+                desc: "篮球运动常见损伤（下肢）",
+                detail: "踝关节扭伤、足踝内翻、足踝外翻、足底筋膜炎。",
+                cause: "篮球运动中常见的就是急性踝关节运动损伤，在进攻突破、转身防守和起跳上篮落地等动作，都很容易导致崴脚。",
+                symptom: `踝关节扭伤：疼痛、肿胀、淤青，活动受限。
+足底筋膜炎：晨起或长时间行走后足跟疼痛。
+骨折：剧痛、肿胀、畸形，无法行走。`,
+                firstAid: `扭伤后立即 RICE 处理，24–48 小时内冰敷。
+严重扭伤需就医排除骨折。
+足底筋膜炎可进行足底筋膜拉伸和热敷。`
+            },
+            thigh: {
+                title: "大腿",
+                desc: "篮球运动常见损伤（下肢）",
+                detail: "大腿肌肉拉伤、大腿骨骨折、股四头肌腱炎。",
+                cause: "大腿肌肉挫伤比较常见，通常是其他人的肘或膝无意中撞击到运动员的大腿肌肉造成的。",
+                symptom: `肌肉拉伤：突发剧痛，局部肿胀、淤青，活动受限。
+肌腱炎：运动时疼痛，休息后缓解，反复发生。`,
+                firstAid: `肌肉拉伤立即停止运动，RICE 处理，严重时就医。
+肌腱炎可进行热敷和拉伸，减少运动强度。`
+            },
+            calf: {
+                title: "小腿",
+                desc: "篮球运动常见损伤（下肢）",
+                detail: "跟腱炎、跟腱断裂、小腿肌肉拉伤、胫骨骨折。",
+                cause: "小腿的损伤往往在爆发性无对抗中出现。",
+                symptom: `跟腱炎：跟腱部位疼痛、肿胀，提踵时疼痛。
+肌肉拉伤：突发疼痛，局部肿胀，活动受限。
+骨折：剧痛、肿胀、畸形，无法行走。`,
+                firstAid: `跟腱炎：休息、冰敷，严重时需就医。
+肌肉拉伤：RICE 处理，避免负重。
+骨折：立即固定，送医治疗。`
+            },
+            waist: {
+                title: "腰部",
+                desc: "篮球运动常见损伤（躯干）",
+                detail: "肌肉劳损、腰椎间盘突出、腰部肌肉拉伤。",
+                cause: "腰部问题往往都是在激烈的对抗中发生，多是由于姿势不当、用力过猛、超限活动及外力碰撞等造成肌肉的过度牵拉或扭转，引起肌肉、筋膜等损伤。",
+                symptom: `肌肉劳损：腰部酸痛，活动后加重，休息后缓解。
+椎间盘突出：腰部剧痛，可放射至下肢，麻木无力。
+肌肉拉伤：突发剧痛，活动受限。`,
+                firstAid: `立即休息，佩戴腰围固定。
+热敷缓解肌肉痉挛，严重时就医。`
+            },
+            shoulder: {
+                title: "肩关节",
+                desc: "篮球运动常见损伤（上肢）",
+                detail: "肩袖损伤、盂唇撕裂、肩关节脱位、肩峰下撞击综合症。",
+                cause: `一般来讲分为急性损伤以及慢性损伤。
+急性损伤主要是由于局部的暴力冲击引起的，比如打篮球时相互对抗，有可能会导致肩关节撞击，出现肩关节的脱位，也有可能会导致肩袖这些软组织的急性损伤。
+慢性损伤主要是反复的打篮球或者投篮这些动作之后形成的肌肉以及软组织的疲劳。`,
+                symptom: `肩袖损伤：肩关节疼痛，外展无力，夜间疼痛明显。
+脱位：关节畸形，活动受限，剧痛。
+撞击综合症：抬手时疼痛，活动受限。`,
+                firstAid: `脱位需立即就医复位。
+肩袖损伤和撞击综合症：休息、冰敷，严重时就医。`
+            },
+            finger: {
+                title: "手指",
+                desc: "篮球运动常见损伤（上肢）",
+                detail: "手指挫伤、指关节脱位。",
+                cause: "手指挫伤是较为常见的一种损伤。当手指受到侧向外力冲击时，并导致手指发生侧屈或外力使手指过伸，便会引起掌指关节侧副韧带或者指间关节、关节囊的损伤，严重时甚至会发生韧带断裂、撕脱骨折或关节脱位，影响篮球训练和体育训练。",
+                symptom: `挫伤：疼痛、肿胀、淤青，活动受限。
+脱位：关节畸形，疼痛剧烈。`,
+                firstAid: `挫伤：立即冰敷，佩戴指套固定。
+脱位：立即就医复位。`
+            }
+        };
+
+        /**
+         * 2) 热区坐标（百分比）
+         */
+        const HOTSPOTS = [
+    // 正面（新肌肉图的热区坐标）
+    { view:"front", key:"shoulder", n:1, top: 15.0, left: 37.0, width: 10.0, height: 8.0 }, // 1号点
+    { view:"front", key:"shoulder", n:1, top: 17.0, left: 57.0, width: 10.0, height: 8.0 },
+    { view:"front", key:"finger",   n:2, top: 50.0, left: 32.0, width: 12.0, height: 6.0 }, // 2号点
+    { view:"front", key:"finger",   n:2, top: 48.0, left: 60.0, width: 12.0, height: 6.0 },
+    { view:"front", key:"waist",    n:3, top: 33.0, left: 34.0, width: 40.0, height: 16.0 }, // 3号点
+    { view:"front", key:"thigh",    n:4, top: 40.0, left: 40.0, width: 12.0, height: 35.0 }, // 4号点
+    { view:"front", key:"thigh",    n:4, top: 40.0, left: 52.0, width: 12.0, height: 35.0 },
+    { view:"front", key:"knee",     n:5, top: 64.0, left: 44.0, width: 8.0, height: 8.0 }, // 5号点
+    { view:"front", key:"knee",     n:5, top: 64.0, left: 50.0, width: 8.0, height: 8.0 },
+    { view:"front", key:"calf",     n:6, top: 60.0, left: 40.0, width: 10.0, height: 35.0 }, // 6号点
+    { view:"front", key:"calf",     n:6, top: 60.0, left: 47.0, width: 10.0, height: 35.0 },
+    { view:"front", key:"ankle",    n:7, top: 83.0, left: 42.0, width: 8.0, height: 8.0 }, // 7号点
+    { view:"front", key:"ankle",    n:7, top: 82.0, left: 47.0, width: 8.0, height: 8.0 },
+    // 背面（新肌肉图的热区坐标）
+    { view:"back",  key:"shoulder", n:1, top: 15.0, left: 35.0, width: 10.0, height: 8.0 }, // 1号点
+    { view:"back",  key:"shoulder", n:1, top: 16.0, left: 55.0, width: 10.0, height: 8.0 },
+    { view:"back", key:"finger",    n:2, top: 50.0, left: 28.0, width: 12.0, height: 6.0 }, // 2号点
+    { view:"back", key:"finger",    n:2, top: 48.0, left: 55.0, width: 12.0, height: 6.0 },
+    { view:"back",  key:"waist",    n:3, top: 30.0, left: 34.0, width: 30.0, height: 16.0 }, // 3号点
+    { view:"back",  key:"thigh",    n:4, top: 40.0, left: 38.0, width: 12.0, height: 35.0 }, // 4号点
+    { view:"back",  key:"thigh",    n:4, top: 40.0, left: 46.0, width: 12.0, height: 35.0 },
+    { view:"back",  key:"knee",     n:5, top: 64.0, left: 42.0, width: 8.0, height: 8.0 }, // 5号点
+    { view:"back",  key:"knee",     n:5, top: 64.0, left: 48.0, width: 8.0, height: 8.0 },
+    { view:"back",  key:"calf",     n:6, top: 60.0, left: 43.0, width: 10.0, height: 35.0 }, // 6号点
+    { view:"back",  key:"calf",     n:6, top: 60.0, left: 48.0, width: 10.0, height: 35.0 },
+    { view:"back",  key:"ankle",    n:7, top: 86.0, left: 43.0, width: 8.0, height: 8.0 }, // 7号点
+    { view:"back",  key:"ankle",    n:7, top: 85.0, left: 49.0, width: 8.0, height: 8.0 }
+];
+
+        // ====== DOM 元素 ======
+        const imgWrap = document.getElementById("imgWrap");
+        const hotspotsEl = document.getElementById("hotspots");
+        const btnFront = document.getElementById("btnFront");
+        const btnBack  = document.getElementById("btnBack");
+        const debugToggle = document.getElementById("debugToggle");
+        const bodyImg = document.getElementById("bodyImg");
+        
+        const pTitle = document.getElementById("pTitle");
+        const pDesc  = document.getElementById("pDesc");
+        const pDetail = document.getElementById("pDetail");
+        const pCause  = document.getElementById("pCause");
+        const pSymptom= document.getElementById("pSymptom");
+        const pFirstAid = document.getElementById("pFirstAid");
+
+        let currentView = "front";
+        let activeKey = null;
+
+        /**
+         * 切换视角（正面/背面）
+         */
+        function setView(view){
+            currentView = view;
+            btnFront.classList.toggle("active", view === "front");
+            btnBack.classList.toggle("active",  view === "back");
+            btnFront.setAttribute("aria-selected", String(view === "front"));
+            btnBack.setAttribute("aria-selected",  String(view === "back"));
+            
+            // 切换图片
+            if (view === "front") {
+                bodyImg.src = "关于篮球+健康专区 图片/健康专区-可交互对照图-图1.png";
+                bodyImg.alt = "人体损伤部位图正面";
+            } else {
+                bodyImg.src = "关于篮球+健康专区 图片/健康专区-可交互对照图-图2.png";
+                bodyImg.alt = "人体损伤部位图背面";
+            }
+            
+            renderHotspots();
+            clearActive();
+        }
+
+        /**
+         * 调试模式切换
+         */
+        function setDebug(on){
+            imgWrap.classList.toggle("debug", on);
+        }
+
+        /**
+         * 清空选中状态
+         */
+        function clearActive(){
+            activeKey = null;
+            document.querySelectorAll(".hotspot").forEach(b => b.classList.remove("active"));
+            pTitle.textContent = "请选择部位";
+            pDesc.textContent  = "点击左侧人体图中的部位热区。";
+            pDetail.textContent = "—";
+            pCause.textContent = "—";
+            pSymptom.textContent = "—";
+            pFirstAid.textContent = "—";
+        }
+
+        /**
+         * 渲染详情面板
+         */
+        function renderPanel(key){
+            const d = bodyPartsData[key];
+            if(!d) return;
+            pTitle.textContent = d.title;
+            pDesc.textContent  = d.desc || "";
+            pDetail.textContent = d.detail || "—";
+            pCause.textContent  = d.cause || "—";
+            pSymptom.textContent= d.symptom || "—";
+            pFirstAid.textContent= d.firstAid || "—";
+            
+            // 同时激活对应的热区
+            document.querySelectorAll(".hotspot").forEach(b => {
+                if(b.dataset.key === key) {
+                    b.classList.add("active");
+                } else {
+                    b.classList.remove("active");
+                }
+            });
+            activeKey = key;
+        }
+
+        /**
+         * 渲染热区
+         */
+        function renderHotspots(){
+            hotspotsEl.innerHTML = "";
+            const list = HOTSPOTS.filter(h => h.view === currentView);
+
+            list.forEach(h => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "hotspot";
+                btn.dataset.key = h.key;
+                // 将热区大小缩小50%并保持中心位置不变
+                const scaleFactor = 0.5;
+                btn.style.top = (h.top + (h.height * 0.25)) + "%";
+                btn.style.left = (h.left + (h.width * 0.25)) + "%";
+                btn.style.width = (h.width * scaleFactor) + "%";
+                btn.style.height = (h.height * scaleFactor) + "%";
+                btn.setAttribute("aria-label", (bodyPartsData[h.key]?.title || h.key) + " 热区");
+
+                const dot = document.createElement("span");
+                dot.className = "dot";
+                dot.textContent = String(h.n ?? "");
+                btn.appendChild(dot);
+
+                btn.addEventListener("click", () => {
+                    renderPanel(h.key);
+                });
+
+                hotspotsEl.appendChild(btn);
+            });
+        }
+
+        /**
+         * 初始化事件监听
+         */
+        function initEvents() {
+            // 视角切换
+            btnFront.addEventListener("click", () => setView("front"));
+            btnBack.addEventListener("click",  () => setView("back"));
+            
+            // 调试模式
+            debugToggle.addEventListener("change", (e) => setDebug(e.target.checked));
+            
+            // 身体部位列表点击
+            document.querySelectorAll('.body-part-item a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const partKey = this.getAttribute('data-part');
+                    renderPanel(partKey);
+                });
+            });
+        }
+
+        // 初始化
+        setDebug(false);
+        setView("front");
+        initEvents();
+    </script>
+
+
+    <script>window.pagePath = 'jiankangzhuanqu-zicha.html';</script>
+<script src="favorites.js"></script>
+</body>
+</html>

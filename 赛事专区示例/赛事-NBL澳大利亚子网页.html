@@ -1,0 +1,852 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛事专区 | 篮球百科</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .breadcrumb ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .breadcrumb a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 40px 0 80px;
+        }
+        
+        /* 左侧分类导航 */
+        .sidebar {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-title {
+            padding: 0 25px 20px;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-title h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-nav {
+            list-style: none;
+        }
+        
+        .category-item {
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .category-item:last-child {
+            border-bottom: none;
+        }
+        
+        .category-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-link:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+            color: var(--primary);
+            padding-left: 30px;
+        }
+        
+        .category-link.active {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .category-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .subcategory-list {
+            list-style: none;
+            background-color: rgba(0, 0, 0, 0.02);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .category-item.expanded .subcategory-list {
+            max-height: 500px;
+        }
+        
+        .subcategory-list a {
+            display: block;
+            padding: 12px 25px 12px 55px;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .subcategory-list a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+            padding-left: 60px;
+        }
+        
+        .subcategory-list a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* 右侧内容区域 */
+        .content-area {
+            background-color: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .content-header {
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid var(--light-gray);
+        }
+        
+        .content-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .content-header h1 i {
+            color: var(--primary);
+        }
+        
+        .content-intro {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .event-banner {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 12px;
+            margin: 30px auto;
+            display: block;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+        }
+
+        .content-section h2 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .content-section p {
+            color: var(--dark);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .links-section {
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.1), rgba(29, 66, 138, 0.1));
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+
+        .links-section h2 {
+            border: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .link-item {
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .link-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .link-item a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .link-item a:hover {
+            color: var(--primary);
+        }
+
+        .link-item i {
+            color: var(--primary);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 80px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .footer-links i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                display: none;
+            }
+            
+            .content-area {
+                padding: 25px;
+            }
+            
+            .content-header h1 {
+                font-size: 2rem;
+            }
+
+            .link-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 收藏按钮样式 */
+        .favorite-btn {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .favorite-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            background-color: #e55c00;
+        }
+
+        .favorite-btn.active {
+            color: #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            .favorite-btn {
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <img src="../logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="../guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="../规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="../装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="../jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="../技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事.html" class="active"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="../视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="../儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="../论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="../gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="../login.html" class="btn btn-login">登录</a>
+                        <a href="../login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="../index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><a href="赛事.html">赛事专区</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><span>NBL澳大利亚</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 主内容区域 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 左侧分类导航 -->
+            <aside class="sidebar">
+                <nav class="sticky-nav">
+                    <ul class="category-nav">
+                        <li class="category-item expanded">
+                            <div class="category-link active" data-section="职业比赛">
+                                <span class="category-icon">
+                                    <i class="fas fa-basketball-ball"></i>
+                                    职业比赛
+                                </span>
+                                <span class="category-count">7</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <ul class="subcategory-list">
+                                <li><a href="赛事-NBA子网页.html">NBA</a></li>
+                                <li><a href="赛事-CBA子网页.html">CBA</a></li>
+                                <li><a href="赛事-WNBA子网页.html">WNBA</a></li>
+                                <li><a href="赛事-WCBA子网页.html">WCBA</a></li>
+                                <li><a href="赛事-NBL子网页.html">NBL</a></li>
+                                <li><a href="赛事-欧篮联子网页.html">欧篮联</a></li>
+                                <li><a href="赛事-NBL澳大利亚子网页.html" class="active">NBL澳大利亚</a></li>
+                            </ul>
+                        </li>
+                        <li class="category-item">
+                            <div class="category-link" data-section="女子联赛">
+                                <span class="category-icon">
+                                    <i class="fas fa-venus"></i>
+                                    女子联赛
+                                </span>
+                                <span class="category-count">2</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <ul class="subcategory-list">
+                                <li><a href="赛事-WNBA子网页.html">WNBA</a></li>
+                                <li><a href="赛事-WCBA子网页.html">WCBA</a></li>
+                            </ul>
+                        </li>
+                        <li class="category-item">
+                            <div class="category-link" data-section="国家队国际赛事">
+                                <span class="category-icon">
+                                    <i class="fas fa-flag"></i>
+                                    国家队国际赛事
+                                </span>
+                                <span class="category-count">2</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <ul class="subcategory-list">
+                                <li><a href="赛事-奥运会子网页.html">奥运会篮球赛</a></li>
+                                <li><a href="赛事-FIBA子网页.html">FIBA世界杯</a></li>
+                            </ul>
+                        </li>
+                        <li class="category-item">
+                            <div class="category-link" data-section="学生联赛">
+                                <span class="category-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    学生联赛
+                                </span>
+                                <span class="category-count">4</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <ul class="subcategory-list">
+                                <li><a href="赛事-CUBAL子网页.html">CUBAL</a></li>
+                                <li><a href="赛事-NCAA子网页.html">NCAA</a></li>
+                                <li><a href="赛事-AUBL子网页.html">AUBL</a></li>
+                                <li><a href="赛事-CHBL子网页.html">CHBL</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- 右侧内容区域 -->
+            <main class="content-area">
+                <div class="content-header">
+                    <h1>NBL澳大利亚 - 赛事详情</h1>
+                </div>
+
+                <div class="content-intro">
+    <p>NBL（澳大利亚国家篮球联赛）</p>
+    </div>
+
+                <img src="赛事/图片/赛事-NBL澳大利亚-图片-封面图像.webp" alt="NBL澳大利亚" class="event-banner">
+
+                <div class="content-section">
+                    <h2>发展背景</h2>
+                    <p>联赛 1978 年以 "全国邀请赛篮球联赛" 成立，1979 年开启首个赛季，1980 年正式更名 NBL，是澳大拉西亚地区（澳大利亚、新西兰）最高级别男子职业篮球联赛，有 "南半球第一篮球联赛" 的美誉。联赛曾经历黄金时代，也遇过低谷，2009 - 10 赛季启动改革后逐步复苏，2023 - 24 赛季观众数突破 100 万人次。目前联盟共 10 支球队，9 支来自澳大利亚，1 支来自新西兰。珀斯野猫队是联赛豪门，曾 10 次夺冠，而 2025 赛季冠军是伊拉瓦拉老鹰队。</p>
+                </div>
+
+                <div class="content-section">
+                    <h2>核心赛制</h2>
+                    <p>常规赛结束后，排名前六的球队晋级季后赛。季后赛包含两场单场决胜的入围赛，随后是三局两胜制的半决赛，最终通过五局三胜制的总决赛决出冠军。联赛还设有全明星赛，1982 年首次举办，此外还有 NBL 杯等特色赛事，丰富赛事体系。同时联赛有特殊球员规则，如允许签约亚洲国家球员，还通过规则吸引海外澳大利亚球员回归，提升联赛竞争力。</p>
+                </div>
+
+                <div class="content-section">
+                    <h2>赛事特色</h2>
+                    <p>联赛转播覆盖澳大利亚和新西兰多国平台，包括 ESPN、Network 10 等电视台，还有 Kayo Sports 等流媒体平台。其打法兼具对抗性与观赏性，不少球员成为 NBA 的人才储备，联赛也成为连接大洋洲与全球篮球的重要桥梁。</p>
+                </div>
+
+                <div class="links-section">
+                    <h2><i class="fas fa-link"></i> 了解更多</h2>
+                    <div class="link-grid">
+                        <div class="link-item">
+                            <a href="https://www.nbl.com.au" target="_blank">
+                                <i class="fas fa-globe"></i>
+                                全球官网
+                            </a>
+                        </div>
+                        <div class="link-item">
+                            <a href="#" target="_blank">
+                                <i class="fas fa-newspaper"></i>
+                                国内资讯专区：球迷屋 NBL 专区
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 收藏按钮 -->
+    <button class="favorite-btn" id="favoriteBtn" title="收藏本页面">
+        <i class="far fa-star"></i>
+    </button>
+
+    <!-- 页脚 -->
+     <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>球知社</h3>
+                    <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球规则，提升篮球技能。</p>
+                    <div class="social-icons">
+                        <a href="#" title="微博">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" title="微信">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 关于我们</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球规则</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 赛事信息</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 技术教程</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 装备评测</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:contact@qiuzhishe.com">
+                                <i class="fas fa-envelope"></i> 
+                                contact@qiuzhishe.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:400-123-4567">
+                                <i class="fas fa-phone"></i> 
+                                400-123-4567
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-map-marker-alt"></i> 
+                                北京市朝阳区体育中心路88号
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 球知社 版权所有 | 篮球百科知识平台</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 分类导航交互
+        document.querySelectorAll('.category-link').forEach(link => {
+            link.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.category-link').forEach(l => l.classList.remove('active'));
+                // 添加active到当前点击的
+                this.classList.add('active');
+                
+                // 切换子类别展开/折叠
+                const categoryItem = this.closest('.category-item');
+                categoryItem.classList.toggle('expanded');
+            });
+        });
+
+
+    </script>
+    <script>window.pagePath = '赛事专区示例/赛事-NBL澳大利亚子网页.html';</script>
+<script src="../favorites.js"></script>
+</body>
+</html>

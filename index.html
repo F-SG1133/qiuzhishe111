@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>篮球百科 | 全面篮球科普网站</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00; /* 篮球橙色 */
+            --secondary: #1D428A; /* 深蓝色 */
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式优化 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            margin-left: 10px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-3px);
+        }
+        
+        /* 顶部导航优化 */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav > li {
+            position: relative;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover {
+            color: var(--primary);
+        }
+        
+        .main-nav a.active {
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .main-nav a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        /* 下拉菜单优化 */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+            border-radius: 10px;
+            padding: 15px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(5px);
+        }
+        
+        .dropdown-menu li {
+            list-style: none;
+        }
+        
+        .dropdown-menu a {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+            border-left-color: var(--primary);
+            padding-left: 30px;
+        }
+        
+        /* 右侧导航优化 */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .nav-right .forum-link {
+            background-color: rgba(29, 66, 138, 0.05);
+            color: var(--secondary);
+        }
+        
+        .nav-right .forum-link:hover {
+            background-color: rgba(29, 66, 138, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .nav-right .profile-link {
+            background-color: rgba(255, 107, 0, 0.05);
+            color: var(--primary);
+        }
+        
+        .nav-right .profile-link:hover {
+            background-color: rgba(255, 107, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            margin-left: 10px;
+        }
+        
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .mobile-menu-btn:hover {
+            background-color: var(--light-gray);
+        }
+        
+        /* 英雄区域优化 */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1790&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.15) 0%, rgba(29, 66, 138, 0.15) 100%);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .search-box {
+            max-width: 700px;
+            margin: 40px auto 0;
+            display: flex;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s;
+        }
+        
+        .search-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 22px 30px;
+            border: none;
+            font-size: 1.2rem;
+            outline: none;
+        }
+        
+        .search-box button {
+            background: linear-gradient(to right, var(--primary), #ff8c42);
+            color: white;
+            border: none;
+            padding: 0 40px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: linear-gradient(to right, #e55c00, #ff7b29);
+        }
+        
+        /* 滑动展示栏 */
+        .slider-section {
+            padding: 80px 0;
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slider-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .slider-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .slider-header h2 {
+            font-size: 2.4rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .slider-header h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .slider-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .slide {
+            min-width: 100%;
+            position: relative;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+            z-index: 1;
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            max-width: 700px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+        
+        .slide.active .slide-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .slide-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .slide-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .slide-btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s;
+        }
+        
+        .slide-btn:hover::after {
+            left: 100%;
+        }
+        
+        .slide-btn:hover {
+            background-color: #e55c00;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slide:nth-child(1) {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1519861531473-920034658307?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide:nth-child(2) {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide:nth-child(3) {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1544919982-b61976a0d7ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            z-index: 10;
+            padding: 0 20px;
+        }
+        
+        .slider-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .slider-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 12px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .dot.active {
+            background-color: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        .dot::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid var(--primary);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .dot:hover::after {
+            opacity: 0.5;
+        }
+        
+        /* 并行专区展示优化 */
+        .parallel-sections {
+            padding: 100px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .parallel-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        @media (max-width: 1100px) {
+            .parallel-container {
+                grid-template-columns: 1fr;
+                gap: 70px;
+            }
+        }
+        
+        .section-column {
+            background-color: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-column::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .section-column:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-column:hover::before {
+            opacity: 1;
+        }
+        
+        .section-header {
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-header h2 i {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .section-header p {
+            color: var(--gray);
+            margin-top: 10px;
+            font-size: 1.05rem;
+        }
+        
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .section-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            position: relative;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .section-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 40px 40px 0;
+            border-color: transparent var(--primary) transparent transparent;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .section-card:hover::after {
+            opacity: 0.8;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-content h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-content h3 i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .card-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: gap 0.3s;
+            gap: 8px;
+        }
+        
+        .card-link:hover {
+            gap: 15px;
+        }
+        
+        /* 特色推荐优化 */
+        .featured {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .featured-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .featured-header h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .featured-header h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        
+        .featured-card {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .featured-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .featured-image {
+            height: 200px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            transition: transform 0.5s;
+        }
+        
+        .featured-card:hover .featured-image {
+            transform: scale(1.05);
+        }
+        
+        .featured-content {
+            padding: 30px;
+        }
+        
+        .featured-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* 页脚优化 */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s, padding-left 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px) rotate(15deg);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 25px 0;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .main-nav {
+                gap: 20px;
+            }
+            
+            .nav-container {
+                margin-left: 30px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-grid {
+                grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-container {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+                padding: 25px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.4s;
+                pointer-events: none;
+                z-index: 999;
+                max-height: 80vh;
+                overflow-y: auto;
+                flex-direction: column;
+                align-items: flex-start;
+                margin-left: 0;
+            }
+            
+            .nav-container.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+            
+            .main-nav {
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                margin-bottom: 25px;
+            }
+            
+            .main-nav li {
+                padding: 15px 0;
+                border-bottom: 1px solid #eee;
+                width: 100%;
+            }
+            
+            .main-nav a {
+                padding: 0;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                padding: 10px 0 10px 25px;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                border: none;
+                border-radius: 0;
+                margin-top: 10px;
+            }
+            
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+            
+            .nav-right {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            
+            .nav-right a {
+                width: 100%;
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .user-actions {
+                width: 100%;
+                margin-left: 0;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 15px;
+                overflow: hidden;
+            }
+            
+            .search-box input {
+                padding: 18px;
+                border-bottom: 1px solid #ddd;
+            }
+            
+            .search-box button {
+                padding: 18px;
+            }
+            
+            .slide-content h3 {
+                font-size: 2rem;
+            }
+            
+            .slide-content p {
+                font-size: 1.1rem;
+            }
+            
+            .featured-header h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 80px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .slider-section {
+                padding: 40px 0;
+            }
+            
+            .slide {
+                height: 350px;
+            }
+            
+            .section-column {
+                padding: 25px;
+            }
+            
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>全面篮球知识科普平台</h1>
+            <p>从基础规则到高级技巧，从装备选择到健康防护，为您提供最全面的篮球知识科普</p>
+            
+            <div class="search-box">
+                <input type="text" placeholder="向AI提问篮球相关问题..." id="ai-search-input">
+                <button id="ai-search-btn"><i class="fas fa-robot"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 滑动展示栏 -->
+    <section class="slider-section">
+        <div class="container">
+            <div class="slider-header">
+                <h2>热门篮球内容推荐</h2>
+                <p>探索最受欢迎的篮球内容和最新资讯</p>
+            </div>
+            
+            <div class="slider-container">
+                <div class="slider" id="slider">
+                    <div class="slide active">
+                        <div class="slide-content">
+                            <h3>2023 NBA新赛季前瞻</h3>
+                            <p>全面分析各队阵容变化，预测新赛季走势，重点关注球星表现与战术革新</p>
+                            <a href="#" class="slide-btn">阅读全文</a>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h3>篮球专项体能训练指南</h3>
+                            <p>专业教练指导，提升爆发力、耐力和敏捷性的科学训练方案</p>
+                            <a href="#" class="slide-btn">查看训练计划</a>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h3>2023篮球鞋科技解析</h3>
+                            <p>最新篮球鞋科技解析，不同位置球员的球鞋推荐与选购指南</p>
+                            <a href="#" class="slide-btn">查看指南</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-nav">
+                    <button class="slider-btn" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="slider-dots" id="sliderDots">
+                <div class="dot active" data-slide="0"></div>
+                <div class="dot" data-slide="1"></div>
+                <div class="dot" data-slide="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 并行专区展示 -->
+    <section class="parallel-sections">
+        <div class="container">
+            <div class="parallel-container">
+                <!-- 科普专区 -->
+                <div class="section-column">
+                    <div class="section-header">
+                        <h2><i class="fas fa-graduation-cap"></i> 篮球科普专区</h2>
+                        <p>深入了解篮球的各个方面，从基础知识到专业领域</p>
+                    </div>
+                    
+                    <div class="section-grid">
+                        <div class="section-card">
+                            <div class="card-content">
+                                <h3><i class="fas fa-book-open"></i> 关于篮球</h3>
+                                <p>关于篮球运动的起源、发展历史、知名球队与球星的介绍。</p>
+                                <a href="guanyulanqiu.html" class="card-link">进入专区 <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card">
+                            <div class="card-content">
+                                <h3><i class="fas fa-gavel"></i> 规则专区</h3>
+                                <p>篮球规则解读、裁判手势、违规判罚及比赛流程详解。</p>
+                                <a href="规则与记录台.html" class="card-link">进入专区 <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card">
+                            <div class="card-content">
+                                <h3><i class="fas fa-tshirt"></i> 装备专区</h3>
+                                <p>篮球鞋、运动服、护具等装备选购指南与保养知识。</p>
+                                <a href="装备.html" class="card-link">进入专区 <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card">
+                            <div class="card-content">
+                                <h3><i class="fas fa-heartbeat"></i> 健康专区</h3>
+                                <p>篮球运动中的常见损伤自查、损伤预防处理以及热身拉伸注意事项等知识。</p>
+                                <a href="jiankangzhuanqu.html" class="card-link">进入专区 <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card">
+                            <div class="card-content">
+                                <h3><i class="fas fa-running"></i> 动作与技巧</h3>
+                                <p>基础动作教学、高级技巧解析、训练方法与实战应用。</p>
+                                <a href="技巧专区_主子页面/jiqiao.html" class="card-link">进入专区 <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+
+                        
+                        <div class="section-card">
+                            <div class="card-content">
+                                <h3><i class="fas fa-trophy"></i> 赛事专区</h3>
+                                <p>NBA、CBA等国内外重要篮球赛事介绍、历史与现状分析。</p>
+                                <a href="赛事专区示例/赛事.html" class="card-link">进入专区 <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 功能专区 -->
+                <div class="section-column">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cogs"></i> 特色功能专区</h2>
+                        <p>丰富的互动功能，助您更好地学习和享受篮球运动</p>
+                    </div>
+                    
+                    <div class="section-grid">
+                        <div class="section-card">
+                            <div class="card-content">
+                                <h3><i class="fas fa-video"></i> 视频专区</h3>
+                                <p>篮球教学视频、精彩比赛集锦、球星访谈与技术分析等丰富视频。</p>
+                                <a href="视频.html" class="card-link">进入专区 <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="section-card">
+                            <div class="card-content">
+                                <h3><i class="fas fa-child"></i> 儿童专区</h3>
+                                <p>适合儿童的篮球启蒙知识、简易规则与趣味篮球游戏。</p>
+                                <a href="儿童.html" class="card-link">进入专区 <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        
+                        
+                        <div class="section-card">
+                            <div class="card-content">
+                                <h3><i class="fas fa-comments"></i> 社区论坛</h3>
+                                <p>篮球爱好者交流平台，分享经验、提问解惑、组织活动。</p>
+                                <a href="论坛.html" class="card-link">进入专区 <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色推荐 -->
+    <section class="featured">
+        <div class="container">
+            <div class="featured-header">
+                <h2>精选篮球知识</h2>
+                <p>精心挑选的高质量篮球内容，助您快速提升篮球认知</p>
+            </div>
+            
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <div class="featured-image">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="featured-content">
+                        <h3>篮球力量训练完全指南</h3>
+                        <p>针对篮球运动员的科学力量训练方法，提升比赛中的对抗能力和爆发力，包含详细的训练计划和动作指导。</p>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-image">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <div class="featured-content">
+                        <h3>现代篮球战术体系解析</h3>
+                        <p>深入分析当今流行的篮球战术体系，包括三角进攻、小球战术、区域联防等，理解战术背后的原理与应用。</p>
+                    </div>
+                </div>
+                
+                <div class="featured-card">
+                    <div class="featured-image">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="featured-content">
+                        <h3>篮球团队配合技巧</h3>
+                        <p>从基础传切配合到高级战术执行，详解如何提升团队默契与协作能力，成为更好的团队球员。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+        <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>球知社</h3>
+                    <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球规则，提升篮球技能。</p>
+                    <div class="social-icons">
+                        <a href="#" title="微博">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" title="微信">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 关于我们</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球规则</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 赛事信息</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 技术教程</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 装备评测</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:contact@qiuzhishe.com">
+                                <i class="fas fa-envelope"></i> 
+                                contact@qiuzhishe.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:400-123-4567">
+                                <i class="fas fa-phone"></i> 
+                                400-123-4567
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-map-marker-alt"></i> 
+                                北京市朝阳区体育中心路88号
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 球知社 版权所有 | 篮球百科知识平台</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换 - 检查元素是否存在
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navContainer = document.querySelector('.nav-container');
+        
+        if (mobileMenuBtn && navContainer) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navContainer.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (navContainer.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+        
+        // 下拉菜单处理
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            dropdown.addEventListener('click', () => {
+                dropdown.classList.toggle('active');
+            });
+        });
+        
+        // 滚动时导航栏变化
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (header) {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+        });
+        
+        // 轮播图功能 - 检查元素是否存在
+        const slider = document.getElementById('slider');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dots = document.querySelectorAll('.dot');
+        const slides = document.querySelectorAll('.slide');
+        
+        if (slider && prevBtn && nextBtn && dots.length > 0 && slides.length > 0) {
+            let currentSlide = 0;
+            const slideCount = slides.length;
+            
+            // 初始化第一张幻灯片为可见
+            slides[0].classList.add('active');
+        
+            // 显示指定幻灯片
+            function showSlide(index) {
+                // 移除所有幻灯片的active类
+                slides.forEach(slide => slide.classList.remove('active'));
+                
+                // 确保索引在有效范围内
+                if (index < 0) {
+                    currentSlide = slideCount - 1;
+                } else if (index >= slideCount) {
+                    currentSlide = 0;
+                } else {
+                    currentSlide = index;
+                }
+                
+                // 移动滑块
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // 更新当前幻灯片为active
+                slides[currentSlide].classList.add('active');
+                
+                // 更新指示点
+                dots.forEach((dot, i) => {
+                    if (i === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // 下一张幻灯片
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+            
+            // 上一张幻灯片
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+            
+            // 自动轮播
+            let slideInterval = setInterval(nextSlide, 5000);
+            
+            // 按钮事件
+            prevBtn.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                prevSlide();
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                nextSlide();
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+            
+            // 指示点事件
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    clearInterval(slideInterval);
+                    const slideIndex = parseInt(dot.getAttribute('data-slide'));
+                    showSlide(slideIndex);
+                    slideInterval = setInterval(nextSlide, 5000);
+                });
+            });
+            
+            // 鼠标悬停时暂停轮播
+            slider.addEventListener('mouseenter', () => {
+                clearInterval(slideInterval);
+            });
+            
+            // 鼠标离开时恢复轮播
+            slider.addEventListener('mouseleave', () => {
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+        }
+    </script>
+
+    <!-- AI搜索结果弹窗 -->
+    <div id="ai-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 2000; justify-content: center; align-items: center; padding: 20px;">
+        <div id="ai-modal-content" style="background-color: white; border-radius: 20px; padding: 40px; max-width: 850px; width: 95%; max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3); border: 1px solid var(--light-gray);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid var(--light-gray);">
+                <h2 style="color: var(--secondary); font-size: 1.8rem; margin: 0; display: flex; align-items: center; gap: 10px;"><i class="fas fa-robot" style="color: var(--primary);"></i> AI搜索结果</h2>
+                <button id="ai-modal-close" style="background: var(--primary); color: white; font-size: 1.2rem; cursor: pointer; padding: 8px 12px; border-radius: 50%; transition: all 0.3s; border: none; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">×</button>
+            </div>
+            <div id="ai-result" style="background-color: #fafafa; padding: 30px; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 4px solid var(--primary);">
+                <!-- 搜索结果将在这里显示 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        console.log('页面加载完成，开始初始化AI搜索功能');
+        const searchInput = document.getElementById('ai-search-input');
+        const searchBtn = document.getElementById('ai-search-btn');
+        const modal = document.getElementById('ai-modal');
+        const modalContent = document.getElementById('ai-modal-content');
+        const modalClose = document.getElementById('ai-modal-close');
+        const resultDiv = document.getElementById('ai-result');
+        
+        console.log('搜索框元素:', searchInput);
+        console.log('搜索按钮元素:', searchBtn);
+        console.log('弹窗元素:', modal);
+        console.log('弹窗内容:', modalContent);
+        console.log('结果显示区域:', resultDiv);
+
+        // 简单的Markdown解析函数
+        function parseMarkdown(text) {
+            // 处理表格
+            // 匹配表格行（包含|的行）
+            const tableRows = text.match(/^\|.*\|$/gm);
+            if (tableRows && tableRows.length >= 2) {
+                let tableHtml = '<div style="overflow-x: auto; margin: 20px 0;">';
+                tableHtml += '<table style="width: 100%; border-collapse: collapse; background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">';
+                
+                for (let i = 0; i < tableRows.length; i++) {
+                    const row = tableRows[i].trim();
+                    const cells = row.substring(1, row.length - 1).split('|').map(cell => cell.trim());
+                    
+                    // 处理表头
+                    if (i === 0) {
+                        tableHtml += '<thead style="background-color: var(--secondary); color: white;"><tr>';
+                        cells.forEach(cell => {
+                            tableHtml += `<th style="padding: 15px 12px; text-align: left; border-bottom: 2px solid var(--primary);">${cell}</th>`;
+                        });
+                        tableHtml += '</tr></thead><tbody>';
+                    }
+                    // 跳过分隔行（各种形式的表格分隔线，包括:---、---、:--:、:::等）
+                    else if (i === 1 && cells.every(cell => cell.match(/^[:-]*$/))) {
+                        continue;
+                    }
+                    // 处理数据行
+                    else {
+                        // 交替行背景色
+                        const bgColor = i % 2 === 0 ? 'style="background-color: #f8f9fa;"' : '';
+                        tableHtml += `<tr ${bgColor}>`;
+                        cells.forEach(cell => {
+                            tableHtml += `<td style="padding: 12px; border-bottom: 1px solid var(--light-gray);">${cell}</td>`;
+                        });
+                        tableHtml += '</tr>';
+                    }
+                }
+                
+                tableHtml += '</tbody></table></div>';
+                
+                // 将原始表格文本替换为HTML表格
+                const tableText = tableRows.join('\n');
+                text = text.replace(tableText, tableHtml);
+            }
+            
+            // 处理独立的分隔线（不包含在表格中的各种形式的分隔线）
+            text = text.replace(/^\s*[:-]+\s*$/gm, '');
+            
+            // 处理标题
+            text = text.replace(/^#{1,6}\s+(.+)$/gm, (match, content, level) => {
+                const hLevel = match.match(/^#{1,6}/)[0].length;
+                return `<h${hLevel} style="color: var(--secondary); margin: 20px 0 10px;">${content}</h${hLevel}>`;
+            });
+            
+            // 处理粗体
+            text = text.replace(/\*\*(.+?)\*\*/g, '<strong style="color: var(--primary);">$1</strong>');
+            
+            // 处理无序列表
+            text = text.replace(/^(\s*)([*-])\s+(.+)$/gm, (match, indent, bullet, content) => {
+                return `${indent}<li style="margin: 8px 0; padding-left: 10px;">${content}</li>`;
+            });
+            
+            // 处理列表组
+            text = text.replace(/(<li.*?>.*?<\/li>\s*)+/g, (match) => {
+                return `<ul style="margin: 15px 0; padding-left: 25px; list-style-type: disc;">${match}</ul>`;
+            });
+            
+            // 处理分隔线
+            text = text.replace(/^\s*[-]{3,}\s*$/gm, '<hr style="border: none; border-top: 2px solid var(--light-gray); margin: 20px 0;">');
+            
+            // 处理段落
+            text = text.replace(/^(?!<(h\d|li|ul|hr|strong|table|div|thead|tbody|tr|th|td)).+$/gm, (match) => {
+                // 跳过空行
+                if (match.trim() === '') return '';
+                return `<p style="margin: 12px 0; line-height: 1.7;">${match}</p>`;
+            });
+            
+            return text;
+        }
+
+        // 搜索函数 - 调用后端API
+        async function searchWithAI(query) {
+            try {
+                // 显示加载状态
+                resultDiv.innerHTML = '<div style="text-align: center; color: var(--primary); font-size: 1.2rem;">AI正在思考中...</div>';
+                modal.style.display = 'flex';
+
+                // 调用后端API
+                const response = await fetch('http://localhost:8000/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        query: query
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // 显示结果，使用parseMarkdown解析AI返回的内容
+                    const formattedAnswer = parseMarkdown(data.answer);
+                    resultDiv.innerHTML = `
+                        <h3 style="color: var(--secondary); margin-bottom: 15px; font-size: 1.3rem;">AI回答：</h3>
+                        <div style="line-height: 1.8; color: var(--dark);">${formattedAnswer}</div>
+                    `;
+                } else {
+                    throw new Error(data.error || 'API调用失败');
+                }
+            } catch (error) {
+                console.error('API调用错误:', error);
+                resultDiv.innerHTML = `<div style="color: red; text-align: center;">抱歉，AI搜索出错了，请稍后重试。</div>`;
+            }
+        }
+
+        // 点击搜索按钮触发搜索
+        if (searchBtn && searchInput) {
+            console.log('搜索框和按钮元素存在，正在绑定事件监听器');
+            
+            searchBtn.addEventListener('click', () => {
+                console.log('搜索按钮被点击');
+                const query = searchInput.value.trim();
+                console.log('搜索查询内容:', query);
+                if (query) {
+                    console.log('调用searchWithAI函数');
+                    searchWithAI(query);
+                } else {
+                    console.log('搜索内容为空');
+                }
+            });
+
+            // 按回车键触发搜索
+            searchInput.addEventListener('keypress', (e) => {
+                console.log('按键事件:', e.key);
+                if (e.key === 'Enter') {
+                    console.log('回车键被按下');
+                    const query = searchInput.value.trim();
+                    console.log('搜索查询内容:', query);
+                    if (query) {
+                        console.log('调用searchWithAI函数');
+                        searchWithAI(query);
+                    } else {
+                        console.log('搜索内容为空');
+                    }
+                }
+            });
+        } else {
+            console.log('搜索框或按钮元素不存在');
+        }
+
+        // 关闭弹窗功能
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // 点击关闭按钮关闭弹窗
+        if (modalClose) {
+            modalClose.addEventListener('click', closeModal);
+        }
+
+        // 点击弹窗外部区域关闭弹窗
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+
+        // 按ESC键关闭弹窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

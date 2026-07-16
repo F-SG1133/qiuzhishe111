@@ -1,0 +1,1011 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>篮球详细指南 | 篮球百科</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1D428A;
+            --dark: #222222;
+            --light: #F5F5F5;
+            --gray: #777;
+            --light-gray: #f0f0f0;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            margin-left: 40px;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+        }
+        
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-right a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-right a:hover {
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+        }
+        
+        .btn-register:hover {
+            background-color: #e55c00;
+            transform: translateY(-2px);
+        }
+        
+        /* 面包屑导航 */
+        .breadcrumb {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .breadcrumb-list a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb-list a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb-list .active {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* 主体布局 */
+        .main-content {
+            display: flex;
+            gap: 40px;
+            padding: 40px 0 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* 左侧导航 */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-sticky {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-nav {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .sidebar-title {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-menu a:hover {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .sidebar-menu a.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .sidebar-menu a i {
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* 右侧内容区 */
+        .content-area {
+            flex: 1;
+            background: white;
+            border-radius: 16px;
+            padding: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .content-header {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid var(--light-gray);
+        }
+        
+        .content-header h1 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .content-header h1 i {
+            color: var(--primary);
+        }
+        
+        .content-meta {
+            display: flex;
+            gap: 30px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .content-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* 图片展示区 */
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255, 255, 255, 0.05) 20px,
+                rgba(255, 255, 255, 0.05) 40px
+            );
+        }
+        
+        .hero-image i {
+            font-size: 10rem;
+            color: white;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 内容部分 */
+        .article-section {
+            margin-bottom: 50px;
+        }
+        
+        .article-section h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 5px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .article-section h2 i {
+            color: var(--primary);
+        }
+        
+        .article-section h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin: 30px 0 20px;
+            padding-left: 15px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .article-section p {
+            color: #555;
+            margin-bottom: 20px;
+            text-indent: 2em;
+            font-size: 1.1rem;
+        }
+        
+        /* 规格表格 */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .spec-table thead {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+        }
+        
+        .spec-table th,
+        .spec-table td {
+            padding: 18px 25px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .spec-table th {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .spec-table tbody tr:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+        
+        .spec-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* 特性卡片 */
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card h4 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-card h4 i {
+            color: var(--primary);
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+            margin: 0;
+            text-indent: 0;
+            font-size: 1rem;
+        }
+        
+        /* 提示框 */
+        .info-box {
+            background: linear-gradient(135deg, rgba(29, 66, 138, 0.1), rgba(255, 107, 0, 0.1));
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            padding: 25px 30px;
+            margin: 30px 0;
+        }
+        
+        .info-box h4 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box h4 i {
+            color: var(--primary);
+        }
+        
+        .info-box p {
+            margin: 0;
+            color: #555;
+            text-indent: 0;
+        }
+        
+        /* 页脚 */
+        /* 页脚 */
+               footer {
+            background-color: var(--dark);
+            color: white;
+            padding-top: 80px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .footer-links i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        
+
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-container {
+                display: none;
+            }
+            
+            .core-equipment,
+            .clothing-grid,
+            .protection-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .equipment-nav-list {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .equipment-nav-item {
+                text-align: center;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            footer {
+                padding-top: 60px;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+        }
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .sidebar-sticky {
+                position: static;
+            }
+            
+            .content-area {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                display: none;
+            }
+            
+            .content-header h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-image {
+                height: 250px;
+            }
+            
+            .hero-image i {
+                font-size: 6rem;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+            
+            .feature-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .spec-table {
+                font-size: 0.9rem;
+            }
+            
+            .spec-table th,
+            .spec-table td {
+                padding: 12px 15px;
+            }
+        }
+        
+        /* 收藏按钮样式 */
+        .favorite-btn {
+            position: fixed; right: 30px; top: 50%; transform: translateY(-50%);
+            width: 60px; height: 60px; background-color: var(--primary); color: white;
+            border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3); transition: all 0.3s ease;
+            z-index: 999; display: flex; align-items: center; justify-content: center;
+        }
+        .favorite-btn:hover { transform: translateY(-50%) scale(1.1); background-color: #e55c00; }
+        .favorite-btn.active { color: #ffd700; }
+        @media (max-width: 768px) { .favorite-btn { right: 20px; width: 50px; height: 50px; font-size: 1.2rem; } }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="球知社" style="width: 3rem; height: auto;">
+                <span>球知社</span>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="main-nav">
+                    <li><a href="guanyulanqiu.html"><i class="fas fa-book-open"></i> 关于篮球</a></li>
+                    <li><a href="规则与记录台.html"><i class="fas fa-gavel"></i> 规则</a></li>
+                    <li><a href="装备.html" class="active"><i class="fas fa-tshirt"></i> 装备</a></li>
+                    <li><a href="jiankangzhuanqu.html"><i class="fas fa-heartbeat"></i> 健康</a></li>
+                    <li><a href="技巧专区_主子页面/jiqiao.html"><i class="fas fa-running"></i> 动作与技巧</a></li>
+                    <li><a href="赛事专区示例/赛事.html"><i class="fas fa-trophy"></i> 赛事</a></li>
+                    <li><a href="视频.html"><i class="fas fa-video"></i> 视频</a></li>
+                    <li><a href="儿童.html"><i class="fas fa-child"></i> 儿童</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <a href="论坛.html"><i class="fas fa-comments"></i> 论坛</a>
+                    <a href="gerenzhuye.html"><i class="fas fa-user-circle"></i> 个人主页</a>
+                    <div class="user-actions">
+                        <a href="login.html" class="btn btn-login">登录</a>
+                        <a href="login.html" class="btn btn-register">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li><a href="首页.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><a href="装备.html">装备专区</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><a href="#">核心装备</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li class="active">篮球</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 左侧导航 -->
+            <aside class="sidebar">
+                <div class="sidebar-sticky">
+                    <nav class="sidebar-nav">
+                        <h3 class="sidebar-title">
+                            <i class="fas fa-list"></i>
+                            装备分类
+                        </h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="装备-篮球子网页.html" class="active"><i class="fas fa-basketball-ball"></i> 篮球</a></li>
+                            <li><a href="装备-篮球鞋子网页.html"><i class="fas fa-running"></i> 篮球鞋</a></li>
+                            <li><a href="装备-功能性服饰子网页.html"><i class="fas fa-tshirt"></i> 功能性服饰</a></li>
+                            <li><a href="装备-防护与辅助装备子网页.html"><i class="fas fa-hand-paper"></i> 防护与辅助装备</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 右侧内容区 -->
+            <main class="content-area">
+                <!-- 内容头部 -->
+                <div class="content-header">
+                    <h1>
+                        <i class="fas fa-basketball-ball"></i>
+                        篮球
+                    </h1>
+                    <div class="content-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 更新时间：2024-12-08</span>
+                        <span><i class="fas fa-eye"></i> 浏览量：15,342</span>
+                        <span><i class="fas fa-tag"></i> 核心装备</span>
+                    </div>
+                </div>
+
+                <!-- 图片展示 -->
+                <div class="hero-image">
+                    <i class="fas fa-basketball-ball"></i>
+                </div>
+
+                <!-- 文章内容 -->
+                <div class="article-section">
+                    <p>篮球是篮球运动的核心器材，其规格、材质与性能直接影响控球、投篮等技术动作的发挥，需符合国际篮球联合会（FIBA）或国家体育总局相关标准。选择一款合适的篮球，对于提升运动表现和保护运动安全至关重要。</p>
+                </div>
+
+                <!-- 核心参数 -->
+                <div class="article-section">
+                    <h2>
+                        <i class="fas fa-ruler"></i>
+                        核心参数
+                    </h2>
+
+                    <h3>尺寸规格</h3>
+                    
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>型号</th>
+                                <th>直径</th>
+                                <th>重量</th>
+                                <th>适用人群</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>7号球（成人标准款）</strong></td>
+                                <td>24.6 厘米</td>
+                                <td>600-650 克</td>
+                                <td>国际比赛与成人竞技通用规格</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6号球（青少年款）</strong></td>
+                                <td>22.6 厘米</td>
+                                <td>510-550 克</td>
+                                <td>女性运动员及 12-16 岁青少年</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5号球（儿童款）</strong></td>
+                                <td>22.0 厘米</td>
+                                <td>470-500 克</td>
+                                <td>12 岁以下儿童训练</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>材质分类</h3>
+                    
+                    <div class="feature-cards">
+                        <div class="feature-card">
+                            <h4><i class="fas fa-circle"></i> PU材质</h4>
+                            <p>室内外通用，手感柔软，耐磨性中等，是性价比较高的选择，适合日常训练使用。</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4><i class="fas fa-star"></i> 超纤材质</h4>
+                            <p>高端室内球主流材质，手感接近真皮，吸湿性与控球性能优异，适合专业比赛。</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4><i class="fas fa-shield-alt"></i> 橡胶材质</h4>
+                            <p>室外球专用，耐磨性强，手感偏硬，能够适应粗糙地面和各种天气条件。</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4><i class="fas fa-crown"></i> 真皮材质</h4>
+                            <p>专业赛事级，手感极佳，需精心养护，仅适用于室内木地板场地，价格较高。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 性能要求 -->
+                <div class="article-section">
+                    <h2>
+                        <i class="fas fa-check-circle"></i>
+                        性能要求
+                    </h2>
+                    
+                    <p>优质的篮球必须满足以下性能标准，以确保运动员在训练和比赛中获得最佳体验：</p>
+                    
+                    <div class="info-box">
+                        <h4><i class="fas fa-info-circle"></i> 气密性标准</h4>
+                        <p>充气后需满足良好的气密性标准，能够长时间保持适当气压，不会出现频繁漏气现象。标准篮球应能保持气压稳定至少72小时以上。</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h4><i class="fas fa-arrow-up"></i> 反弹高度</h4>
+                        <p>在规定高度（1.8米）自由下落至坚硬地面时，反弹高度应在1.2-1.4米之间。这一标准确保了篮球的弹性符合比赛要求，不会影响运球和投篮的稳定性。</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h4><i class="fas fa-hand-rock"></i> 防滑性与手感</h4>
+                        <p>球面纹路需具备良好的防滑性与控球手感。专业篮球表面通常采用沟槽设计，增加摩擦力，使球员在运球、传球和投篮时能够更好地控制球的轨迹。</p>
+                    </div>
+                </div>
+
+                <!-- 选购建议 -->
+                <div class="article-section">
+                    <h2>
+                        <i class="fas fa-lightbulb"></i>
+                        选购建议
+                    </h2>
+                    
+                    <h3>根据场地选择</h3>
+                    <p>室内场地建议选择PU材质或超纤材质的篮球，这类球手感细腻，控球性能好。室外场地则应选择橡胶材质的篮球，耐磨性强，能够适应水泥地面的磨损。</p>
+                    
+                    <h3>根据水平选择</h3>
+                    <p>初学者可以选择中档PU材质篮球，性价比高且手感适中。进阶球员建议选择高端超纤材质，有助于提升技术水平。专业球员则应选择符合比赛标准的高端篮球。</p>
+                    
+                    <h3>品牌推荐</h3>
+                    <p>国际知名品牌如斯伯丁（Spalding）、威尔胜（Wilson）、摩腾（Molten）等都是可靠的选择。国产品牌如李宁、红双喜等近年来也推出了性能优异的产品，性价比较高。</p>
+                    
+                    <h3>保养维护</h3>
+                    <p>使用后应及时清洁球面污渍，避免在粗糙或尖锐物体的地面上使用。存放时避免高温暴晒和潮湿环境，保持适当气压。定期检查球体是否变形或开胶，及时更换老化的篮球。</p>
+                </div>
+
+                <!-- 常见问题 -->
+                <div class="article-section">
+                    <h2>
+                        <i class="fas fa-question-circle"></i>
+                        常见问题解答
+                    </h2>
+                    
+                    <div class="info-box">
+                        <h4><i class="fas fa-question"></i> 篮球需要多久更换一次？</h4>
+                        <p>根据使用频率和场地条件，一般建议1-2年更换一次。如果球面出现明显磨损、开胶或变形，应立即更换以确保安全和性能。</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h4><i class="fas fa-question"></i> 如何判断篮球气压是否合适？</h4>
+                        <p>将篮球举至头部高度，自由落下，反弹高度在腰部到胸部之间即为合适。也可以用手指按压球面，感觉有一定弹性但不过硬为宜。</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h4><i class="fas fa-question"></i> 新球使用前需要注意什么？</h4>
+                        <p>新球建议先在室内场地使用一段时间进行磨合，让球面纹路更加贴合手感。初次充气不要充得过满，使用几次后再调整至适当气压。</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+   <!-- 收藏按钮 -->
+    <button class="favorite-btn" id="favoriteBtn" title="收藏本页面">
+        <i class="far fa-star"></i>
+    </button>
+
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>球知社</h3>
+                    <p>专业的篮球知识分享平台，致力于传播篮球文化，普及篮球规则，提升篮球技能。</p>
+                    <div class="social-icons">
+                        <a href="#" title="微博">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" title="微信">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 关于我们</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 篮球规则</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 赛事信息</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 技术教程</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> 装备评测</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:contact@qiuzhishe.com">
+                                <i class="fas fa-envelope"></i> 
+                                contact@qiuzhishe.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:400-123-4567">
+                                <i class="fas fa-phone"></i> 
+                                400-123-4567
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-map-marker-alt"></i> 
+                                北京市朝阳区体育中心路88号
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 球知社 版权所有 | 篮球百科知识平台</p>
+            </div>
+        </div>
+    </footer>
+    <script>window.pagePath = '装备-篮球子网页.html';</script>
+<script src="favorites.js"></script>
+</body>
+</html>
